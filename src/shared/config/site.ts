@@ -2,17 +2,19 @@ export const site = {
 	github: 'https://github.com/zairziyamdun',
 	email: 'zairziyamdun@gmail.com',
 	telegram: 'https://t.me/zair_zzz',
-	/** Публичная версия резюме. Пока файла нет — кнопка не показывается. */
+	telegramHandle: '@zair_zzz',
+	/** Публичная версия резюме без телефона и даты рождения. Пока нет — кнопка скрыта. */
 	cvUrl: null as string | null
 } as const
 
+/** Блоки главной: ключ — id якоря и ключ перевода в `nav`. */
 export const sections = [
-	{ key: 'overview', href: '/' },
-	{ key: 'projects', href: '/projects' },
-	{ key: 'experience', href: '/experience' },
-	{ key: 'stack', href: '/stack' },
-	{ key: 'about', href: '/about' },
-	{ key: 'contact', href: '/contact' }
+	'profile',
+	'projects',
+	'experience',
+	'layers',
+	'stack',
+	'contact'
 ] as const
 
-export type SectionKey = (typeof sections)[number]['key']
+export type SectionKey = (typeof sections)[number]

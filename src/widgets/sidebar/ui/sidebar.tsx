@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
 import { SectionNav } from '@/features/section-nav/ui/section-nav'
-import { site } from '@/shared/config/site'
 import { Link } from '@/shared/i18n/navigation'
+import { ContactLinks } from '@/shared/ui/contact-links'
 import { Monogram } from '@/shared/ui/monogram'
 
 export function Sidebar() {
@@ -15,9 +15,7 @@ export function Sidebar() {
 			>
 				<Monogram />
 				<span className="leading-tight">
-					<span className="block text-sm font-medium">
-						{t('overview.name')}
-					</span>
+					<span className="block text-sm font-medium">{t('profile.name')}</span>
 					<span className="label-mono block text-fg-muted">Fullstack</span>
 				</span>
 			</Link>
@@ -29,23 +27,9 @@ export function Sidebar() {
 				<SectionNav />
 			</nav>
 
-			<div className="grid gap-1 border-t border-border p-4 pointer-coarse:gap-0">
-				<a
-					href={site.github}
-					target="_blank"
-					rel="noreferrer"
-					className="label-mono text-fg-muted transition-colors duration-(--dur-fast) hover:text-fg pointer-coarse:py-3.5"
-				>
-					GitHub ↗
-				</a>
-				<a
-					href={site.telegram}
-					target="_blank"
-					rel="noreferrer"
-					className="label-mono text-fg-muted transition-colors duration-(--dur-fast) hover:text-fg pointer-coarse:py-3.5"
-				>
-					Telegram ↗
-				</a>
+			<div className="border-t border-border p-4">
+				<p className="sr-only">{t('shell.contacts')}</p>
+				<ContactLinks />
 			</div>
 		</aside>
 	)

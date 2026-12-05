@@ -15,6 +15,16 @@ export const FLAGS = [
 export type Flag = (typeof FLAGS)[number]
 export type Flags = Record<Flag, boolean>
 
+/**
+ * Что показываем в панели. Immersive и флаги появятся, когда их функции будут
+ * реализованы: настройка без эффекта — пустое обещание.
+ */
+export const VISIBLE_MODES = [
+	'essential',
+	'balanced'
+] as const satisfies readonly Mode[]
+export const VISIBLE_FLAGS: readonly Flag[] = []
+
 export const PRESETS: Record<Exclude<Mode, 'custom'>, Flags> = {
 	essential: {
 		motion: false,

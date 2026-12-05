@@ -3,12 +3,16 @@
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { SlidersIcon } from '@/shared/ui/icons'
-import { FLAGS, MODES, useExperience } from '../model/experience'
+import {
+	useExperience,
+	VISIBLE_FLAGS,
+	VISIBLE_MODES
+} from '../model/experience'
 
 const PANEL_ID = 'experience-panel'
 
 export function ExperiencePanel() {
-	const t = useTranslations('experience')
+	const t = useTranslations('experienceSettings')
 	const mode = useExperience(s => s.mode)
 	const flags = useExperience(s => s.flags)
 	const setMode = useExperience(s => s.setMode)
@@ -20,12 +24,9 @@ export function ExperiencePanel() {
 			<button
 				type="button"
 				popoverTarget={PANEL_ID}
-				className="flex h-8 items-center gap-2 pointer-coarse:h-11 rounded-md border border-border px-2.5 text-fg-muted transition-colors duration-(--dur-fast) hover:text-fg"
+				className="grid size-8 place-items-center pointer-coarse:size-11 rounded-md border border-border text-fg-muted transition-colors duration-(--dur-fast) hover:text-fg"
 			>
 				<SlidersIcon />
-				<span className="label-mono hidden sm:inline">
-					{t(`modes.${mode}.name`)}
-				</span>
 				<span className="sr-only">{t('label')}</span>
 			</button>
 
@@ -45,9 +46,9 @@ export function ExperiencePanel() {
 					) : null}
 				</div>
 
-				<fieldset className="grid gap-px border-b border-border bg-border">
+				<fieldset className="grid gap-px bg-border">
 					<legend className="sr-only">{t('label')}</legend>
-					{MODES.map(value => (
+					{VISIBLE_MODES.map(value => (
 						<label
 							key={value}
 							className="flex cursor-pointer gap-3 bg-bg px-4 py-3 transition-colors duration-(--dur-fast) hover:bg-surface has-checked:bg-surface has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent"
@@ -72,29 +73,31 @@ export function ExperiencePanel() {
 					))}
 				</fieldset>
 
-				<fieldset className="p-4">
-					<legend className="label-mono px-0 pt-4 text-fg-muted">
-						{t('modes.custom.name')}
-					</legend>
-					<div className="mt-2 grid gap-2">
-						{FLAGS.map(flag => (
-							<label
-								key={flag}
-								className="flex min-h-8 cursor-pointer items-center justify-between gap-4 text-sm pointer-coarse:min-h-11"
-							>
-								{t(`flags.${flag}`)}
-								<input
-									type="checkbox"
-									role="switch"
-									aria-checked={flags[flag]}
-									checked={flags[flag]}
-									onChange={event => setFlag(flag, event.target.checked)}
-									className="size-4 accent-(--accent)"
-								/>
-							</label>
-						))}
-					</div>
-				</fieldset>
+				{VISIBLE_FLAGS.length > 0 ? (
+					<fieldset className="p-4">
+						<legend className="label-mono px-0 pt-4 text-fg-muted">
+							{t('modes.custom.name')}
+						</legend>
+						<div className="mt-2 grid gap-2">
+							{VISIBLE_FLAGS.map(flag => (
+								<label
+									key={flag}
+									className="flex min-h-8 cursor-pointer items-center justify-between gap-4 text-sm pointer-coarse:min-h-11"
+								>
+									{t(`flags.${flag}`)}
+									<input
+										type="checkbox"
+										role="switch"
+										aria-checked={flags[flag]}
+										checked={flags[flag]}
+										onChange={event => setFlag(flag, event.target.checked)}
+										className="size-4 accent-(--accent)"
+									/>
+								</label>
+							))}
+						</div>
+					</fieldset>
+				) : null}
 			</div>
 		</>
 	)

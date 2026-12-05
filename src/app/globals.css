@@ -54,6 +54,11 @@
 	animation-iteration-count: 1 !important;
 }
 
+/* Плавная прокрутка к якорям — только когда движение явно включено. */
+[data-motion="on"] {
+	scroll-behavior: smooth;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	:root:not([data-motion="on"]) *,
 	:root:not([data-motion="on"]) *::before,

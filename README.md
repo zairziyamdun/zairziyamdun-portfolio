@@ -36,12 +36,13 @@ pnpm check       # typecheck + lint + test
 ```
 src/
   app/                Next.js: только маршруты и layout
-  views/              страницы целиком (overview, заглушки разделов)
-  widgets/            sidebar, topbar, architecture-schema
-  features/           theme-switch, locale-switch, experience-settings
-  shared/             config, i18n (routing, messages), lib, ui
+  views/              страницы целиком (overview, project-case)
+  widgets/            блоки главной (profile, selected-projects, …), sidebar, topbar
+  features/           section-nav, theme-switch, locale-switch, experience-settings
+  entities/           данные и карточки проектов и мест работы
+  shared/             config, i18n (routing, messages), lib, ui, assets
   proxy.ts            выбор локали
 ```
 
-Слои по Feature-Sliced Design: импорт только сверху вниз (`app → views → widgets → features → shared`).
+Слои по Feature-Sliced Design: импорт только сверху вниз (`app → views → widgets → features → entities → shared`).
 Слой `pages` назван `views`, чтобы не конфликтовать с Pages Router.

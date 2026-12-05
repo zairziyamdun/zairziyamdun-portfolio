@@ -5,6 +5,7 @@ import { useRef } from 'react'
 import { LocaleSwitch } from '@/features/locale-switch/ui/locale-switch'
 import { SectionNav } from '@/features/section-nav/ui/section-nav'
 import { ThemeSwitch } from '@/features/theme-switch/ui/theme-switch'
+import { ContactLinks } from '@/shared/ui/contact-links'
 import { MenuIcon } from '@/shared/ui/icons'
 
 const MENU_ID = 'mobile-nav'
@@ -32,6 +33,10 @@ export function MobileNav() {
 				<nav aria-label={t('mainNav')}>
 					<SectionNav onNavigate={() => menu.current?.hidePopover()} />
 				</nav>
+				<div className="mt-2 border-t border-border px-3 pt-3">
+					<p className="sr-only">{t('contacts')}</p>
+					<ContactLinks />
+				</div>
 				<div className="mt-2 flex items-center justify-between gap-2 border-t border-border px-1 pt-3 sm:hidden">
 					<LocaleSwitch />
 					<ThemeSwitch />
