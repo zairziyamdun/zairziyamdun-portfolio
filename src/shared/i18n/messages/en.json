@@ -5,18 +5,17 @@
 	},
 	"shell": {
 		"skipToContent": "Skip to content",
-		"system": "Personal System",
 		"mainNav": "Main navigation",
 		"openMenu": "Open menu",
-		"closeMenu": "Close menu",
-		"breadcrumbs": "Breadcrumbs"
+		"breadcrumbs": "Breadcrumbs",
+		"contacts": "Contacts"
 	},
 	"nav": {
-		"overview": "Overview",
+		"profile": "Profile",
 		"projects": "Projects",
 		"experience": "Experience",
+		"layers": "Layers",
 		"stack": "Stack",
-		"about": "About",
 		"contact": "Contact"
 	},
 	"theme": {
@@ -28,15 +27,15 @@
 	"locale": {
 		"label": "Language"
 	},
-	"experience": {
-		"label": "Experience settings",
+	"experienceSettings": {
+		"label": "Motion settings",
 		"title": "Your experience. Your settings.",
-		"description": "Choose the level of motion and interactivity. The content is the same in every mode.",
+		"description": "How much motion the site uses. The content is the same in every mode.",
 		"reducedMotion": "Your system asks for reduced motion, so Essential is selected by default.",
 		"modes": {
 			"essential": {
 				"name": "Essential",
-				"description": "No decorative motion or 3D. Fastest."
+				"description": "No motion. Fastest."
 			},
 			"balanced": {
 				"name": "Balanced",
@@ -59,37 +58,175 @@
 			"cursor": "Interactive cursor"
 		}
 	},
-	"overview": {
-		"eyebrow": "Fullstack Developer · Almaty",
+	"profile": {
 		"name": "Zair Ziyamdun",
+		"role": "Fullstack Developer",
+		"roleStack": "React / Next.js / NestJS",
 		"tagline": "From interface to infrastructure.",
-		"summary": "I design and build web products end to end: React and Next.js interfaces, NestJS APIs, PostgreSQL data. Experience with CRM systems, education platforms and corporate websites.",
-		"viewProjects": "View projects",
-		"downloadCv": "Download CV",
-		"architecture": {
-			"title": "Architecture Explorer",
-			"caption": "The four application layers I work across",
-			"layers": {
-				"interface": {
-					"name": "Interface",
-					"description": "UI, state, accessibility"
+		"summary": "I design and build web products end to end: React and Next.js interfaces, NestJS and Express APIs, PostgreSQL data. I have worked on a CRM system, education platforms and corporate websites.",
+		"facts": {
+			"label": "At a glance",
+			"experience": "1 year 4 months of experience",
+			"location": "Almaty, Kazakhstan",
+			"format": "On-site · hybrid · remote",
+			"status": "Open to offers"
+		},
+		"actions": {
+			"projects": "View projects",
+			"cv": "Download CV",
+			"write": "Get in touch"
+		},
+		"portraitAlt": "Portrait of Zair Ziyamdun"
+	},
+	"sections": {
+		"projects": {
+			"title": "Selected work",
+			"lead": "Commercial products where I designed and built modules from the database to the interface."
+		},
+		"experience": {
+			"title": "Experience",
+			"lead": "Commercial development and an internship."
+		},
+		"layers": {
+			"title": "Four layers",
+			"lead": "I care about architecture, code quality and performance, and choose solutions with maintenance and growth in mind. Here is what I built on each layer of an application.",
+			"caption": "Architecture Explorer · static view",
+			"proofLink": "Case"
+		},
+		"stack": {
+			"title": "Stack",
+			"lead": "Technologies I have used in commercial projects."
+		},
+		"contact": {
+			"title": "Contact",
+			"lead": "Looking for a full-time role: on-site in Almaty, hybrid or remote. Telegram is the fastest way to reach me.",
+			"languagesLabel": "Languages",
+			"languages": "Kazakh and Russian — fluent, English — A2, Uyghur — native."
+		}
+	},
+	"layers": {
+		"interface": {
+			"name": "Interface",
+			"description": "UI, state, accessibility",
+			"proof": "A drag-and-drop calendar that lays out overlapping events, and a Kanban board with bulk actions and its own task routing."
+		},
+		"application": {
+			"name": "Application",
+			"description": "APIs, business logic, real-time",
+			"proof": "Live updates over WebSocket: events are batched and sent only to people who have access."
+		},
+		"services": {
+			"name": "Services",
+			"description": "Auth, access control, integrations",
+			"proof": "Email OTP two-factor auth, an ABAC permission model, one socket authorization for chat, calendar and the live channel."
+		},
+		"data": {
+			"name": "Data",
+			"description": "Schemas, migrations, caching",
+			"proof": "Moved tasks from nested subtasks to a flat model with a lossless data migration; atomicity via PostgreSQL advisory locks."
+		}
+	},
+	"stackGroups": {
+		"frontend": "Frontend",
+		"backend": "Backend",
+		"data": "Data",
+		"quality": "Quality and tooling"
+	},
+	"jobs": {
+		"circleburo": {
+			"role": "Fullstack Developer (React / NestJS)",
+			"summary": "Four commercial projects: the Opkit operations CRM, the Uopkit university management platform, the Minbo furniture maker website and the company website.",
+			"points": {
+				"realtime": "Designed live updates over WebSocket and a single socket authorization.",
+				"security": "Built email OTP two-factor auth and an ABAC permission model.",
+				"ui": "Wrote the calendar and Kanban from scratch; localized the UI into ru, en and kk."
+			}
+		},
+		"akyl": {
+			"role": "Fullstack Developer (Next.js / Express)",
+			"summary": "A digital platform built on an apartment building management methodology: analytics, an online journal, consulting.",
+			"points": {
+				"tools": "Built five analytics tools, from a management efficiency index to a report builder.",
+				"journal": "Built an online journal with an issue lifecycle and PDF viewing.",
+				"architecture": "Moved the frontend to Feature-Sliced Design, set up RBAC and SEO."
+			}
+		},
+		"gosu": {
+			"role": "QA Intern",
+			"summary": "Manual testing of a React and Next.js web application.",
+			"points": {
+				"bugs": "Found and reproduced bugs, wrote detailed bug reports with logs and screenshots.",
+				"api": "Tested and debugged REST APIs in Postman."
+			}
+		}
+	},
+	"projects": {
+		"opkit": {
+			"type": "Operations CRM for agencies and service companies",
+			"role": "Fullstack Developer (React / NestJS)",
+			"summary": "Tasks, projects, calendar, chat and integrations in one product. I designed and built modules end to end — from the data schema and API to the interface.",
+			"context": "A product for teams whose tasks and projects change all the time: people need to see changes instantly, and the company needs to control access to data and hand work over safely.",
+			"decisions": {
+				"realtime": {
+					"title": "Live updates",
+					"text": "A WebSocket module: new tasks and project changes appear without a page reload. To reduce load, events are batched and sent only to people who have access. One socket authorization (SocketAuthService) for chat, calendar and the live channel."
 				},
-				"application": {
-					"name": "Application",
-					"description": "APIs, business logic, real-time"
+				"twoFactor": {
+					"title": "Two-factor authentication",
+					"text": "Email OTP 2FA: resend limits, cooldown, code bound to the session, atomicity via PostgreSQL advisory locks. SMTP transport, invitation sign-in and email change under 2FA."
 				},
-				"services": {
-					"name": "Services",
-					"description": "Auth, access control, integrations"
+				"access": {
+					"title": "Access control",
+					"text": "A flexible ABAC model: access to resources and actions depends on user attributes and security policies."
 				},
-				"data": {
-					"name": "Data",
-					"description": "Schemas, migrations, caching"
+				"handover": {
+					"title": "Deactivation with handover",
+					"text": "A handover plan service: when someone leaves, their tasks, projects, meetings, chats and files move to chosen people. The frontend shows a preview and asks for confirmation."
+				},
+				"planning": {
+					"title": "Calendar and Kanban",
+					"text": "A time grid from scratch: drag-and-drop events, quick task and meeting creation, layout of overlapping events. A Kanban board with bulk actions; tasks moved from nested subtasks to a flat model without data loss."
+				}
+			}
+		},
+		"akyl": {
+			"type": "Apartment building management platform",
+			"role": "Fullstack Developer (Next.js / Express)",
+			"summary": "A digital platform built on an apartment building management methodology: analytics tools, an online journal and consulting services.",
+			"context": "The platform evolved with the business: modules were added and removed, so the architecture had to absorb change without losing stability.",
+			"decisions": {
+				"analytics": {
+					"title": "Analytics tools",
+					"text": "Five interactive tools: a management efficiency index calculator (0–100), budget plan-vs-actual analysis, audit checklists, a management report builder and a KPI template library."
+				},
+				"journal": {
+					"title": "Online journal",
+					"text": "Publications with an issue lifecycle: draft, submission, publishing, archive. Covers and PDFs in Supabase Storage, documents viewed with PDF.js."
+				},
+				"access": {
+					"title": "Role-based access",
+					"text": "RBAC on Supabase Auth and JWT: permissions for users, editors and admins are checked both in Next.js middleware and in the backend API."
+				},
+				"architecture": {
+					"title": "Frontend architecture",
+					"text": "Moved the app to Feature-Sliced Design. When the business dropped the building and finance modules, I removed them while keeping the rest of the app stable."
+				},
+				"integrations": {
+					"title": "Requests and subscriptions",
+					"text": "Consultation requests with Telegram Bot API notifications, journal subscriptions with public and admin REST APIs."
 				}
 			}
 		}
 	},
-	"stub": {
-		"text": "This section is in progress."
+	"case": {
+		"back": "All projects",
+		"open": "Open case",
+		"context": "Context",
+		"role": "Role",
+		"decisions": "Key decisions",
+		"stack": "Stack",
+		"period": "Period",
+		"site": "Product website",
+		"nda": "The code is commercial and private. This page covers the problems and solutions without client data."
 	}
 }
