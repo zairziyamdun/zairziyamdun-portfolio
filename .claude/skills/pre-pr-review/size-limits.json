@@ -1,0 +1,26 @@
+{
+	"$comment": "Пороги размеров файлов — правило SIZE-1 в docs/PR-POLICY.md. Первое совпадение сверху вниз; exclude важнее rules. block: null — только предупреждение.",
+	"exclude": [
+		"**/*.test.ts",
+		"**/*.test.tsx",
+		"**/*.d.ts",
+		"src/shared/i18n/messages/**"
+	],
+	"rules": [
+		{
+			"name": "route",
+			"match": "src/app/**/page.tsx",
+			"warn": 40,
+			"block": null
+		},
+		{
+			"name": "view",
+			"match": "src/views/**/*.tsx",
+			"warn": 200,
+			"block": 300
+		},
+		{ "name": "hook", "match": "src/**/use*.ts", "warn": 200, "block": 300 },
+		{ "name": "component", "match": "src/**/*.tsx", "warn": 300, "block": 400 },
+		{ "name": "module", "match": "src/**/*.ts", "warn": 300, "block": 400 }
+	]
+}

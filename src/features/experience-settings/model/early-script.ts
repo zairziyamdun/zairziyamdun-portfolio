@@ -1,5 +1,5 @@
-import { THEME_STORAGE_KEY } from "@/features/theme-switch/model/constants";
-import { EXPERIENCE_STORAGE_KEY } from "./constants";
+import { THEME_STORAGE_KEY } from '@/features/theme-switch/model/constants'
+import { EXPERIENCE_STORAGE_KEY } from './constants'
 
 /**
  * Выполняется до первой отрисовки: ставит тему и флаги движения на <html>,
@@ -13,4 +13,4 @@ var s=JSON.parse(localStorage.getItem(${JSON.stringify(EXPERIENCE_STORAGE_KEY)})
 var f=s&&s.state&&s.state.configured?s.state.flags:null;
 var motion=f?f.motion:!m("(prefers-reduced-motion: reduce)").matches;
 d.dataset.motion=motion?"on":"off";
-}catch(e){}})();`;
+}catch(e){}})();`

@@ -1,95 +1,95 @@
 {
-  "meta": {
-    "title": "Заир Зиямдун — Fullstack-әзірлеуші",
-    "description": "Алматыдағы Fullstack-әзірлеуші: React, Next.js, NestJS, PostgreSQL. Интерфейстен инфрақұрылымға дейін."
-  },
-  "shell": {
-    "skipToContent": "Мазмұнға өту",
-    "system": "Personal System",
-    "mainNav": "Негізгі навигация",
-    "openMenu": "Мәзірді ашу",
-    "closeMenu": "Мәзірді жабу",
-    "breadcrumbs": "Навигация жолы"
-  },
-  "nav": {
-    "overview": "Шолу",
-    "projects": "Жобалар",
-    "experience": "Тәжірибе",
-    "stack": "Стек",
-    "about": "Мен туралы",
-    "contact": "Байланыс"
-  },
-  "theme": {
-    "label": "Тақырып",
-    "light": "Жарық",
-    "dark": "Қараңғы",
-    "system": "Жүйелік"
-  },
-  "locale": {
-    "label": "Тіл"
-  },
-  "experience": {
-    "label": "Тәжірибе баптаулары",
-    "title": "Сіздің тәжірибеңіз. Сіздің баптауларыңыз.",
-    "description": "Анимация мен интерактивтілік деңгейін таңдаңыз. Сайт мазмұны барлық режимде бірдей.",
-    "reducedMotion": "Жүйеде қозғалысты азайту қосулы: әдепкі бойынша Essential таңдалды.",
-    "modes": {
-      "essential": {
-        "name": "Essential",
-        "description": "Сәндік анимациясыз және 3D-сіз. Барынша жылдам."
-      },
-      "balanced": {
-        "name": "Balanced",
-        "description": "Функционалдық анимация және бірқалыпты ауысулар."
-      },
-      "immersive": {
-        "name": "Immersive",
-        "description": "Интерактивті 3D-модельдер және мәнерлі motion."
-      },
-      "custom": {
-        "name": "Custom",
-        "description": "Әр параметр жеке."
-      }
-    },
-    "flags": {
-      "motion": "Интерфейс анимациясы",
-      "transitions": "Беттер арасындағы ауысулар",
-      "webgl": "3D / WebGL",
-      "parallax": "Параллакс",
-      "cursor": "Интерактивті курсор"
-    }
-  },
-  "overview": {
-    "eyebrow": "Fullstack-әзірлеуші · Алматы",
-    "name": "Заир Зиямдун",
-    "tagline": "Интерфейстен инфрақұрылымға дейін.",
-    "summary": "Веб-өнімдерді толығымен жобалап, әзірлеймін: React пен Next.js-те интерфейстер, NestJS-те API, PostgreSQL-де деректер. Тәжірибем — CRM жүйелері, білім беру платформалары және корпоративтік сайттар.",
-    "viewProjects": "Жобаларды көру",
-    "downloadCv": "Түйіндемені жүктеу",
-    "architecture": {
-      "title": "Architecture Explorer",
-      "caption": "Мен жұмыс істейтін қосымшаның төрт қабаты",
-      "layers": {
-        "interface": {
-          "name": "Interface",
-          "description": "Интерфейстер, күй, қолжетімділік"
-        },
-        "application": {
-          "name": "Application",
-          "description": "API, бизнес-логика, real-time"
-        },
-        "services": {
-          "name": "Services",
-          "description": "Авторизация, қолжетімділік құқықтары, интеграциялар"
-        },
-        "data": {
-          "name": "Data",
-          "description": "Схемалар, миграциялар, кеш"
-        }
-      }
-    }
-  },
-  "stub": {
-    "text": "Бөлім әзірленуде."
-  }
+	"meta": {
+		"title": "Заир Зиямдун — Fullstack-әзірлеуші",
+		"description": "Алматыдағы Fullstack-әзірлеуші: React, Next.js, NestJS, PostgreSQL. Интерфейстен инфрақұрылымға дейін."
+	},
+	"shell": {
+		"skipToContent": "Мазмұнға өту",
+		"system": "Personal System",
+		"mainNav": "Негізгі навигация",
+		"openMenu": "Мәзірді ашу",
+		"closeMenu": "Мәзірді жабу",
+		"breadcrumbs": "Навигация жолы"
+	},
+	"nav": {
+		"overview": "Шолу",
+		"projects": "Жобалар",
+		"experience": "Тәжірибе",
+		"stack": "Стек",
+		"about": "Мен туралы",
+		"contact": "Байланыс"
+	},
+	"theme": {
+		"label": "Тақырып",
+		"light": "Жарық",
+		"dark": "Қараңғы",
+		"system": "Жүйелік"
+	},
+	"locale": {
+		"label": "Тіл"
+	},
+	"experience": {
+		"label": "Тәжірибе баптаулары",
+		"title": "Сіздің тәжірибеңіз. Сіздің баптауларыңыз.",
+		"description": "Анимация мен интерактивтілік деңгейін таңдаңыз. Сайт мазмұны барлық режимде бірдей.",
+		"reducedMotion": "Жүйеде қозғалысты азайту қосулы: әдепкі бойынша Essential таңдалды.",
+		"modes": {
+			"essential": {
+				"name": "Essential",
+				"description": "Сәндік анимациясыз және 3D-сіз. Барынша жылдам."
+			},
+			"balanced": {
+				"name": "Balanced",
+				"description": "Функционалдық анимация және бірқалыпты ауысулар."
+			},
+			"immersive": {
+				"name": "Immersive",
+				"description": "Интерактивті 3D-модельдер және мәнерлі motion."
+			},
+			"custom": {
+				"name": "Custom",
+				"description": "Әр параметр жеке."
+			}
+		},
+		"flags": {
+			"motion": "Интерфейс анимациясы",
+			"transitions": "Беттер арасындағы ауысулар",
+			"webgl": "3D / WebGL",
+			"parallax": "Параллакс",
+			"cursor": "Интерактивті курсор"
+		}
+	},
+	"overview": {
+		"eyebrow": "Fullstack-әзірлеуші · Алматы",
+		"name": "Заир Зиямдун",
+		"tagline": "Интерфейстен инфрақұрылымға дейін.",
+		"summary": "Веб-өнімдерді толығымен жобалап, әзірлеймін: React пен Next.js-те интерфейстер, NestJS-те API, PostgreSQL-де деректер. Тәжірибем — CRM жүйелері, білім беру платформалары және корпоративтік сайттар.",
+		"viewProjects": "Жобаларды көру",
+		"downloadCv": "Түйіндемені жүктеу",
+		"architecture": {
+			"title": "Architecture Explorer",
+			"caption": "Мен жұмыс істейтін қосымшаның төрт қабаты",
+			"layers": {
+				"interface": {
+					"name": "Interface",
+					"description": "Интерфейстер, күй, қолжетімділік"
+				},
+				"application": {
+					"name": "Application",
+					"description": "API, бизнес-логика, real-time"
+				},
+				"services": {
+					"name": "Services",
+					"description": "Авторизация, қолжетімділік құқықтары, интеграциялар"
+				},
+				"data": {
+					"name": "Data",
+					"description": "Схемалар, миграциялар, кеш"
+				}
+			}
+		}
+	},
+	"stub": {
+		"text": "Бөлім әзірленуде."
+	}
 }

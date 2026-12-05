@@ -1,95 +1,95 @@
 {
-  "meta": {
-    "title": "Заир Зиямдун — Fullstack-разработчик",
-    "description": "Fullstack-разработчик из Алматы: React, Next.js, NestJS, PostgreSQL. От интерфейса до инфраструктуры."
-  },
-  "shell": {
-    "skipToContent": "Перейти к содержимому",
-    "system": "Personal System",
-    "mainNav": "Основная навигация",
-    "openMenu": "Открыть меню",
-    "closeMenu": "Закрыть меню",
-    "breadcrumbs": "Хлебные крошки"
-  },
-  "nav": {
-    "overview": "Обзор",
-    "projects": "Проекты",
-    "experience": "Опыт",
-    "stack": "Стек",
-    "about": "Обо мне",
-    "contact": "Контакты"
-  },
-  "theme": {
-    "label": "Тема",
-    "light": "Светлая",
-    "dark": "Тёмная",
-    "system": "Системная"
-  },
-  "locale": {
-    "label": "Язык"
-  },
-  "experience": {
-    "label": "Настройки опыта",
-    "title": "Ваш опыт. Ваши настройки.",
-    "description": "Выберите уровень анимации и интерактивности. Содержимое сайта одинаково во всех режимах.",
-    "reducedMotion": "В системе включено уменьшение движения: по умолчанию выбран Essential.",
-    "modes": {
-      "essential": {
-        "name": "Essential",
-        "description": "Без декоративной анимации и 3D. Максимум скорости."
-      },
-      "balanced": {
-        "name": "Balanced",
-        "description": "Функциональная анимация и плавные переходы."
-      },
-      "immersive": {
-        "name": "Immersive",
-        "description": "Интерактивные 3D-модели и выразительный motion."
-      },
-      "custom": {
-        "name": "Custom",
-        "description": "Каждый параметр отдельно."
-      }
-    },
-    "flags": {
-      "motion": "Анимация интерфейса",
-      "transitions": "Переходы между страницами",
-      "webgl": "3D / WebGL",
-      "parallax": "Параллакс",
-      "cursor": "Интерактивный курсор"
-    }
-  },
-  "overview": {
-    "eyebrow": "Fullstack-разработчик · Алматы",
-    "name": "Заир Зиямдун",
-    "tagline": "От интерфейса до инфраструктуры.",
-    "summary": "Проектирую и разрабатываю веб-продукты целиком: интерфейсы на React и Next.js, API на NestJS, данные в PostgreSQL. Опыт — CRM-системы, образовательные платформы и корпоративные сайты.",
-    "viewProjects": "Смотреть проекты",
-    "downloadCv": "Скачать резюме",
-    "architecture": {
-      "title": "Architecture Explorer",
-      "caption": "Четыре слоя приложения, с которыми я работаю",
-      "layers": {
-        "interface": {
-          "name": "Interface",
-          "description": "Интерфейсы, состояние, доступность"
-        },
-        "application": {
-          "name": "Application",
-          "description": "API, бизнес-логика, real-time"
-        },
-        "services": {
-          "name": "Services",
-          "description": "Авторизация, права доступа, интеграции"
-        },
-        "data": {
-          "name": "Data",
-          "description": "Схемы, миграции, кеш"
-        }
-      }
-    }
-  },
-  "stub": {
-    "text": "Раздел в разработке."
-  }
+	"meta": {
+		"title": "Заир Зиямдун — Fullstack-разработчик",
+		"description": "Fullstack-разработчик из Алматы: React, Next.js, NestJS, PostgreSQL. От интерфейса до инфраструктуры."
+	},
+	"shell": {
+		"skipToContent": "Перейти к содержимому",
+		"system": "Personal System",
+		"mainNav": "Основная навигация",
+		"openMenu": "Открыть меню",
+		"closeMenu": "Закрыть меню",
+		"breadcrumbs": "Хлебные крошки"
+	},
+	"nav": {
+		"overview": "Обзор",
+		"projects": "Проекты",
+		"experience": "Опыт",
+		"stack": "Стек",
+		"about": "Обо мне",
+		"contact": "Контакты"
+	},
+	"theme": {
+		"label": "Тема",
+		"light": "Светлая",
+		"dark": "Тёмная",
+		"system": "Системная"
+	},
+	"locale": {
+		"label": "Язык"
+	},
+	"experience": {
+		"label": "Настройки опыта",
+		"title": "Ваш опыт. Ваши настройки.",
+		"description": "Выберите уровень анимации и интерактивности. Содержимое сайта одинаково во всех режимах.",
+		"reducedMotion": "В системе включено уменьшение движения: по умолчанию выбран Essential.",
+		"modes": {
+			"essential": {
+				"name": "Essential",
+				"description": "Без декоративной анимации и 3D. Максимум скорости."
+			},
+			"balanced": {
+				"name": "Balanced",
+				"description": "Функциональная анимация и плавные переходы."
+			},
+			"immersive": {
+				"name": "Immersive",
+				"description": "Интерактивные 3D-модели и выразительный motion."
+			},
+			"custom": {
+				"name": "Custom",
+				"description": "Каждый параметр отдельно."
+			}
+		},
+		"flags": {
+			"motion": "Анимация интерфейса",
+			"transitions": "Переходы между страницами",
+			"webgl": "3D / WebGL",
+			"parallax": "Параллакс",
+			"cursor": "Интерактивный курсор"
+		}
+	},
+	"overview": {
+		"eyebrow": "Fullstack-разработчик · Алматы",
+		"name": "Заир Зиямдун",
+		"tagline": "От интерфейса до инфраструктуры.",
+		"summary": "Проектирую и разрабатываю веб-продукты целиком: интерфейсы на React и Next.js, API на NestJS, данные в PostgreSQL. Опыт — CRM-системы, образовательные платформы и корпоративные сайты.",
+		"viewProjects": "Смотреть проекты",
+		"downloadCv": "Скачать резюме",
+		"architecture": {
+			"title": "Architecture Explorer",
+			"caption": "Четыре слоя приложения, с которыми я работаю",
+			"layers": {
+				"interface": {
+					"name": "Interface",
+					"description": "Интерфейсы, состояние, доступность"
+				},
+				"application": {
+					"name": "Application",
+					"description": "API, бизнес-логика, real-time"
+				},
+				"services": {
+					"name": "Services",
+					"description": "Авторизация, права доступа, интеграции"
+				},
+				"data": {
+					"name": "Data",
+					"description": "Схемы, миграции, кеш"
+				}
+			}
+		}
+	},
+	"stub": {
+		"text": "Раздел в разработке."
+	}
 }

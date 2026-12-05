@@ -1,95 +1,95 @@
 {
-  "meta": {
-    "title": "Zair Ziyamdun — Fullstack Developer",
-    "description": "Fullstack developer based in Almaty: React, Next.js, NestJS, PostgreSQL. From interface to infrastructure."
-  },
-  "shell": {
-    "skipToContent": "Skip to content",
-    "system": "Personal System",
-    "mainNav": "Main navigation",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
-    "breadcrumbs": "Breadcrumbs"
-  },
-  "nav": {
-    "overview": "Overview",
-    "projects": "Projects",
-    "experience": "Experience",
-    "stack": "Stack",
-    "about": "About",
-    "contact": "Contact"
-  },
-  "theme": {
-    "label": "Theme",
-    "light": "Light",
-    "dark": "Dark",
-    "system": "System"
-  },
-  "locale": {
-    "label": "Language"
-  },
-  "experience": {
-    "label": "Experience settings",
-    "title": "Your experience. Your settings.",
-    "description": "Choose the level of motion and interactivity. The content is the same in every mode.",
-    "reducedMotion": "Your system asks for reduced motion, so Essential is selected by default.",
-    "modes": {
-      "essential": {
-        "name": "Essential",
-        "description": "No decorative motion or 3D. Fastest."
-      },
-      "balanced": {
-        "name": "Balanced",
-        "description": "Functional motion and smooth transitions."
-      },
-      "immersive": {
-        "name": "Immersive",
-        "description": "Interactive 3D models and expressive motion."
-      },
-      "custom": {
-        "name": "Custom",
-        "description": "Every setting on its own."
-      }
-    },
-    "flags": {
-      "motion": "Interface motion",
-      "transitions": "Page transitions",
-      "webgl": "3D / WebGL",
-      "parallax": "Parallax",
-      "cursor": "Interactive cursor"
-    }
-  },
-  "overview": {
-    "eyebrow": "Fullstack Developer · Almaty",
-    "name": "Zair Ziyamdun",
-    "tagline": "From interface to infrastructure.",
-    "summary": "I design and build web products end to end: React and Next.js interfaces, NestJS APIs, PostgreSQL data. Experience with CRM systems, education platforms and corporate websites.",
-    "viewProjects": "View projects",
-    "downloadCv": "Download CV",
-    "architecture": {
-      "title": "Architecture Explorer",
-      "caption": "The four application layers I work across",
-      "layers": {
-        "interface": {
-          "name": "Interface",
-          "description": "UI, state, accessibility"
-        },
-        "application": {
-          "name": "Application",
-          "description": "APIs, business logic, real-time"
-        },
-        "services": {
-          "name": "Services",
-          "description": "Auth, access control, integrations"
-        },
-        "data": {
-          "name": "Data",
-          "description": "Schemas, migrations, caching"
-        }
-      }
-    }
-  },
-  "stub": {
-    "text": "This section is in progress."
-  }
+	"meta": {
+		"title": "Zair Ziyamdun — Fullstack Developer",
+		"description": "Fullstack developer based in Almaty: React, Next.js, NestJS, PostgreSQL. From interface to infrastructure."
+	},
+	"shell": {
+		"skipToContent": "Skip to content",
+		"system": "Personal System",
+		"mainNav": "Main navigation",
+		"openMenu": "Open menu",
+		"closeMenu": "Close menu",
+		"breadcrumbs": "Breadcrumbs"
+	},
+	"nav": {
+		"overview": "Overview",
+		"projects": "Projects",
+		"experience": "Experience",
+		"stack": "Stack",
+		"about": "About",
+		"contact": "Contact"
+	},
+	"theme": {
+		"label": "Theme",
+		"light": "Light",
+		"dark": "Dark",
+		"system": "System"
+	},
+	"locale": {
+		"label": "Language"
+	},
+	"experience": {
+		"label": "Experience settings",
+		"title": "Your experience. Your settings.",
+		"description": "Choose the level of motion and interactivity. The content is the same in every mode.",
+		"reducedMotion": "Your system asks for reduced motion, so Essential is selected by default.",
+		"modes": {
+			"essential": {
+				"name": "Essential",
+				"description": "No decorative motion or 3D. Fastest."
+			},
+			"balanced": {
+				"name": "Balanced",
+				"description": "Functional motion and smooth transitions."
+			},
+			"immersive": {
+				"name": "Immersive",
+				"description": "Interactive 3D models and expressive motion."
+			},
+			"custom": {
+				"name": "Custom",
+				"description": "Every setting on its own."
+			}
+		},
+		"flags": {
+			"motion": "Interface motion",
+			"transitions": "Page transitions",
+			"webgl": "3D / WebGL",
+			"parallax": "Parallax",
+			"cursor": "Interactive cursor"
+		}
+	},
+	"overview": {
+		"eyebrow": "Fullstack Developer · Almaty",
+		"name": "Zair Ziyamdun",
+		"tagline": "From interface to infrastructure.",
+		"summary": "I design and build web products end to end: React and Next.js interfaces, NestJS APIs, PostgreSQL data. Experience with CRM systems, education platforms and corporate websites.",
+		"viewProjects": "View projects",
+		"downloadCv": "Download CV",
+		"architecture": {
+			"title": "Architecture Explorer",
+			"caption": "The four application layers I work across",
+			"layers": {
+				"interface": {
+					"name": "Interface",
+					"description": "UI, state, accessibility"
+				},
+				"application": {
+					"name": "Application",
+					"description": "APIs, business logic, real-time"
+				},
+				"services": {
+					"name": "Services",
+					"description": "Auth, access control, integrations"
+				},
+				"data": {
+					"name": "Data",
+					"description": "Schemas, migrations, caching"
+				}
+			}
+		}
+	},
+	"stub": {
+		"text": "This section is in progress."
+	}
 }
