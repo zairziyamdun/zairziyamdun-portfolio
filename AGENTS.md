@@ -18,6 +18,7 @@
 | Файл | Зачем |
 | --- | --- |
 | [docs/BRIEF.md](docs/BRIEF.md) | Концепция, арт-дирекция, Experience Engine, motion, запреты — перед любой правкой дизайна или UX |
+| [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) | Фазы, задачи с ID, критический путь; оттуда — ссылки на архитектуру, дизайн-систему, Experience Engine, motion и качество |
 | [README.md](README.md) | Стек, команды, структура |
 | `node_modules/next/dist/docs/` | Документация Next.js 16 — перед кодом на Next |
 
