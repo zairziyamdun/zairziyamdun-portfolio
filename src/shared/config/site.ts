@@ -7,12 +7,12 @@ export const site = {
 	cvUrl: null as string | null
 } as const
 
-/** Блоки главной: ключ — id якоря и ключ перевода в `nav`. */
+/** Разделы главной в порядке страницы: ключ — id якоря и ключ перевода в `nav`. */
 export const sections = [
 	'work',
 	'capabilities',
-	'about',
 	'experience',
+	'about',
 	'contact'
 ] as const
 

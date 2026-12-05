@@ -1,22 +1,19 @@
 import { useTranslations } from 'next-intl'
-import { ExperiencePanel } from '@/features/experience-settings/ui/experience-panel'
 import { SectionNav } from '@/features/section-nav/ui/section-nav'
 import { Link } from '@/shared/i18n/navigation'
-import { cn } from '@/shared/lib/cn'
 import { Breadcrumbs } from './breadcrumbs'
-import { HeaderPrefs } from './header-prefs'
 import { MobileNav } from './mobile-nav'
+import { PrefsMenu } from './prefs-menu'
 
-const NAV_LINK =
-	'flex h-11 items-center whitespace-nowrap text-[0.8125rem] font-medium uppercase tracking-wide transition-colors duration-(--dur-fast)'
-
-/** Шапка по эталону: монограмма, разделы по центру, контакт и красная кнопка справа. */
+/**
+ * Шапка как строка разметки: монограмма, четыре раздела, одна кнопка
+ * настроек и единственный призыв. Контакты — только за красной кнопкой.
+ */
 export function SiteHeader() {
 	const t = useTranslations()
 
 	return (
-		<header className="sticky top-0 z-20 flex h-(--topbar-h) items-center gap-4 bg-bg/95 px-4 backdrop-blur-sm lg:gap-8 lg:px-10">
-			<MobileNav />
+		<header className="sticky top-0 z-20 flex h-(--topbar-h) items-center gap-3 border-border/60 border-b bg-bg/95 px-4 backdrop-blur-sm sm:px-8 lg:gap-8 lg:px-10">
 			<Link
 				href="/"
 				className="display-type flex min-h-11 items-center text-[2.5rem]"
@@ -30,28 +27,18 @@ export function SiteHeader() {
 			<Breadcrumbs />
 			<nav
 				aria-label={t('shell.mainNav')}
-				className="hidden lg:ml-4 lg:block xl:ml-[min(10vw,8rem)]"
+				className="hidden lg:ml-auto lg:block"
 			>
 				<SectionNav
 					layout="row"
 					exclude={['contact']}
 				/>
 			</nav>
-			<div className="ml-auto flex items-center gap-2 lg:gap-4">
+			<div className="ml-auto flex items-center gap-2 lg:ml-6 lg:gap-3">
+				<PrefsMenu />
 				<Link
 					href={{ pathname: '/', hash: 'contact' }}
-					className={cn(NAV_LINK, 'hidden hover:text-accent xl:flex')}
-				>
-					{t('nav.contact')}
-				</Link>
-				<HeaderPrefs />
-				<ExperiencePanel />
-				<Link
-					href={{ pathname: '/', hash: 'contact' }}
-					className={cn(
-						NAV_LINK,
-						'group gap-3 bg-crimson px-4 text-crimson-fg transition-[background-color,color,scale] hover:bg-fg hover:text-bg active:scale-[0.97] sm:px-6'
-					)}
+					className="group flex h-11 items-center gap-3 whitespace-nowrap bg-crimson px-4 font-medium text-[0.8125rem] text-crimson-fg uppercase tracking-wide transition-[background-color,color,scale] duration-(--dur-fast) hover:bg-fg hover:text-bg active:scale-[0.97] sm:px-6"
 				>
 					{t('actions.letsTalk')}
 					<span
@@ -61,6 +48,7 @@ export function SiteHeader() {
 						↗
 					</span>
 				</Link>
+				<MobileNav />
 			</div>
 		</header>
 	)

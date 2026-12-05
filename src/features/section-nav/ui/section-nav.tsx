@@ -8,7 +8,7 @@ import { useActiveSection } from '../model/use-active-section'
 
 type Layout = 'row' | 'column'
 
-/** Разделы главной: строкой в шапке, столбцом в мобильном меню. */
+/** Разделы главной: строкой в шапке, крупным столбцом в мобильном меню. */
 export function SectionNav({
 	layout = 'column',
 	exclude = [],
@@ -22,9 +22,7 @@ export function SectionNav({
 	const active = useActiveSection()
 
 	return (
-		<ul
-			className={cn(layout === 'row' ? 'flex gap-8 xl:gap-12' : 'grid gap-px')}
-		>
+		<ul className={cn(layout === 'row' ? 'flex gap-6 xl:gap-10' : 'grid')}>
 			{sections
 				.filter(key => !exclude.includes(key))
 				.map((key, index) => (
@@ -37,13 +35,13 @@ export function SectionNav({
 								'relative flex items-center gap-3 transition-colors duration-(--dur-fast)',
 								layout === 'row'
 									? 'h-11 whitespace-nowrap text-[0.8125rem] font-medium uppercase tracking-wide text-fg hover:text-accent after:absolute after:inset-x-0 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-(--dur-standard) after:ease-(--ease-sharp) aria-[current]:after:scale-x-100'
-									: 'label-mono h-11 px-3 text-fg-muted hover:bg-surface hover:text-fg aria-[current]:bg-surface aria-[current]:text-fg'
+									: 'display-type items-baseline border-border border-b py-3 text-[clamp(2.75rem,13vw,4.5rem)] hover:text-accent aria-[current]:text-accent'
 							)}
 						>
 							{layout === 'column' ? (
 								<span
 									aria-hidden="true"
-									className="w-5 text-accent"
+									className="label-mono w-6 text-accent"
 								>
 									{String(index + 1).padStart(2, '0')}
 								</span>
