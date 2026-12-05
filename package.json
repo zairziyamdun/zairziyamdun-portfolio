@@ -9,7 +9,7 @@
 		"typecheck": "next typegen && tsc --noEmit",
 		"lint": "biome check",
 		"format": "biome check --write",
-		"test": "vitest run",
+		"test": "vitest run --exclude \"**/.claude/**\"",
 		"check": "pnpm typecheck && pnpm lint && pnpm test",
 		"test:e2e": "playwright test"
 	},
