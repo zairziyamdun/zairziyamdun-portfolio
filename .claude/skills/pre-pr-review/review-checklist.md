@@ -9,8 +9,8 @@
   импортирует виджет, фича — фичу.
 - `src/app/**/page.tsx` — только `setRequestLocale` и рендер view.
   Метаданные — `generateMetadata` с переводами.
-- Новый раздел — в `shared/config/site.ts` (`sections`), иначе его не будет в
-  навигации и breadcrumbs.
+- Новый блок главной — в `shared/config/site.ts` (`sections`), иначе его не
+  будет в якорной навигации. Breadcrumbs — только на страницах кейсов.
 
 ## Тексты и контент — I18N-1, CONTENT-1
 
