@@ -1,1 +1,1 @@
-export const EXPERIENCE_STORAGE_KEY = "ps-experience";
+export const EXPERIENCE_STORAGE_KEY = 'ps-experience'
