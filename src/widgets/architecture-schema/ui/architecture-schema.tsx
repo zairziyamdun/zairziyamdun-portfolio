@@ -27,7 +27,7 @@ export function ArchitectureSchema() {
 					>
 						<span
 							aria-hidden="true"
-							className="absolute top-1/2 -left-[22px] size-2 -translate-y-1/2 border border-signal bg-bg"
+							className="absolute top-1/2 -left-[1.375rem] size-2 -translate-y-1/2 border border-signal bg-bg"
 						/>
 						<div className="flex items-baseline justify-between gap-4">
 							<h3 className="font-medium">{t(`layers.${key}.name`)}</h3>

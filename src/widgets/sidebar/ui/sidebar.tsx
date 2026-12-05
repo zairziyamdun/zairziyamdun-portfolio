@@ -1,8 +1,8 @@
 import { useTranslations } from 'next-intl'
+import { SectionNav } from '@/features/section-nav/ui/section-nav'
 import { site } from '@/shared/config/site'
 import { Link } from '@/shared/i18n/navigation'
 import { Monogram } from '@/shared/ui/monogram'
-import { SectionNav } from './section-nav'
 
 export function Sidebar() {
 	const t = useTranslations()
@@ -29,12 +29,12 @@ export function Sidebar() {
 				<SectionNav />
 			</nav>
 
-			<div className="grid gap-1 border-t border-border p-4">
+			<div className="grid gap-1 border-t border-border p-4 pointer-coarse:gap-0">
 				<a
 					href={site.github}
 					target="_blank"
 					rel="noreferrer"
-					className="label-mono text-fg-muted transition-colors duration-(--dur-fast) hover:text-fg"
+					className="label-mono text-fg-muted transition-colors duration-(--dur-fast) hover:text-fg pointer-coarse:py-3.5"
 				>
 					GitHub ↗
 				</a>
@@ -42,7 +42,7 @@ export function Sidebar() {
 					href={site.telegram}
 					target="_blank"
 					rel="noreferrer"
-					className="label-mono text-fg-muted transition-colors duration-(--dur-fast) hover:text-fg"
+					className="label-mono text-fg-muted transition-colors duration-(--dur-fast) hover:text-fg pointer-coarse:py-3.5"
 				>
 					Telegram ↗
 				</a>

@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { earlyScript } from '@/features/experience-settings/model/early-script'
 import { ExperienceSync } from '@/features/experience-settings/ui/experience-sync'
 import { routing } from '@/shared/i18n/routing'
+import { cn } from '@/shared/lib/cn'
 import { Sidebar } from '@/widgets/sidebar/ui/sidebar'
 import { Topbar } from '@/widgets/topbar/ui/topbar'
 import '../globals.css'
@@ -51,7 +52,7 @@ export default async function LocaleLayout({
 	return (
 		<html
 			lang={locale}
-			className={`${onest.variable} ${plexMono.variable}`}
+			className={cn(onest.variable, plexMono.variable)}
 			suppressHydrationWarning
 		>
 			<head>

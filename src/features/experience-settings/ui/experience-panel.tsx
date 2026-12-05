@@ -17,7 +17,7 @@ export function ExperiencePanel() {
 			<button
 				type="button"
 				popoverTarget={PANEL_ID}
-				className="flex h-8 items-center gap-2 rounded-md border border-border px-2.5 text-fg-muted transition-colors duration-(--dur-fast) hover:text-fg"
+				className="flex h-8 items-center gap-2 pointer-coarse:h-11 rounded-md border border-border px-2.5 text-fg-muted transition-colors duration-(--dur-fast) hover:text-fg"
 			>
 				<SlidersIcon />
 				<span className="label-mono hidden sm:inline">
@@ -31,7 +31,7 @@ export function ExperiencePanel() {
 				popover="auto"
 				role="dialog"
 				aria-label={t('label')}
-				className="fixed inset-auto top-[calc(var(--topbar-h)+8px)] right-4 m-0 max-h-[calc(100dvh-var(--topbar-h)-16px)] w-[min(360px,calc(100vw-2rem))] overflow-y-auto rounded-lg border border-border bg-bg p-0 text-fg shadow-[0_12px_32px_-16px_rgb(0_0_0/0.35)]"
+				className="fixed inset-auto top-[calc(var(--topbar-h)+0.5rem)] right-4 m-0 max-h-[calc(100dvh-var(--topbar-h)-1rem)] w-[min(22.5rem,calc(100vw-2rem))] overflow-y-auto rounded-lg border border-border bg-bg p-0 text-fg shadow-[0_0.75rem_2rem_-1rem_rgb(0_0_0/0.35)]"
 			>
 				<div className="border-b border-border p-4">
 					<p className="label-mono text-fg-muted">{t('label')}</p>
@@ -77,7 +77,7 @@ export function ExperiencePanel() {
 						{FLAGS.map(flag => (
 							<label
 								key={flag}
-								className="flex cursor-pointer items-center justify-between gap-4 text-sm"
+								className="flex min-h-8 cursor-pointer items-center justify-between gap-4 text-sm pointer-coarse:min-h-11"
 							>
 								{t(`flags.${flag}`)}
 								<input

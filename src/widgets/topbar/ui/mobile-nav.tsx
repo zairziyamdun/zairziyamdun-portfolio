@@ -2,8 +2,10 @@
 
 import { useTranslations } from 'next-intl'
 import { useRef } from 'react'
+import { LocaleSwitch } from '@/features/locale-switch/ui/locale-switch'
+import { SectionNav } from '@/features/section-nav/ui/section-nav'
+import { ThemeSwitch } from '@/features/theme-switch/ui/theme-switch'
 import { MenuIcon } from '@/shared/ui/icons'
-import { SectionNav } from '@/widgets/sidebar/ui/section-nav'
 
 const MENU_ID = 'mobile-nav'
 
@@ -16,7 +18,7 @@ export function MobileNav() {
 			<button
 				type="button"
 				popoverTarget={MENU_ID}
-				className="grid size-8 place-items-center rounded-md border border-border"
+				className="grid size-8 place-items-center pointer-coarse:size-11 rounded-md border border-border"
 			>
 				<MenuIcon />
 				<span className="sr-only">{t('openMenu')}</span>
@@ -25,11 +27,15 @@ export function MobileNav() {
 				ref={menu}
 				id={MENU_ID}
 				popover="auto"
-				className="fixed inset-auto top-[calc(var(--topbar-h)+8px)] left-4 m-0 w-[min(280px,calc(100vw-2rem))] rounded-lg border border-border bg-bg p-2 text-fg"
+				className="fixed inset-auto top-[calc(var(--topbar-h)+0.5rem)] left-4 m-0 w-[min(17.5rem,calc(100vw-2rem))] rounded-lg border border-border bg-bg p-2 text-fg"
 			>
 				<nav aria-label={t('mainNav')}>
 					<SectionNav onNavigate={() => menu.current?.hidePopover()} />
 				</nav>
+				<div className="mt-2 flex items-center justify-between gap-2 border-t border-border px-1 pt-3 sm:hidden">
+					<LocaleSwitch />
+					<ThemeSwitch />
+				</div>
 			</div>
 		</div>
 	)

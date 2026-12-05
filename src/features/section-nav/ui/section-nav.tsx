@@ -19,7 +19,7 @@ export function SectionNav({ onNavigate }: { onNavigate?: () => void }) {
 							href={href}
 							onClick={onNavigate}
 							aria-current={active ? 'page' : undefined}
-							className="group relative flex h-9 items-center gap-3 rounded-sm px-3 text-sm text-fg-muted transition-colors duration-(--dur-fast) hover:bg-surface hover:text-fg aria-[current=page]:bg-surface aria-[current=page]:text-fg"
+							className="group relative flex h-9 items-center pointer-coarse:h-11 gap-3 rounded-sm px-3 text-sm text-fg-muted transition-colors duration-(--dur-fast) hover:bg-surface hover:text-fg aria-[current=page]:bg-surface aria-[current=page]:text-fg"
 						>
 							<span
 								aria-hidden="true"

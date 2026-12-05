@@ -10,8 +10,11 @@ export function Topbar() {
 			<MobileNav />
 			<Breadcrumbs />
 			<div className="ml-auto flex items-center gap-2">
-				<LocaleSwitch />
-				<ThemeSwitch />
+				{/* На узком экране язык и тема — в мобильном меню, чтобы не было горизонтального скролла. */}
+				<div className="hidden items-center gap-2 sm:flex">
+					<LocaleSwitch />
+					<ThemeSwitch />
+				</div>
 				<ExperiencePanel />
 			</div>
 		</header>

@@ -41,8 +41,8 @@
 	--dur-signature: 800ms;
 	--ease-system: cubic-bezier(0.22, 1, 0.36, 1);
 
-	--sidebar-w: 232px;
-	--topbar-h: 56px;
+	--sidebar-w: 14.5rem;
+	--topbar-h: 3.5rem;
 }
 
 /* Essential и системное уменьшение движения: без переходов. */
