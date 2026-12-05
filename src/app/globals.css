@@ -17,6 +17,7 @@
 	--accent: #b5401c; /* #BE431D из брифа давал 4.35:1 на surface */
 	--accent-fg: #ffffff;
 	--signal: #f25a24;
+	--screen: #20221f;
 }
 
 [data-theme="dark"] {
@@ -29,6 +30,7 @@
 	--accent: #ff713e;
 	--accent-fg: #141615;
 	--signal: #f25a24;
+	--screen: #0b0c0b;
 }
 
 /* ── Движение ─────────────────────────────────────────────────────── */
@@ -40,6 +42,11 @@
 	--dur-expressive: 550ms;
 	--dur-signature: 800ms;
 	--ease-system: cubic-bezier(0.22, 1, 0.36, 1);
+	/* Персонажная анимация (робот на 404): циклы длиннее интерфейсных. */
+	--dur-boot: 2600ms;
+	--dur-dizzy: 1400ms;
+	--dur-idle: 3600ms;
+	--dur-blink: 5200ms;
 
 	--sidebar-w: 14.5rem;
 	--topbar-h: 3.5rem;
