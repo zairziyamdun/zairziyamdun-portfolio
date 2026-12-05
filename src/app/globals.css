@@ -240,6 +240,24 @@
 	animation-duration: var(--dur-standard);
 }
 
+/* Смена темы: новая тема раскрывается кругом от переключателя, старая стоит под ней. */
+:root[data-theme-switch]::view-transition-old(root) {
+	animation: none;
+}
+
+:root[data-theme-switch]::view-transition-new(root) {
+	animation: theme-wipe var(--dur-editorial) var(--ease-expressive);
+}
+
+@keyframes theme-wipe {
+	from {
+		clip-path: circle(0 at var(--theme-x) var(--theme-y));
+	}
+	to {
+		clip-path: circle(var(--theme-r) at var(--theme-x) var(--theme-y));
+	}
+}
+
 ::view-transition-group(.morph) {
 	animation-duration: 500ms;
 	animation-timing-function: var(--ease-precision);
