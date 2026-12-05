@@ -27,7 +27,7 @@ export function MobileNav() {
 				ref={menu}
 				id={MENU_ID}
 				popover="auto"
-				className="fixed inset-auto top-[calc(var(--topbar-h)+0.5rem)] left-4 m-0 w-[min(17.5rem,calc(100vw-2rem))] rounded-lg border border-border bg-bg p-2 text-fg"
+				className="fixed inset-auto top-[calc(var(--topbar-h)+0.5rem)] left-4 m-0 w-[min(20rem,calc(100vw-2rem))] rounded-lg border border-border bg-bg p-2 text-fg"
 			>
 				<nav aria-label={t('mainNav')}>
 					<SectionNav onNavigate={() => menu.current?.hidePopover()} />
