@@ -63,7 +63,7 @@ Phase 9  Production — DEP-001 сразу после M1, остальное п�
 **Objective:** инфраструктура проверки для всех следующих фаз. **Risks:** Playwright в CI удлиняет прогон — кэш браузеров. **DoD:** CI гоняет E2E на прод-сборке.
 
 - **FND-001** — ✅ Playwright + axe. *Зависит от:* —. *Файлы:* `playwright.config.ts`, `e2e/smoke.e2e.ts`, `e2e/a11y.e2e.ts`, `package.json` (`test:e2e`), `.gitignore`. *Готово:* `pnpm test:e2e` собирает и запускает `next start`, проходит smoke (E-01, E-02) и axe главной в двух темах. Size **M** (build).
-- **FND-002** — E2E в CI. *Зависит от:* FND-001. *Файлы:* `.github/workflows/ci.yml`. *Готово:* job `e2e` (Chromium) после `build`, кэш `~/.cache/ms-playwright`, артефакт отчёта при падении. Size **S**.
+- **FND-002** — ✅ E2E в CI. *Зависит от:* FND-001. *Файлы:* `.github/workflows/ci.yml`, `playwright.config.ts` (`E2E_SKIP_BUILD` — без второй сборки). *Готово:* шаг `pnpm test:e2e` (Chromium) после `build`, кэш `~/.cache/ms-playwright` по версии Playwright, отчёт и трассировки в артефактах при падении. Size **S**.
 - **FND-003** — адрес сайта. *Зависит от:* Q-02. *Файлы:* `src/shared/config/site.ts` (`siteUrl` из `NEXT_PUBLIC_SITE_URL` с проверкой), `.env.example`, README. *Готово:* сборка без переменной падает с понятной ошибкой в проде и использует `http://localhost:3000` в dev. Size **S**.
 - **FND-004** — обновить Biome 2.4.2 → 2.6.x и Tailwind 4.3.3 → 4.3.5 отдельным коммитом `chore(deps)`; переформатирование — отдельным коммитом. *Готово:* `pnpm check` зелёный, `$schema` в `biome.json` обновлён. Size **S** (build).
 - **FND-005** — зафиксировать React `19.3.x` (точная версия уже стоит) и записать в README причину: `@react-three/fiber` 9.8 требует `react <19.4`. Size **S**.
@@ -281,4 +281,4 @@ M3: 3D-002…3D-010, MOT-006 (по решению после прототипа)
 
 ## 6. Первая задача
 
-**FND-001 — Playwright + axe** (ветка `chore/e2e-setup`) — ✅ выполнена вместе с DS-002. Следующая — **FND-002**: E2E в CI, чтобы проверки шли на каждом PR. Владельцу параллельно стоит готовить материалы для Phase 3b (Q-09, Q-10) — это самый длинный внешний блокер.
+**FND-001 — Playwright + axe** (ветка `chore/e2e-setup`) — ✅ выполнена вместе с DS-002. FND-002 (E2E в CI) — ✅. Владельцу параллельно стоит готовить материалы для Phase 3b (Q-09, Q-10) — это самый длинный внешний блокер.
