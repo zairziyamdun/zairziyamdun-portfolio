@@ -26,7 +26,10 @@ export default defineConfig({
 		}
 	],
 	webServer: {
-		command: `pnpm build && pnpm start --port ${PORT}`,
+		// В CI сборка уже сделана предыдущим шагом — вторая заняла бы минуту впустую.
+		command: process.env.E2E_SKIP_BUILD
+			? `pnpm start --port ${PORT}`
+			: `pnpm build && pnpm start --port ${PORT}`,
 		url: `${baseURL}/ru`,
 		reuseExistingServer: !process.env.CI,
 		timeout: 240_000
