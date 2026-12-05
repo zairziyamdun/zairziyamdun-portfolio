@@ -3,8 +3,9 @@ import type { Scene } from '../types'
 
 /**
  * Обложка: шторка красной поверхности, имя собирается встречными волнами
- * букв, портрет въезжает справа, координаты «досчитываются». При уходе
- * со скроллом имя расходится в стороны, слои уходят с разной скоростью.
+ * букв из-под маски, портрет открывается справа, затем утверждение строками
+ * и кнопки; координаты «досчитываются». При уходе со скроллом имя
+ * расходится в стороны, слои уходят с разной скоростью.
  */
 export const heroScene: Scene = (root, { gsap, SplitText, desktop, depth }) => {
 	const q = gsap.utils.selector(root)
@@ -43,33 +44,14 @@ export const heroScene: Scene = (root, { gsap, SplitText, desktop, depth }) => {
 			},
 			0.3
 		)
+		// Сноска-звёздочка проявляется масштабом без поворота: это знак, а не украшение.
 		.from(
 			q('[data-a="asterisk"]'),
-			{ rotation: -270, scale: 0, ease: ease.snap, duration: 1 },
-			0.45
+			{ scale: 0, opacity: 0, ease: ease.cut, duration: dur.reveal },
+			0.5
 		)
 		.from(
-			q('[data-a="cross-y"]'),
-			{
-				scaleY: 0,
-				transformOrigin: '50% 0%',
-				ease: ease.precision,
-				duration: 0.6
-			},
-			0.6
-		)
-		.from(
-			q('[data-a="cross-x"]'),
-			{
-				scaleX: 0,
-				transformOrigin: '0% 50%',
-				ease: ease.precision,
-				duration: 0.6
-			},
-			0.7
-		)
-		.from(
-			q('[data-a="focus-rule"]'),
+			q('[data-a="layers-rule"]'),
 			{
 				scaleY: 0,
 				transformOrigin: '50% 0%',
@@ -78,18 +60,19 @@ export const heroScene: Scene = (root, { gsap, SplitText, desktop, depth }) => {
 			},
 			0.55
 		)
-		.from(q('[data-a="focus"]'), { yPercent: 110, stagger: 0.07 }, 0.65)
+		.from(q('[data-a="layer"]'), { yPercent: 110, stagger: 0.07 }, 0.65)
 		.from(
 			q('[data-a="statement"] .r-line > *'),
 			{ yPercent: 110, stagger: 0.08 },
 			0.7
 		)
+		.from(q('[data-a="sub"]'), { y: 24, opacity: 0, ease: ease.flow }, 0.85)
 		.from(
-			q('[data-a="arrow"]'),
-			{ x: -24, y: 24, opacity: 0, ease: ease.snap, duration: 0.7 },
-			0.85
+			q('[data-a="actions"] > *'),
+			{ y: 20, opacity: 0, stagger: 0.08, ease: ease.flow },
+			0.95
 		)
-		.from(q('[data-a="sub"]'), { x: 32, opacity: 0, ease: ease.flow }, 0.9)
+		.from(q('[data-a="footnote"]'), { opacity: 0, ease: ease.flow }, 1.1)
 
 	// Координаты «досчитываются» — техническая маркировка оживает последней.
 	const coords = q('[data-a="coord"]')
@@ -143,7 +126,6 @@ export const heroScene: Scene = (root, { gsap, SplitText, desktop, depth }) => {
 		.to(q('[data-a="surface-layer"]'), { yPercent: -16, scale: 1.04 }, 0)
 		.to(q('[data-a="portrait"]'), { yPercent: -5 }, 0)
 		.to(q('[data-a="coords"]'), { yPercent: -220 }, 0)
-		.to(q('[data-a="bottom"]'), { y: -48 }, 0)
 
 	return restore
 }

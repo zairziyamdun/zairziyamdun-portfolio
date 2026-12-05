@@ -1,36 +1,37 @@
-import { dur, ease, SCRUB } from '../tokens'
+import { dur, ease } from '../tokens'
 import type { Scene } from '../types'
 
 /**
- * Умения: заголовок въезжает справа на скролле, буквы поднимаются из-под маски,
- * строки собираются встречно — польза слева, технологии справа.
+ * Возможности — сухой ритм: красная плоскость раскрывается слева, заголовок
+ * режется строками, стрелка «щёлкает» вниз к списку. Каждая строка входит,
+ * когда до неё доходит чтение: линия прочерчивается, номер и название
+ * выходят из-под маски, польза и технологии проступают справа.
  */
-export const capabilitiesScene: Scene = (
-	root,
-	{ gsap, SplitText, desktop }
-) => {
+export const capabilitiesScene: Scene = (root, { gsap, desktop }) => {
 	const q = gsap.utils.selector(root)
-	const title = SplitText.create(q('[data-a="title"] .r-line > *'), {
-		type: 'chars'
-	})
 
 	gsap
 		.timeline({
 			defaults: { ease: ease.cut, duration: dur.reveal },
 			scrollTrigger: { trigger: root, start: 'top 75%' }
 		})
-		.from(q('[data-a="label"]'), { opacity: 0, x: -24, ease: ease.flow })
+		.from(q('[data-a="surface"]'), {
+			clipPath: 'inset(0% 100% 0% 0%)',
+			ease: ease.expressive,
+			duration: dur.editorial
+		})
+		.from(q('[data-a="label"]'), { opacity: 0, x: -20, ease: ease.flow }, 0.4)
 		.from(
-			title.chars,
-			{
-				yPercent: 100,
-				stagger: 0.025,
-				ease: ease.expressive,
-				duration: dur.editorial
-			},
-			0.05
+			q('[data-a="title"] .r-line > *'),
+			{ yPercent: 110, stagger: 0.1, duration: dur.editorial },
+			0.45
 		)
-		.from(q('[data-a="lead"]'), { opacity: 0, x: 40, ease: ease.flow }, 0.4)
+		.from(q('[data-a="lead"]'), { opacity: 0, y: 16, ease: ease.flow }, 0.75)
+		.from(
+			q('[data-a="arrow"]'),
+			{ x: -24, y: -24, opacity: 0, ease: ease.snap },
+			0.85
+		)
 
 	for (const row of q('[data-a="row"]')) {
 		const r = gsap.utils.selector(row)
@@ -45,30 +46,16 @@ export const capabilitiesScene: Scene = (
 				ease: ease.precision,
 				duration: 0.8
 			})
-			.from(r('[data-a="row-name"]'), { xPercent: -30, opacity: 0 }, 0.1)
+			.from(r('[data-a="row-index"]'), { opacity: 0 }, 0.15)
+			.from(
+				r('[data-a="row-name"]'),
+				{ clipPath: 'inset(0% 0% 100% 0%)', y: 16 },
+				0.15
+			)
 			.from(
 				r('[data-a="row-value"]'),
-				{ y: 24, opacity: 0, ease: ease.flow },
-				0.2
+				{ x: desktop ? 48 : 0, y: desktop ? 0 : 16, opacity: 0 },
+				0.3
 			)
-			.from(r('[data-a="row-meta"]'), { x: desktop ? 80 : 24, opacity: 0 }, 0.2)
 	}
-
-	if (!desktop) return
-	// Заголовок «приезжает» вместе со скроллом — секция входит справа целиком.
-	gsap.fromTo(
-		q('[data-a="title"]'),
-		{ xPercent: 18 },
-		{
-			xPercent: 0,
-			ease: 'none',
-			immediateRender: false,
-			scrollTrigger: {
-				trigger: root,
-				start: 'top bottom',
-				end: 'top 30%',
-				scrub: SCRUB
-			}
-		}
-	)
 }

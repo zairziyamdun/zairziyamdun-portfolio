@@ -2,37 +2,32 @@ import { dur, ease, SCRUB } from '../tokens'
 import type { Scene } from '../types'
 
 /**
- * Опыт — самая спокойная сцена: заголовок печатается по буквам из-под
- * маски, линия хронологии растёт со скроллом, запись в зоне чтения
- * получает полный цвет. Текст записей не прячется.
+ * Опыт — самая спокойная сцена: тёмная полоса раскрывается от центра к
+ * краям, заголовок режется строками, линия хронологии растёт со скроллом,
+ * а запись в зоне чтения получает полный цвет. Текст записей не прячется.
+ * Стек собирается спецификацией: вертикали прочерчиваются сверху, позиции
+ * выходят из-под маски столбцами.
  */
-export const experienceScene: Scene = (
-	root,
-	{ gsap, ScrollTrigger, SplitText }
-) => {
+export const experienceScene: Scene = (root, { gsap, ScrollTrigger }) => {
 	const q = gsap.utils.selector(root)
-	const title = SplitText.create(q('[data-a="title"]'), {
-		type: 'chars',
-		mask: 'chars'
-	})
 
 	gsap
 		.timeline({
 			defaults: { ease: ease.cut, duration: dur.reveal },
-			scrollTrigger: { trigger: root, start: 'top 75%' }
+			scrollTrigger: { trigger: root, start: 'top 80%' }
 		})
-		.from(q('[data-a="label"]'), { opacity: 0, x: -24, ease: ease.flow })
-		.from(title.chars, { yPercent: 110, stagger: 0.03 }, 0.05)
+		.from(q('[data-a="band"]'), {
+			clipPath: 'inset(0% 50% 0% 50%)',
+			ease: ease.expressive,
+			duration: dur.editorial
+		})
+		.from(q('[data-a="label"]'), { opacity: 0, x: -20, ease: ease.flow }, 0.4)
 		.from(
-			q('[data-a="rule"]'),
-			{
-				scaleX: 0,
-				transformOrigin: '0% 50%',
-				ease: ease.precision,
-				duration: dur.editorial
-			},
-			0.2
+			q('[data-a="title"] .r-line > *'),
+			{ yPercent: 110, stagger: 0.1, duration: dur.editorial },
+			0.45
 		)
+		.from(q('[data-a="lead"]'), { opacity: 0, y: 16, ease: ease.flow }, 0.7)
 
 	gsap.from(q('[data-a="progress"]'), {
 		scaleY: 0,
@@ -54,6 +49,32 @@ export const experienceScene: Scene = (
 			onToggle: self => row.toggleAttribute('data-active', self.isActive)
 		})
 	}
+
+	gsap
+		.timeline({
+			defaults: { ease: ease.cut, duration: dur.reveal },
+			scrollTrigger: {
+				trigger: q('[data-a="stack-title"]')[0],
+				start: 'top 85%'
+			}
+		})
+		.from(q('[data-a="stack-title"]'), {
+			clipPath: 'inset(100% 0% 0% 0%)',
+			y: 24
+		})
+		.from(
+			q('[data-a="stack-rule"]'),
+			{
+				scaleY: 0,
+				transformOrigin: '50% 0%',
+				stagger: 0.1,
+				ease: ease.precision,
+				duration: dur.editorial
+			},
+			0.15
+		)
+		.from(q('[data-a="stack-item"]'), { yPercent: 110, stagger: 0.03 }, 0.25)
+
 	return () => {
 		for (const row of rows) row.removeAttribute('data-active')
 	}
