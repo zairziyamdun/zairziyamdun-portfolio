@@ -125,7 +125,10 @@ export function Capabilities() {
 								<dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 font-mono text-[0.8125rem]">
 									<dt className="text-fg-muted uppercase">{t('tech')}</dt>
 									<dd>{tech.join(' · ')}</dd>
-									<dt className="text-fg-muted uppercase">{t('proof')}</dt>
+									{/* На тач-экране ссылки выше строки (цель 44px), подпись центруется по ним. */}
+									<dt className="text-fg-muted uppercase pointer-coarse:flex pointer-coarse:items-center">
+										{t('proof')}
+									</dt>
 									<dd className="flex flex-wrap gap-x-4">
 										{proof.map(slug => (
 											<Proof
