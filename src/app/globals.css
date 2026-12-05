@@ -14,7 +14,7 @@
 	--fg: #20221f;
 	--fg-muted: #62665e; /* #6C7068 из брифа давал 4.2:1 на surface */
 	--border: #d4d5ce;
-	--accent: #be431d;
+	--accent: #b5401c; /* #BE431D из брифа давал 4.35:1 на surface */
 	--accent-fg: #ffffff;
 	--signal: #f25a24;
 }

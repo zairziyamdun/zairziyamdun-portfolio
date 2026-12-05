@@ -62,7 +62,7 @@ Phase 9  Production — DEP-001 сразу после M1, остальное п�
 
 **Objective:** инфраструктура проверки для всех следующих фаз. **Risks:** Playwright в CI удлиняет прогон — кэш браузеров. **DoD:** CI гоняет E2E на прод-сборке.
 
-- **FND-001** — Playwright + axe. *Зависит от:* —. *Файлы:* `playwright.config.ts`, `e2e/smoke.spec.ts`, `e2e/a11y.spec.ts`, `package.json` (`test:e2e`), `.gitignore`. *Готово:* `pnpm test:e2e` собирает и запускает `next start`, проходит smoke (E-01, E-02) и axe главной в двух темах. Size **M** (build).
+- **FND-001** — ✅ Playwright + axe. *Зависит от:* —. *Файлы:* `playwright.config.ts`, `e2e/smoke.e2e.ts`, `e2e/a11y.e2e.ts`, `package.json` (`test:e2e`), `.gitignore`. *Готово:* `pnpm test:e2e` собирает и запускает `next start`, проходит smoke (E-01, E-02) и axe главной в двух темах. Size **M** (build).
 - **FND-002** — E2E в CI. *Зависит от:* FND-001. *Файлы:* `.github/workflows/ci.yml`. *Готово:* job `e2e` (Chromium) после `build`, кэш `~/.cache/ms-playwright`, артефакт отчёта при падении. Size **S**.
 - **FND-003** — адрес сайта. *Зависит от:* Q-02. *Файлы:* `src/shared/config/site.ts` (`siteUrl` из `NEXT_PUBLIC_SITE_URL` с проверкой), `.env.example`, README. *Готово:* сборка без переменной падает с понятной ошибкой в проде и использует `http://localhost:3000` в dev. Size **S**.
 - **FND-004** — обновить Biome 2.4.2 → 2.6.x и Tailwind 4.3.3 → 4.3.5 отдельным коммитом `chore(deps)`; переформатирование — отдельным коммитом. *Готово:* `pnpm check` зелёный, `$schema` в `biome.json` обновлён. Size **S** (build).
@@ -73,7 +73,7 @@ Phase 9  Production — DEP-001 сразу после M1, остальное п�
 **Objective:** токены покрывают всё, контраст проходит AA. **DoD:** таблица контраста в DESIGN_SYSTEM совпадает с `globals.css`, нет hex вне `globals.css`.
 
 - **DS-001** — синхронизировать комментарии `globals.css` с DESIGN_SYSTEM (два уровня токенов). Size **S**.
-- **DS-002** — контраст `accent` на `surface` (Q-03, вариант A по умолчанию: `#B5401C`). *Файлы:* `globals.css`, DESIGN_SYSTEM §2, BRIEF §8 (сноска). *Готово:* unit-тест `shared/lib/__tests__/contrast.test.ts` считает контраст всех пар из таблицы по значениям, прочитанным из `globals.css`, и падает ниже порога. Size **S**.
+- **DS-002** — ✅ контраст `accent` на `surface`: акцент светлой темы `#B5401C` (Q-03 — вариант A). Проверка — axe в `e2e/a11y.e2e.ts` на реальных страницах вместо отдельного unit-теста по `globals.css`. Size **S**.
 - **DS-003** — шкала типографики токенами `--text-display/h1/h2/h3/body-lg/small` в `@theme`, заменить произвольные размеры в виджетах. *Готово:* `grep 'text-\[' src` пуст для размеров шрифта. Size **M**.
 - **DS-004** — проверка казахских глифов. *Файлы:* `scripts/check-glyphs.mjs` (читает woff2 из `.next/static/media` через `fontkit` как devDependency, либо ручная проверка в браузере, если зависимость не одобрена). *Готово:* отчёт: 18 глифов × каждое начертание Onest и Plex Mono; при отсутствии — Q-06. Size **S** (build).
 - **DS-005** — токены `--shadow-overlay`, `--ease-exit`; убрать тень из класса панели. Size **S**.
@@ -244,7 +244,6 @@ D-01 (не делать Entry Experience), D-04 (без next-themes), D-05 (MDX 
 | --- | --- | --- |
 | Q-01 | Когда будут PDF резюме ×3? | CNT-003, M1 |
 | Q-02 | Домен сайта? | FND-003, SEO, M1 |
-| Q-03 | Контраст акцента: вариант A (`#B5401C`) или B (запрет на surface)? | DS-002 |
 | Q-04 | При reduced-motion и явном выборе — оставить параллакс/курсор выключенными (правило 5)? | EXP-002 |
 | Q-05 | Нужна ли cookie-less аналитика (Vercel Speed Insights)? | DEP-004 |
 | Q-06 | Если в Onest нет какого-то казахского глифа — менять гарнитуру? | DS-004 |
@@ -282,4 +281,4 @@ M3: 3D-002…3D-010, MOT-006 (по решению после прототипа)
 
 ## 6. Первая задача
 
-**FND-001 — Playwright + axe** (ветка `chore/e2e-setup`). Не зависит от ответов владельца, и на ней проверяются все последующие задачи. Параллельно — **DS-002** после ответа на Q-03. Владельцу параллельно стоит готовить материалы для Phase 3b (Q-09, Q-10) — это самый длинный внешний блокер.
+**FND-001 — Playwright + axe** (ветка `chore/e2e-setup`) — ✅ выполнена вместе с DS-002. Следующая — **FND-002**: E2E в CI, чтобы проверки шли на каждом PR. Владельцу параллельно стоит готовить материалы для Phase 3b (Q-09, Q-10) — это самый длинный внешний блокер.

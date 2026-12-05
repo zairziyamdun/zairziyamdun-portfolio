@@ -47,6 +47,7 @@
 ## Тесты
 
 - **Unit:** Vitest, файлы `*.test.ts` рядом с кодом в `__tests__/`. Чистая логика (расчёты, преобразования) выносится из компонентов и покрывается тестом.
+- **E2E и доступность:** Playwright + axe, файлы `e2e/*.e2e.ts` (не `*.spec.ts` — их подхватил бы Vitest). Запуск на прод-сборке: `pnpm test:e2e`; первый раз — `pnpm exec playwright install chromium`. Тексты в тестах — из словарей, не строками.
 
 ## Git и PR
 
@@ -69,6 +70,7 @@ pnpm lint        # Biome без правок
 pnpm format      # Biome с автоисправлением
 pnpm test        # Vitest
 pnpm check       # typecheck + lint + test
+pnpm test:e2e    # Playwright + axe на прод-сборке (порт 3100)
 ```
 
 <!-- BEGIN:nextjs-agent-rules -->
