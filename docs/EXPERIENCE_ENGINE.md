@@ -88,10 +88,10 @@ interface ResolvedExperience extends Flags {
 
 | Флаг | Essential | Balanced (по умолчанию) | Immersive | Custom |
 | --- | --- | --- | --- | --- |
-| motion — микровзаимодействия | off | on | on | выбор |
+| motion — микровзаимодействия и раскрытия при прокрутке | off | on | on | выбор |
 | transitions — переходы между страницами | off | on | on | выбор |
 | webgl — 3D | off | off | on | выбор |
-| parallax | off | off | on | выбор |
+| parallax — глубина обложки и кадров (≤ 4rem, только ≥ 64rem) | off | on | on | выбор |
 | cursor — интерактивный курсор | off | off | on | выбор |
 
 Матрица итоговых состояний (основные комбинации):
