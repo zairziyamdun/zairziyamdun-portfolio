@@ -22,7 +22,9 @@ export function SectionNav({
 	const active = useActiveSection()
 
 	return (
-		<ul className={cn(layout === 'row' ? 'flex gap-12' : 'grid gap-px')}>
+		<ul
+			className={cn(layout === 'row' ? 'flex gap-8 xl:gap-12' : 'grid gap-px')}
+		>
 			{sections
 				.filter(key => !exclude.includes(key))
 				.map((key, index) => (
@@ -34,7 +36,7 @@ export function SectionNav({
 							className={cn(
 								'relative flex items-center gap-3 transition-colors duration-(--dur-fast)',
 								layout === 'row'
-									? 'h-11 text-[0.8125rem] font-medium uppercase tracking-wide text-fg hover:text-accent after:absolute after:inset-x-0 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-(--dur-standard) after:ease-(--ease-sharp) aria-[current]:after:scale-x-100'
+									? 'h-11 whitespace-nowrap text-[0.8125rem] font-medium uppercase tracking-wide text-fg hover:text-accent after:absolute after:inset-x-0 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-(--dur-standard) after:ease-(--ease-sharp) aria-[current]:after:scale-x-100'
 									: 'label-mono h-11 px-3 text-fg-muted hover:bg-surface hover:text-fg aria-[current]:bg-surface aria-[current]:text-fg'
 							)}
 						>

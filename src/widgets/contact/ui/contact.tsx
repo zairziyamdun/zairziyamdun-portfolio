@@ -133,11 +133,12 @@ export function Contact() {
 				>
 					GitHub · {githubHandle}
 				</ExternalLink>
-				<span className="flex items-center gap-2 lg:ml-auto">
+				{/* На десктопе язык и тема — в шапке; здесь они для мобильного подвала. */}
+				<span className="flex items-center gap-2 lg:hidden">
 					<LocaleSwitch />
 					<ThemeSwitch />
 				</span>
-				<span className="label-mono text-fg-muted">
+				<span className="label-mono text-fg-muted lg:ml-auto">
 					{t('location')} · {t('copyright', { year: 2026 })}
 				</span>
 			</footer>

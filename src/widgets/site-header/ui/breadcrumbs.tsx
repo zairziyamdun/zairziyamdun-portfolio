@@ -15,7 +15,7 @@ export function Breadcrumbs() {
 	return (
 		<nav
 			aria-label={t('shell.breadcrumbs')}
-			className="hidden min-w-0 lg:block"
+			className="hidden min-w-0 xl:block"
 		>
 			<ol className="label-mono flex items-center gap-2 text-fg-muted">
 				<li>
