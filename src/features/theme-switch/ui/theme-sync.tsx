@@ -1,14 +1,15 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import { applyTheme, readTheme } from '../model/theme'
 
 /**
- * Страховка раннего скрипта: на 404 Next отдаёт аварийную оболочку и рисует
- * layout в браузере, где inline-скрипт из `<head>` уже не выполняется.
+ * Возвращает тему на <html> до отрисовки. Нужна там, где ранний скрипт уже
+ * не помогает: при смене языка React пересоздаёт корневой layout и снимает
+ * с <html> все атрибуты, а на 404 Next рисует layout прямо в браузере.
  */
 export function ThemeSync() {
-	useEffect(() => {
+	useLayoutEffect(() => {
 		applyTheme(readTheme())
 	}, [])
 	return null
