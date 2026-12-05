@@ -1,5 +1,5 @@
+import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { MediaPlaceholder } from '@/shared/ui/media-placeholder'
 
 const FACTS = [
 	{ value: '1+', key: 'years' },
@@ -69,10 +69,16 @@ export function ProofStrip() {
 					data-a="frame-media"
 					className="h-full"
 				>
-					<MediaPlaceholder
-						label={t('landscape')}
-						className="h-full min-h-32"
-					/>
+					{/* Вложенный слой нужен скрабу параллакса сцены proof. */}
+					<div className="relative h-full min-h-32">
+						<Image
+							src="/images/mountains.webp"
+							alt={t('landscape')}
+							fill
+							sizes="(min-width: 64rem) 44vw, 100vw"
+							className="object-cover object-[50%_35%] grayscale"
+						/>
+					</div>
 				</div>
 			</div>
 		</section>

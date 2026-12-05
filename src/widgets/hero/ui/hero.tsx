@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 import { maskLineTags } from '@/shared/ui/mask-lines'
@@ -135,23 +136,19 @@ export function Hero() {
 						))}
 					</p>
 				</div>
-				{/* Заглушка вырезанного портрета: прозрачная, чтобы красный блок читался как на эталоне. */}
+				{/* Портрет — первый экран, поэтому грузится с приоритетом; сверху оставлено место координатам. */}
 				<div
 					data-a="portrait"
-					className="absolute right-0 bottom-0 left-0 h-[88%] lg:h-[92%]"
+					className="absolute right-0 bottom-0 left-0 h-[74%] overflow-hidden lg:h-[82%]"
 				>
-					<div
-						role="img"
-						aria-label={t('portrait')}
-						className="grid h-full place-items-center border border-fg/40 border-dashed"
-					>
-						<span
-							aria-hidden="true"
-							className="label-mono max-w-[24ch] bg-bg px-3 py-2 text-center leading-relaxed"
-						>
-							[{t('portrait')}]
-						</span>
-					</div>
+					<Image
+						src="/images/portrait.webp"
+						alt={t('portrait')}
+						fill
+						priority
+						sizes="(min-width: 64rem) 40vw, 90vw"
+						className="object-cover object-[50%_30%] grayscale"
+					/>
 				</div>
 			</div>
 		</section>
