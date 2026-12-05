@@ -25,7 +25,6 @@
 	--band-muted: #aaa9a5; /* Steel, 7.8:1 на Carbon */
 	--band-border: #3a3936;
 	--band-accent: #ec5f72; /* Crimson на Carbon даёт 2.3:1 — светлее */
-	--placeholder: #cfcac0;
 }
 
 [data-theme="dark"] {
@@ -46,7 +45,6 @@
 	--band-muted: #aaa9a5;
 	--band-border: #2e2d2b;
 	--band-accent: #ec5f72;
-	--placeholder: #2a2927;
 }
 
 /* ── Движение ─────────────────────────────────────────────────────── */
@@ -122,7 +120,6 @@
 	--color-band-muted: var(--band-muted);
 	--color-band-border: var(--band-border);
 	--color-band-accent: var(--band-accent);
-	--color-placeholder: var(--placeholder);
 
 	--font-display:
 		var(--font-sofia-condensed), "Arial Narrow", ui-sans-serif, sans-serif;
@@ -179,25 +176,6 @@
 	text-transform: uppercase;
 	line-height: 0.86;
 	letter-spacing: -0.01em;
-}
-
-/* Заглушка медиа до реального снимка: штриховка, а не пустой прямоугольник. */
-@utility hatch {
-	background-color: var(--placeholder);
-	background-image: repeating-linear-gradient(
-		135deg,
-		rgb(0 0 0 / 0.07) 0 1px,
-		transparent 1px 0.75rem
-	);
-}
-
-/* Тёмная или красная плашка до кадра: штриховка поверх цвета плитки. */
-@utility hatch-dark {
-	background-image: repeating-linear-gradient(
-		135deg,
-		rgb(255 255 255 / 0.06) 0 1px,
-		transparent 1px 0.75rem
-	);
 }
 
 /* ── Сцены (MOTION_SPEC §3) ──────────────────────────────────────────
