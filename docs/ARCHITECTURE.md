@@ -69,10 +69,10 @@ app → views → widgets → features → entities → shared
 | Клиентский остров | Зачем клиент | Вес |
 | --- | --- | --- |
 | `ExperienceSync` | подписки на `matchMedia`, перенос флагов на `<html>` | малый |
-| `ExperiencePanel` | состояние формы | малый |
+| `ExperienceModes` | выбор режима анимации | малый |
+| `PrefsMenu`, `MobileNav` | меню настроек и лист меню на `popover` | малый |
 | `ThemeSwitch`, `LocaleSwitch` | клики, `useSyncExternalStore` | малый |
 | `SectionNav` (`useActiveSection`) | IntersectionObserver | малый |
-| `MobileNav` | открытие меню | малый |
 | `ArchitectureExplorerScene` | WebGL | большой, `next/dynamic` + условие `webgl` |
 | `CommandPalette` | клавиатура, поиск | средний, загрузка по первому Ctrl/Cmd+K или клику |
 

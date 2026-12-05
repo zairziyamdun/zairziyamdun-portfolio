@@ -7,7 +7,7 @@
 | Уровень | Пример | Где |
 | --- | --- | --- |
 | Primitive | `#BE431D`, `220ms` | только внутри `globals.css`, в компонентах запрещены (UI-1) |
-| Semantic | `--bg`, `--surface`, `--fg`, `--fg-muted`, `--border`, `--accent`, `--accent-fg`, `--crimson`, `--band-*`, `--placeholder`, `--dur-*`, `--ease-system` | CSS-переменные, переключаются `data-theme` |
+| Semantic | `--bg`, `--surface`, `--fg`, `--fg-muted`, `--border`, `--accent`, `--accent-fg`, `--crimson`, `--band-*`, `--dur-*`, `--ease-system` | CSS-переменные, переключаются `data-theme` |
 | Tailwind-утилиты | `bg-surface`, `text-fg-muted`, `duration-(--dur-fast)` | `@theme inline` над семантическими |
 | Component | `--topbar-h` | появляются, только когда значение нужно в нескольких местах |
 
