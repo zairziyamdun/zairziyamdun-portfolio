@@ -1,0 +1,345 @@
+/*
+ * Робот на 404. Сценарий: выключен (глаза-крестики, голова набок) →
+ * перезагрузка (антенна мигает, по экрану бежит полоса) → улыбается, машет и
+ * дальше живёт: дышит, моргает, следит за курсором. Клик — кружится до
+ * крестиков в глазах.
+ *
+ * Финальный кадр каждой анимации совпадает с позой покоя: при
+ * `data-motion="off"` длительности обнуляются и сразу виден улыбающийся робот.
+ */
+
+.robot :where(g, rect, circle, ellipse, path) {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+.robot-shell {
+	fill: var(--surface);
+	stroke: var(--fg);
+	stroke-width: 2.5;
+}
+
+.robot-stroke {
+	fill: none;
+	stroke: var(--fg);
+	stroke-width: 2.5;
+	stroke-linecap: round;
+}
+
+.robot-stroke-signal {
+	fill: none;
+	stroke: var(--signal);
+	stroke-linecap: round;
+}
+
+.robot-fill-signal {
+	fill: var(--signal);
+}
+
+.robot-screen {
+	fill: var(--screen);
+}
+
+.robot-shadow {
+	fill: var(--border);
+	animation: robot-shadow var(--dur-idle) ease-in-out var(--dur-boot) infinite;
+}
+
+.robot-core {
+	fill: var(--screen);
+	stroke: var(--signal);
+	stroke-width: 3;
+	animation: robot-power var(--dur-idle) ease-in-out var(--dur-boot) infinite;
+}
+
+.robot-antenna {
+	fill: var(--signal);
+	animation:
+		robot-antenna-boot var(--dur-boot) linear both,
+		robot-power var(--dur-idle) ease-in-out var(--dur-boot) infinite;
+}
+
+/* ── Старт ──────────────────────────────────────────────────────────── */
+
+.robot-boot {
+	transform-origin: 50% 100%;
+	animation: robot-boot var(--dur-boot) var(--ease-system) both;
+}
+
+.robot-cross-boot {
+	animation: robot-cross-out var(--dur-boot) linear both;
+}
+
+.robot-eyes {
+	animation:
+		robot-eyes-in var(--dur-boot) linear both,
+		robot-blink var(--dur-blink) ease-in-out var(--dur-boot) infinite;
+}
+
+.robot-smile {
+	stroke-dasharray: 1;
+	animation: robot-smile var(--dur-boot) var(--ease-system) both;
+}
+
+.robot-scan {
+	fill: var(--signal);
+	opacity: 0;
+	animation: robot-scan var(--dur-boot) linear both;
+}
+
+.robot-arm-right {
+	transform-origin: 50% 8%;
+	animation: robot-wave var(--dur-signature) ease-in-out
+		calc(var(--dur-boot) * 0.85) 2;
+}
+
+/* ── Жизнь ──────────────────────────────────────────────────────────── */
+
+.robot-bob {
+	animation: robot-bob var(--dur-idle) ease-in-out var(--dur-boot) infinite;
+}
+
+.robot-look {
+	translate: var(--look-x, 0) var(--look-y, 0);
+	transition: translate var(--dur-standard) var(--ease-system);
+}
+
+.robot-cross-dizzy {
+	opacity: 0;
+}
+
+.robot[data-dizzy] .robot-spin {
+	animation: robot-spin var(--dur-dizzy) var(--ease-system);
+}
+
+.robot[data-dizzy] .robot-face {
+	animation: robot-face-off var(--dur-dizzy) linear;
+}
+
+.robot[data-dizzy] .robot-cross-dizzy {
+	animation: robot-face-on var(--dur-dizzy) linear;
+}
+
+.robot-hint {
+	display: none;
+}
+
+@media (pointer: fine) {
+	[data-motion="on"] .robot {
+		cursor: pointer;
+	}
+
+	[data-motion="on"] .robot-hint {
+		display: block;
+	}
+}
+
+@keyframes robot-boot {
+	0%,
+	40% {
+		rotate: -9deg;
+		translate: 0 0.25rem;
+	}
+	47% {
+		rotate: 5deg;
+		translate: 0 -0.25rem;
+	}
+	54% {
+		rotate: -2deg;
+	}
+	62%,
+	100% {
+		rotate: 0deg;
+		translate: 0 0;
+	}
+}
+
+@keyframes robot-cross-out {
+	0%,
+	40% {
+		opacity: 1;
+	}
+	42% {
+		opacity: 0;
+	}
+	44% {
+		opacity: 1;
+	}
+	47% {
+		opacity: 0;
+	}
+	49% {
+		opacity: 0.6;
+	}
+	52%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes robot-eyes-in {
+	0%,
+	55% {
+		opacity: 0;
+	}
+	57% {
+		opacity: 1;
+	}
+	59% {
+		opacity: 0.2;
+	}
+	62%,
+	100% {
+		opacity: 1;
+	}
+}
+
+@keyframes robot-smile {
+	/* Скруглённый конец линии виден и при полном смещении — прячем его. */
+	0%,
+	64% {
+		stroke-dashoffset: 1;
+		opacity: 0;
+	}
+	65% {
+		opacity: 1;
+	}
+	88%,
+	100% {
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes robot-scan {
+	0%,
+	41% {
+		opacity: 0;
+		translate: 0 0;
+	}
+	43% {
+		opacity: 0.7;
+	}
+	56% {
+		opacity: 0.7;
+		translate: 0 4.5rem;
+	}
+	58%,
+	100% {
+		opacity: 0;
+		translate: 0 4.5rem;
+	}
+}
+
+@keyframes robot-antenna-boot {
+	0%,
+	42% {
+		fill: var(--fg-muted);
+	}
+	45% {
+		fill: var(--signal);
+	}
+	48% {
+		fill: var(--fg-muted);
+	}
+	51%,
+	100% {
+		fill: var(--signal);
+	}
+}
+
+@keyframes robot-wave {
+	0%,
+	100% {
+		rotate: 0deg;
+	}
+	30% {
+		rotate: -28deg;
+	}
+	65% {
+		rotate: -12deg;
+	}
+}
+
+@keyframes robot-bob {
+	0%,
+	100% {
+		translate: 0 0;
+	}
+	50% {
+		translate: 0 -0.375rem;
+	}
+}
+
+@keyframes robot-shadow {
+	0%,
+	100% {
+		scale: 1;
+	}
+	50% {
+		scale: 0.86;
+	}
+}
+
+@keyframes robot-power {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.55;
+	}
+}
+
+@keyframes robot-blink {
+	0%,
+	93%,
+	100% {
+		scale: 1 1;
+	}
+	96% {
+		scale: 1 0.1;
+	}
+}
+
+@keyframes robot-spin {
+	0% {
+		rotate: 0deg;
+	}
+	35% {
+		rotate: 380deg;
+	}
+	50% {
+		rotate: 345deg;
+	}
+	65% {
+		rotate: 368deg;
+	}
+	80% {
+		rotate: 356deg;
+	}
+	100% {
+		rotate: 360deg;
+	}
+}
+
+@keyframes robot-face-off {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	12%,
+	82% {
+		opacity: 0;
+	}
+}
+
+@keyframes robot-face-on {
+	0%,
+	100% {
+		opacity: 0;
+	}
+	12%,
+	82% {
+		opacity: 1;
+	}
+}

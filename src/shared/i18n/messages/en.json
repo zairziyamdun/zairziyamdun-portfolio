@@ -228,5 +228,20 @@
 		"period": "Period",
 		"site": "Product website",
 		"nda": "The code is commercial and private. This page covers the problems and solutions without client data."
+	},
+	"notFound": {
+		"label": "Error 404",
+		"title": "This page doesn’t exist",
+		"text": "The link is outdated or the address has a typo. The robot looked — nothing here.",
+		"home": "Go home",
+		"projects": "See projects",
+		"robotHint": "Go on, poke the robot"
+	},
+	"error": {
+		"label": "Error",
+		"title": "Something broke",
+		"text": "The page didn’t load. Try again or go back home.",
+		"retry": "Try again",
+		"home": "Go home"
 	}
 }
