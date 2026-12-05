@@ -26,7 +26,7 @@ pnpm dev         # http://localhost:3000 → /ru
 pnpm build       # прод-сборка
 pnpm typecheck   # типы маршрутов + tsc
 pnpm lint        # Biome
-pnpm format      # Biome с автоисправлением
+pnpm format      # Biome с автоисправлением (табы, без `;`, одинарные кавычки)
 pnpm test        # Vitest
 pnpm check       # typecheck + lint + test
 ```
