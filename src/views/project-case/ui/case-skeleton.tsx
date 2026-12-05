@@ -1,6 +1,6 @@
 /**
  * Оболочка кейса, пока подгружается его содержимое: повторяет сетку шапки
- * кейса и слот видео, чтобы при появлении текста ничего не прыгало.
+ * кейса и слот схемы, чтобы при появлении текста ничего не прыгало.
  */
 export function CaseSkeleton() {
 	return (
@@ -17,7 +17,7 @@ export function CaseSkeleton() {
 				</div>
 				<div className="h-40 bg-surface lg:col-span-4" />
 			</div>
-			<div className="mt-12 aspect-video w-full bg-surface" />
+			<div className="mt-12 aspect-[4/3] w-full bg-surface" />
 		</div>
 	)
 }
