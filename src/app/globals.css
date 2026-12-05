@@ -58,9 +58,17 @@
 	--dur-expressive: 550ms;
 	--dur-signature: 800ms;
 	--ease-system: cubic-bezier(0.22, 1, 0.36, 1);
-	/* Резкое точное движение типографики — контраст к плавному --ease-system. */
-	--ease-sharp: cubic-bezier(0.76, 0, 0.24, 1);
-	--stagger: 90ms;
+	/* Cut & Flow (MOTION_SPEC §2): точная физика текста и линий против плавной физики изображений. */
+	--ease-precision: cubic-bezier(0.77, 0, 0.18, 1);
+	--ease-fluid: var(--ease-system);
+	--ease-expressive: cubic-bezier(0.87, 0, 0.13, 1);
+	--ease-responsive: cubic-bezier(0.2, 0, 0, 1);
+	--ease-sharp: var(--ease-precision);
+	--dur-micro: 180ms;
+	--dur-ui: 300ms;
+	--dur-reveal: 650ms;
+	--dur-editorial: 900ms;
+	--stagger: 70ms;
 	/* Персонажная анимация (робот на 404): циклы длиннее интерфейсных. */
 	--dur-boot: 2600ms;
 	--dur-dizzy: 1400ms;
@@ -142,7 +150,7 @@
 
 	:focus-visible {
 		outline: 2px solid var(--accent);
-		outline-offset: 2px;
+		outline-offset: 3px;
 	}
 
 	::selection {
@@ -187,51 +195,72 @@
 	);
 }
 
-/* ── Появление ───────────────────────────────────────────────────────
-   Только при data-motion="on": без него элементы сразу в конечном
-   состоянии, и страница не ждёт анимацию. */
-@keyframes line-in {
-	from {
-		transform: translateY(105%);
-	}
-	to {
-		transform: none;
+/* ── Сцены (MOTION_SPEC §3) ──────────────────────────────────────────
+   Хореографию строит GSAP (features/motion). До запуска сцен их содержимое
+   скрыто, но только при data-motion="on" и data-reveal-ready: без JS,
+   при ошибке и в Essential всё видно сразу; ранний скрипт снимает
+   скрытие через 2,5 с, если режиссёр так и не запустился. */
+:root[data-motion="on"][data-reveal-ready]:not([data-motion-live])
+	[data-scene] {
+	visibility: hidden;
+}
+
+/* Маска строки: запас по вертикали, чтобы не резать выносные элементы. */
+.r-line {
+	display: block;
+	overflow: hidden;
+	padding-block: 0.06em;
+	margin-block: -0.06em;
+}
+
+.r-line > *,
+.r-soft,
+.r-soft > * {
+	display: block;
+}
+
+/* ── Микровзаимодействия (MOTION_SPEC §5) ────────────────────────── */
+
+/* Линия под ссылкой прочерчивается слева и уходит вправо. */
+.u-link {
+	background:
+		linear-gradient(currentColor, currentColor) no-repeat right bottom / 0 1px;
+	transition: background-size var(--dur-ui) var(--ease-precision);
+}
+
+.u-link:hover,
+.u-link:focus-visible {
+	background-position: left bottom;
+	background-size: 100% 1px;
+}
+
+/* ── Переходы между страницами (MOTION_SPEC §6) ──────────────────── */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: var(--dur-standard);
+}
+
+::view-transition-group(.morph) {
+	animation-duration: 500ms;
+	animation-timing-function: var(--ease-precision);
+}
+
+::view-transition-image-pair(.morph) {
+	animation-name: via-blur;
+}
+
+@keyframes via-blur {
+	40% {
+		filter: blur(3px);
 	}
 }
 
-@keyframes mask-in {
-	from {
-		clip-path: inset(100% 0 0 0);
-	}
-	to {
-		clip-path: inset(0);
-	}
-}
-
-[data-motion="on"] .reveal-line > * {
-	animation: line-in var(--dur-expressive) var(--ease-sharp) both;
-	animation-delay: calc(var(--i, 0) * var(--stagger));
-}
-
-[data-motion="on"] .reveal-mask {
-	animation: mask-in var(--dur-signature) var(--ease-system) both;
-	animation-delay: calc(3 * var(--stagger));
-}
-
-/* «Flexible» меняет насыщенность при прокрутке — гибкость внутри строгой строки. */
-@supports (animation-timeline: view()) {
-	@keyframes flex-weight {
-		from {
-			font-variation-settings: "wght" 450;
-		}
-		to {
-			font-variation-settings: "wght" 800;
-		}
-	}
-
-	[data-motion="on"] .flex-word {
-		animation: flex-weight linear both;
-		animation-timeline: view();
-		animation-range: entry 0% entry 100%;
-	}
+:root:is([data-transitions="off"], [data-motion="off"])::view-transition-group(
+		*
+	),
+:root:is([data-transitions="off"], [data-motion="off"])::view-transition-old(*),
+:root:is([data-transitions="off"], [data-motion="off"])::view-transition-new(
+		*
+	) {
+	animation: none;
 }

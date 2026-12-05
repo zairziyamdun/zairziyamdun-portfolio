@@ -63,6 +63,8 @@ export default async function LocaleLayout({
 	return (
 		<html
 			lang={locale}
+			// Next отключает плавную прокрутку на время смены маршрута: кейс открывается сверху, без проезда.
+			data-scroll-behavior="smooth"
 			className={cn(onest.variable, sofiaCondensed.variable, plexMono.variable)}
 			suppressHydrationWarning
 		>

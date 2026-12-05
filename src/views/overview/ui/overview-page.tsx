@@ -1,3 +1,4 @@
+import { MotionDirector } from '@/features/motion/ui/motion-director'
 import { About } from '@/widgets/about/ui/about'
 import { Capabilities } from '@/widgets/capabilities/ui/capabilities'
 import { Contact } from '@/widgets/contact/ui/contact'
@@ -17,6 +18,7 @@ export function OverviewPage() {
 			<Capabilities />
 			<Experience />
 			<Contact />
+			<MotionDirector />
 		</>
 	)
 }

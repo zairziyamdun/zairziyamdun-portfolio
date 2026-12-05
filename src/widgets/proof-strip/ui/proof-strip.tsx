@@ -7,15 +7,26 @@ const FACTS = [
 	{ value: 'E2E', key: 'e2e' }
 ] as const
 
-/** Полоса фактов: три подтверждённых резюме числа и широкий кадр справа. */
+/** Короткая пауза после обложки: числа собираются из отдельных знаков, кадр открывается справа. */
 export function ProofStrip() {
 	const t = useTranslations('proof')
 
 	return (
 		<section
 			aria-labelledby="proof-title"
-			className="grid border-border border-y lg:grid-cols-[56fr_44fr]"
+			data-scene="proof"
+			className="relative grid lg:grid-cols-[56fr_44fr]"
 		>
+			<span
+				aria-hidden="true"
+				data-a="rule-top"
+				className="absolute inset-x-0 top-0 h-px bg-border"
+			/>
+			<span
+				aria-hidden="true"
+				data-a="rule-bottom"
+				className="absolute inset-x-0 bottom-0 h-px bg-border"
+			/>
 			<h2
 				id="proof-title"
 				className="sr-only"
@@ -23,24 +34,47 @@ export function ProofStrip() {
 				{t('title')}
 			</h2>
 			<dl className="grid grid-cols-3 px-4 py-6 lg:px-10 lg:py-4">
-				{FACTS.map(({ value, key }) => (
+				{FACTS.map(({ value, key }, index) => (
 					<div
 						key={key}
-						className="flex flex-col-reverse justify-end gap-2 border-border not-first:border-l not-first:pl-4 sm:not-first:pl-8 lg:not-first:pl-12"
+						className="relative flex flex-col-reverse justify-end gap-2 not-first:pl-4 sm:not-first:pl-8 lg:not-first:pl-12"
 					>
-						<dt className="max-w-[14ch] text-[0.75rem] leading-tight font-medium uppercase sm:text-[0.8125rem]">
+						{index > 0 ? (
+							<span
+								aria-hidden="true"
+								data-a="divider"
+								className="absolute inset-y-0 left-0 w-px bg-border"
+							/>
+						) : null}
+						<dt
+							data-a="caption"
+							className="max-w-[14ch] text-[0.75rem] leading-tight font-medium uppercase sm:text-[0.8125rem]"
+						>
 							{t(key)}
 						</dt>
-						<dd className="display-type text-[clamp(2.5rem,5vw,3.5rem)]">
+						<dd
+							data-a="number"
+							className="display-type text-[clamp(2.5rem,5vw,3.5rem)]"
+						>
 							{value}
 						</dd>
 					</div>
 				))}
 			</dl>
-			<MediaPlaceholder
-				label={t('landscape')}
-				className="min-h-32 lg:min-h-0"
-			/>
+			<div
+				data-a="frame"
+				className="min-h-32 overflow-hidden lg:min-h-0"
+			>
+				<div
+					data-a="frame-media"
+					className="h-full"
+				>
+					<MediaPlaceholder
+						label={t('landscape')}
+						className="h-full min-h-32"
+					/>
+				</div>
+			</div>
 		</section>
 	)
 }

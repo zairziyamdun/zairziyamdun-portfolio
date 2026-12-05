@@ -1,4 +1,5 @@
 import { useMessages, useTranslations } from 'next-intl'
+import { ViewTransition } from 'react'
 import type { Project } from '@/entities/project/model/projects'
 import { projects } from '@/entities/project/model/projects'
 import { Link } from '@/shared/i18n/navigation'
@@ -24,8 +25,15 @@ export function ProjectCasePage({ project }: { project: Project }) {
 					<p className="label-mono text-fg-muted">
 						{String(number).padStart(2, '0')} · {t(`${p}.type`)}
 					</p>
-					<h1 className="mt-4 text-5xl font-medium tracking-[-0.03em] sm:text-6xl">
-						{project.name}
+					{/* Название продолжает плитку главной: тот же объект, раскрытый полностью. */}
+					<h1 className="display-type mt-4 text-[clamp(4rem,12vw,8rem)]">
+						<ViewTransition
+							name={`project-title-${project.slug}`}
+							share="morph"
+							default="none"
+						>
+							<span className="inline-block">{project.name}</span>
+						</ViewTransition>
 					</h1>
 					<p className="mt-6 max-w-[62ch] text-xl text-pretty">
 						{t(`${p}.summary`)}

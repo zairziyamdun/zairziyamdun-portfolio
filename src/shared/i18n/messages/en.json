@@ -168,7 +168,7 @@
 		"firstName": "Zair",
 		"lastName": "Ziyamdun",
 		"label": "Fullstack engineer — product builder",
-		"statement": "I build digital products<br></br>at the intersection of<br></br><accent>technology and design.</accent>",
+		"statement": "<l>I build digital products</l><l>at the intersection of</l><l><accent>technology and design.</accent></l>",
 		"sub": "From idea to production. I design, develop and ship scalable, functional and visually strong products.",
 		"location": "Almaty, KZ",
 		"portrait": "Cut-out portrait · B/W · photo coming soon",
@@ -186,7 +186,7 @@
 		"landscape": "Mountain landscape · B/W · photo coming soon"
 	},
 	"work": {
-		"title": "Selected<br></br>projects",
+		"title": "<l>Selected</l><l>projects</l>",
 		"lead": "Real products, real problems, real results.",
 		"tiles": {
 			"opkit": "Operational CRM for business processes",
@@ -195,7 +195,7 @@
 		}
 	},
 	"capabilities": {
-		"title": "What I<br></br>build.",
+		"title": "<l>What I</l><l>build.</l>",
 		"lead": "Value first, technology second. Each line points to a project where I did it.",
 		"tech": "Technology",
 		"proof": "Where",
@@ -237,7 +237,7 @@
 	},
 	"about": {
 		"label": "Philosophy",
-		"title": "Strict<br></br>in principles.<br></br><flex>Flexible</flex><br></br>in approach.",
+		"title": "<l>Strict</l><l>in principles.</l><soft><flex>Flexible</flex></soft><soft>in approach.</soft>",
 		"steps": {
 			"build": {
 				"name": "Build",
@@ -263,7 +263,7 @@
 		"copyright": "© {year} Zair Ziyamdun",
 		"stackLabel": "Tech stack",
 		"stackMore": "Show more technologies",
-		"cta": "Let's create<br></br>something great<br></br>together.",
+		"cta": "<l>Let's create</l><l>something great</l><l>together.</l>",
 		"write": "Write an email"
 	}
 }
