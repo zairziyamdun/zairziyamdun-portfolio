@@ -26,10 +26,8 @@ export const contactScene: Scene = (root, { gsap, desktop }) => {
 				opacity: 0,
 				x: i => scatter(i, 120),
 				y: i => scatter(i + 11, 80),
-				rotation: i => scatter(i + 4, 30),
-				scale: 0.6,
 				stagger: { each: 0.035, from: 'random' },
-				ease: ease.snap,
+				ease: ease.cut,
 				duration: dur.editorial
 			},
 			0.1
@@ -62,7 +60,6 @@ export const contactScene: Scene = (root, { gsap, desktop }) => {
 		})
 		.from(q('[data-a="title"] .r-line > *'), {
 			yPercent: 110,
-			skewY: 6,
 			stagger: 0.1,
 			duration: dur.editorial
 		})

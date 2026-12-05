@@ -2,7 +2,7 @@ import { dur, ease, SCRUB } from '../tokens'
 import type { Scene } from '../types'
 
 /**
- * Умения: заголовок въезжает справа на скролле и переворачивает буквы,
+ * Умения: заголовок въезжает справа на скролле, буквы поднимаются из-под маски,
  * строки собираются встречно — польза слева, технологии справа.
  */
 export const capabilitiesScene: Scene = (
@@ -24,8 +24,6 @@ export const capabilitiesScene: Scene = (
 			title.chars,
 			{
 				yPercent: 100,
-				rotationX: -90,
-				transformOrigin: '50% 100%',
 				stagger: 0.025,
 				ease: ease.expressive,
 				duration: dur.editorial

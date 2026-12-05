@@ -1,9 +1,9 @@
-import { dur, ease, SCRUB, scatter } from '../tokens'
+import { dur, ease, SCRUB } from '../tokens'
 import type { Scene } from '../types'
 
 /**
  * Девиз в двух почерках: «строгая» половина режется из-под маски ровно,
- * «гибкая» — собирается из разлетевшихся слов с упругим наклоном. Кадр
+ * «гибкая» — проявляется по словам, без наклонов и разброса. Кадр
  * открывается шторкой снизу, шаги метода въезжают справа встречно девизу.
  */
 export const aboutScene: Scene = (
@@ -47,23 +47,8 @@ export const aboutScene: Scene = (
 		)
 		.from(
 			soft.words,
-			{
-				opacity: 0,
-				x: i => scatter(i, 90),
-				y: i => 30 + Math.abs(scatter(i + 5, 50)),
-				rotation: i => scatter(i + 2, 14),
-				scale: 0.7,
-				filter: 'blur(8px)',
-				stagger: 0.07,
-				ease: ease.elastic,
-				duration: dur.expressive
-			},
+			{ opacity: 0, y: 24, stagger: 0.07, ease: ease.flow },
 			0.7
-		)
-		.from(
-			q('[data-a="flex"]'),
-			{ skewX: -18, ease: ease.elastic, duration: dur.expressive },
-			0.85
 		)
 		.from(
 			q('[data-a="divider"]'),
@@ -98,26 +83,20 @@ export const aboutScene: Scene = (
 		.from(q('[data-a="step-name"]'), { yPercent: 110, stagger: 0.1 }, 0.65)
 
 	if (!desktop || !depth) return
-	// Строгая и гибкая колонки расходятся встречно — композиция «дышит» на скролле.
-	const scrub = {
-		trigger: root,
-		start: 'top bottom',
-		end: 'bottom top',
-		scrub: SCRUB
-	}
-	gsap.fromTo(
-		q('[data-a="motto"]'),
-		{ y: 40 },
-		{ y: -40, ease: 'none', immediateRender: false, scrollTrigger: scrub }
-	)
-	gsap.fromTo(
-		q('[data-a="steps"]'),
-		{ y: -30 },
-		{ y: 30, ease: 'none', immediateRender: false, scrollTrigger: scrub }
-	)
+	// На скролле движется только кадр: текст стоит на месте, чтобы его было удобно читать.
 	gsap.fromTo(
 		q('[data-a="photo-media"] > *'),
 		{ yPercent: -6 },
-		{ yPercent: 6, ease: 'none', immediateRender: false, scrollTrigger: scrub }
+		{
+			yPercent: 6,
+			ease: 'none',
+			immediateRender: false,
+			scrollTrigger: {
+				trigger: root,
+				start: 'top bottom',
+				end: 'bottom top',
+				scrub: SCRUB
+			}
+		}
 	)
 }

@@ -7,8 +7,7 @@ export const ease = {
 	precision: 'power3.inOut',
 	flow: 'power2.out',
 	expressive: 'expo.inOut',
-	snap: 'back.out(1.8)',
-	elastic: 'elastic.out(1, 0.55)'
+	snap: 'back.out(1.8)'
 } as const
 
 export const dur = {

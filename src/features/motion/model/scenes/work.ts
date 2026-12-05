@@ -5,7 +5,7 @@ import type { Scene } from '../types'
 const TILE_DEPTH = [-24, 56, -8] as const
 
 /**
- * Проекты: заголовок выходит из-под маски с наклоном, плитки уверенно
+ * Проекты: заголовок выходит из-под маски, плитки уверенно
  * въезжают справа единой композицией, а кадр внутри каждой движется
  * встречно — плитка «открывает окно», а не просто появляется.
  */
@@ -20,7 +20,6 @@ export const workScene: Scene = (root, { gsap, desktop, depth }) => {
 		})
 		.from(q('[data-a="title"] .r-line > *'), {
 			yPercent: 115,
-			skewY: 7,
 			stagger: 0.1,
 			duration: dur.editorial
 		})

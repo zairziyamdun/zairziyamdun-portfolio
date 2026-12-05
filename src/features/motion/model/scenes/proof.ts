@@ -1,7 +1,7 @@
-import { dur, ease, SCRUB, scatter } from '../tokens'
+import { dur, ease, SCRUB } from '../tokens'
 import type { Scene } from '../types'
 
-/** Факты: линии расходятся встречно, числа собираются из разлетевшихся знаков, кадр въезжает справа. */
+/** Факты: линии расходятся встречно, числа поднимаются по знакам, кадр въезжает справа. */
 export const proofScene: Scene = (root, { gsap, SplitText, depth }) => {
 	const q = gsap.utils.selector(root)
 	const numbers = SplitText.create(q('[data-a="number"]'), { type: 'chars' })
@@ -35,10 +35,8 @@ export const proofScene: Scene = (root, { gsap, SplitText, depth }) => {
 			numbers.chars,
 			{
 				opacity: 0,
-				x: i => scatter(i, 40),
-				y: i => scatter(i + 7, 70),
-				rotation: i => scatter(i + 3, 25),
-				stagger: { each: 0.05, from: 'random' },
+				yPercent: 60,
+				stagger: 0.05,
 				duration: dur.editorial
 			},
 			0.15
