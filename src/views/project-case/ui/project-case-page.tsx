@@ -13,7 +13,7 @@ export function ProjectCasePage({ project }: { project: Project }) {
 	return (
 		<article className="px-4 py-10 lg:px-10 lg:py-16">
 			<Link
-				href={{ pathname: '/', hash: 'projects' }}
+				href={{ pathname: '/', hash: 'work' }}
 				className="label-mono inline-flex min-h-6 items-center text-fg-muted hover:text-fg pointer-coarse:min-h-11"
 			>
 				← {t('case.back')}

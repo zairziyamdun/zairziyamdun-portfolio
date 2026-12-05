@@ -38,7 +38,7 @@ pnpm test:e2e    # Playwright + axe на прод-сборке (порт 3100)
 src/
   app/                Next.js: только маршруты и layout
   views/              страницы целиком (overview, project-case)
-  widgets/            блоки главной (profile, selected-projects, …), sidebar, topbar
+  widgets/            разделы главной (hero, work, capabilities, …) и шапка site-header
   features/           section-nav, theme-switch, locale-switch, experience-settings
   entities/           данные и карточки проектов и мест работы
   shared/             config, i18n (routing, messages), lib, ui, assets

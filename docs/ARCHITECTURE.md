@@ -14,7 +14,7 @@
 ```
 src/app/
   [locale]/
-    layout.tsx                 html, шрифты, ранний скрипт, оболочка (Sidebar, Topbar, main)
+    layout.tsx                 html, шрифты, ранний скрипт, оболочка (SiteHeader, main)
     page.tsx                   главная → views/overview
     not-found.tsx              404 внутри оболочки, локализован          (I18N-004)
     error.tsx                  граница ошибки рендера, клиентская         (I18N-004)
@@ -31,7 +31,7 @@ public/cv/                     zairziyamdun-cv-{ru,kk,en}.pdf              (CNT-
 | URL | Что | Поведение при ошибке |
 | --- | --- | --- |
 | `/` | редирект proxy на локаль | — |
-| `/{ru,kz,en}` | главная, якоря `#profile` … `#contact` | — |
+| `/{ru,kz,en}` | главная, якоря `#work` … `#contact` | — |
 | `/{locale}/projects/{slug}` | кейс | неизвестный slug отсекает `proxy.ts` (`isUnknownCasePath`) и переписывает на `[...rest]`: с `cacheComponents` оболочка кейса ушла бы со статусом 200 раньше `notFound()` |
 | `/{locale}/что-угодно` | — | `[...rest]` → `notFound()` (локализованная 404 в оболочке) |
 | `/de/...` (неизвестная локаль) | — | proxy перенаправляет на локаль по умолчанию с тем же путём; если путь не совпал — 404 |
@@ -49,7 +49,7 @@ app → views → widgets → features → entities → shared
 | --- | --- | --- |
 | `app` | маршруты, layout, metadata, файлы-конвенции Next | `[locale]`, `projects/[slug]` |
 | `views` | страница целиком: порядок блоков | `overview`, `project-case` |
-| `widgets` | самостоятельные блоки страницы и оболочки | `profile`, `selected-projects`, `experience-timeline`, `architecture-schema`, `stack-list`, `contact`, `sidebar`, `topbar` |
+| `widgets` | самостоятельные блоки страницы и оболочки | `hero`, `proof-strip`, `work`, `capabilities`, `experience`, `about`, `contact`, `site-header`, `lost-robot` |
 | `features` | действие пользователя | `section-nav`, `theme-switch`, `locale-switch`, `experience-settings` |
 | `entities` | данные предметной области и их отображение | `project`, `job` |
 | `shared` | без предметной области: i18n, config, lib, ui, assets | — |
@@ -62,7 +62,7 @@ app → views → widgets → features → entities → shared
 | `command-palette` | `features` | EXT-001 |
 | `experience` (модель движка) | `shared/experience` | EXP-001: резолвер и возможности нужны и фичам, и виджетам (3D), поэтому модель опускается в `shared`; UI панели остаётся в `features/experience-settings` |
 
-**Публичный API слайса** — прямые импорты файлов (`@/widgets/profile/ui/profile`), без `index.ts`-реэкспортов: так tree-shaking и границы клиент/сервер видны в пути. Это текущая конвенция репозитория.
+**Публичный API слайса** — прямые импорты файлов (`@/widgets/hero/ui/hero`), без `index.ts`-реэкспортов: так tree-shaking и границы клиент/сервер видны в пути. Это текущая конвенция репозитория.
 
 ## 4. Граница сервера и клиента
 

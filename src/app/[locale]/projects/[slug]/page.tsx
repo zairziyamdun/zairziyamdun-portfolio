@@ -18,7 +18,7 @@ export async function generateMetadata({
 	if (!project || !hasLocale(routing.locales, locale)) return {}
 	const t = await getTranslations({ locale })
 	return {
-		title: `${project.name} — ${t(`projects.${project.slug}.type`)} · ${t('profile.name')}`,
+		title: `${project.name} — ${t(`projects.${project.slug}.type`)} · ${t('hero.name')}`,
 		description: t(`projects.${project.slug}.summary`)
 	}
 }

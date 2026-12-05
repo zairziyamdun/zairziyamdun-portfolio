@@ -3,34 +3,50 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ── Цвет ─────────────────────────────────────────────────────────────
-   Daylight / Graphite. --accent — версия Signal Orange, прошедшая
-   проверку контраста для текста; --signal — фирменный цвет для
-   линий и точек, не для текста. */
+   Controlled Contrast: Ivory / Carbon и Crimson. --accent — crimson,
+   прошедший контраст для текста на текущем фоне; --crimson — плоскости
+   и поля, а не текст. --band-* — инверсные тёмные полосы главной. */
 :root,
 [data-theme="light"] {
 	color-scheme: light;
-	--bg: #f4f3ef;
-	--surface: #ebeae5;
-	--fg: #20221f;
-	--fg-muted: #62665e; /* #6C7068 из брифа давал 4.2:1 на surface */
-	--border: #d4d5ce;
-	--accent: #b5401c; /* #BE431D из брифа давал 4.35:1 на surface */
-	--accent-fg: #ffffff;
-	--signal: #f25a24;
-	--screen: #20221f;
+	--bg: #e7e3db; /* Ivory */
+	--surface: #ddd8ce;
+	--fg: #151515; /* Carbon */
+	--fg-muted: #5c5a55; /* Steel #AAA9A5 даёт 1.8:1 на Ivory — только линии */
+	--border: #cfcac0;
+	--accent: #9e1728; /* Crimson, 6.3:1 на Ivory */
+	--accent-fg: #e7e3db;
+	--signal: #9e1728;
+	--screen: #151515;
+	--crimson: #9e1728;
+	--crimson-fg: #e7e3db;
+	--band: #151515;
+	--band-fg: #e7e3db;
+	--band-muted: #aaa9a5; /* Steel, 7.8:1 на Carbon */
+	--band-border: #3a3936;
+	--band-accent: #ec5f72; /* Crimson на Carbon даёт 2.3:1 — светлее */
+	--placeholder: #cfcac0;
 }
 
 [data-theme="dark"] {
 	color-scheme: dark;
-	--bg: #141615;
-	--surface: #1b1e1c;
-	--fg: #e9eae4;
-	--fg-muted: #989e96;
-	--border: #353a35;
-	--accent: #ff713e;
-	--accent-fg: #141615;
-	--signal: #f25a24;
-	--screen: #0b0c0b;
+	--bg: #151515;
+	--surface: #1e1e1d;
+	--fg: #e7e3db;
+	--fg-muted: #aaa9a5;
+	--border: #3a3936;
+	--accent: #ec5f72;
+	--accent-fg: #151515;
+	--signal: #ec5f72;
+	--screen: #0b0b0b;
+	--crimson: #9e1728;
+	--crimson-fg: #e7e3db;
+	--band: #0b0b0b;
+	--band-fg: #e7e3db;
+	--band-muted: #aaa9a5;
+	--band-border: #2e2d2b;
+	--band-accent: #ec5f72;
+	--placeholder: #2a2927;
 }
 
 /* ── Движение ─────────────────────────────────────────────────────── */
@@ -42,14 +58,16 @@
 	--dur-expressive: 550ms;
 	--dur-signature: 800ms;
 	--ease-system: cubic-bezier(0.22, 1, 0.36, 1);
+	/* Резкое точное движение типографики — контраст к плавному --ease-system. */
+	--ease-sharp: cubic-bezier(0.76, 0, 0.24, 1);
+	--stagger: 90ms;
 	/* Персонажная анимация (робот на 404): циклы длиннее интерфейсных. */
 	--dur-boot: 2600ms;
 	--dur-dizzy: 1400ms;
 	--dur-idle: 3600ms;
 	--dur-blink: 5200ms;
 
-	--sidebar-w: 14.5rem;
-	--topbar-h: 3.5rem;
+	--topbar-h: 4rem;
 }
 
 /* Essential и системное уменьшение движения: без переходов. */
@@ -84,7 +102,17 @@
 	--color-accent: var(--accent);
 	--color-accent-fg: var(--accent-fg);
 	--color-signal: var(--signal);
+	--color-crimson: var(--crimson);
+	--color-crimson-fg: var(--crimson-fg);
+	--color-band: var(--band);
+	--color-band-fg: var(--band-fg);
+	--color-band-muted: var(--band-muted);
+	--color-band-border: var(--band-border);
+	--color-band-accent: var(--band-accent);
+	--color-placeholder: var(--placeholder);
 
+	--font-display:
+		var(--font-sofia-condensed), "Arial Narrow", ui-sans-serif, sans-serif;
 	--font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
 	--font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
@@ -92,9 +120,10 @@
 	--text-label--line-height: 1rem;
 	--text-label--letter-spacing: 0.06em;
 
-	--radius-sm: 4px;
-	--radius-md: 6px;
-	--radius-lg: 8px;
+	/* Controlled Contrast: почти прямые углы, скругление только смягчает край. */
+	--radius-sm: 2px;
+	--radius-md: 2px;
+	--radius-lg: 4px;
 
 	--ease-system: var(--ease-system);
 }
@@ -117,8 +146,8 @@
 	}
 
 	::selection {
-		background: var(--signal);
-		color: #141615;
+		background: var(--crimson);
+		color: var(--crimson-fg);
 	}
 }
 
@@ -128,4 +157,81 @@
 	line-height: var(--text-label--line-height);
 	letter-spacing: var(--text-label--letter-spacing);
 	text-transform: uppercase;
+}
+
+/* Крупная типографика: характер и композиция, не основной текст. */
+@utility display-type {
+	font-family: var(--font-display);
+	font-weight: 800;
+	text-transform: uppercase;
+	line-height: 0.86;
+	letter-spacing: -0.01em;
+}
+
+/* Заглушка медиа до реального снимка: штриховка, а не пустой прямоугольник. */
+@utility hatch {
+	background-color: var(--placeholder);
+	background-image: repeating-linear-gradient(
+		135deg,
+		rgb(0 0 0 / 0.07) 0 1px,
+		transparent 1px 0.75rem
+	);
+}
+
+/* Тёмная или красная плашка до кадра: штриховка поверх цвета плитки. */
+@utility hatch-dark {
+	background-image: repeating-linear-gradient(
+		135deg,
+		rgb(255 255 255 / 0.06) 0 1px,
+		transparent 1px 0.75rem
+	);
+}
+
+/* ── Появление ───────────────────────────────────────────────────────
+   Только при data-motion="on": без него элементы сразу в конечном
+   состоянии, и страница не ждёт анимацию. */
+@keyframes line-in {
+	from {
+		transform: translateY(105%);
+	}
+	to {
+		transform: none;
+	}
+}
+
+@keyframes mask-in {
+	from {
+		clip-path: inset(100% 0 0 0);
+	}
+	to {
+		clip-path: inset(0);
+	}
+}
+
+[data-motion="on"] .reveal-line > * {
+	animation: line-in var(--dur-expressive) var(--ease-sharp) both;
+	animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+[data-motion="on"] .reveal-mask {
+	animation: mask-in var(--dur-signature) var(--ease-system) both;
+	animation-delay: calc(3 * var(--stagger));
+}
+
+/* «Flexible» меняет насыщенность при прокрутке — гибкость внутри строгой строки. */
+@supports (animation-timeline: view()) {
+	@keyframes flex-weight {
+		from {
+			font-variation-settings: "wght" 450;
+		}
+		to {
+			font-variation-settings: "wght" 800;
+		}
+	}
+
+	[data-motion="on"] .flex-word {
+		animation: flex-weight linear both;
+		animation-timeline: view();
+		animation-range: entry 0% entry 100%;
+	}
 }

@@ -37,7 +37,7 @@ export function MobileNav() {
 					<p className="sr-only">{t('contacts')}</p>
 					<ContactLinks />
 				</div>
-				<div className="mt-2 flex items-center justify-between gap-2 border-t border-border px-1 pt-3 sm:hidden">
+				<div className="mt-2 flex items-center justify-between gap-2 border-t border-border px-1 pt-3">
 					<LocaleSwitch />
 					<ThemeSwitch />
 				</div>

@@ -1,20 +1,22 @@
-import { ArchitectureSchema } from '@/widgets/architecture-schema/ui/architecture-schema'
+import { About } from '@/widgets/about/ui/about'
+import { Capabilities } from '@/widgets/capabilities/ui/capabilities'
 import { Contact } from '@/widgets/contact/ui/contact'
-import { ExperienceTimeline } from '@/widgets/experience-timeline/ui/experience-timeline'
-import { Profile } from '@/widgets/profile/ui/profile'
-import { SelectedProjects } from '@/widgets/selected-projects/ui/selected-projects'
-import { StackList } from '@/widgets/stack-list/ui/stack-list'
+import { Experience } from '@/widgets/experience/ui/experience'
+import { Hero } from '@/widgets/hero/ui/hero'
+import { ProofStrip } from '@/widgets/proof-strip/ui/proof-strip'
+import { WorkSection } from '@/widgets/work/ui/work'
 
-/** Длинная главная: доказательства сверху, подробности — ниже и в кейсах. */
+/** Главная по эталону: обложка, факты, проекты, философия; ниже — услуги, опыт и финал. */
 export function OverviewPage() {
 	return (
 		<>
-			<Profile />
-			<SelectedProjects index={2} />
-			<ExperienceTimeline index={3} />
-			<ArchitectureSchema index={4} />
-			<StackList index={5} />
-			<Contact index={6} />
+			<Hero />
+			<ProofStrip />
+			<WorkSection />
+			<About />
+			<Capabilities />
+			<Experience />
+			<Contact />
 		</>
 	)
 }

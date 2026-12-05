@@ -9,11 +9,10 @@ export const site = {
 
 /** Блоки главной: ключ — id якоря и ключ перевода в `nav`. */
 export const sections = [
-	'profile',
-	'projects',
+	'work',
+	'capabilities',
+	'about',
 	'experience',
-	'layers',
-	'stack',
 	'contact'
 ] as const
 

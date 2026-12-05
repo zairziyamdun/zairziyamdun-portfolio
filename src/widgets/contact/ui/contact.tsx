@@ -1,72 +1,128 @@
 import { useTranslations } from 'next-intl'
+import type { ReactNode } from 'react'
+import { CopyEmail } from '@/features/copy-email/ui/copy-email'
+import { LocaleSwitch } from '@/features/locale-switch/ui/locale-switch'
+import { ThemeSwitch } from '@/features/theme-switch/ui/theme-switch'
 import { site } from '@/shared/config/site'
-import { Section } from '@/shared/ui/section'
+import { cn } from '@/shared/lib/cn'
+import { ExternalLink } from '@/shared/ui/external-link'
+import { mainStack, moreStack } from '../model/stack'
 
-export function Contact({ index }: { index: number }) {
-	const t = useTranslations()
-	const links = [
-		{ label: 'Telegram', value: site.telegramHandle, href: site.telegram },
-		{ label: 'Email', value: site.email, href: `mailto:${site.email}` },
-		{
-			label: 'GitHub',
-			value: site.github.replace('https://', ''),
-			href: site.github
-		}
-	]
+const br = () => <br />
+
+const CHIP =
+	'inline-flex h-9 items-center rounded-[0.375rem] border border-fg/70 px-4 text-[0.875rem]'
+const LINK =
+	'transition-colors duration-(--dur-fast) hover:text-accent hover:underline underline-offset-4'
+
+function Chip({ children, more }: { children: ReactNode; more?: boolean }) {
+	return (
+		<li
+			className={cn(
+				CHIP,
+				more && 'hidden group-has-[details[open]]/stack:inline-flex'
+			)}
+		>
+			{children}
+		</li>
+	)
+}
+
+/** Финал по эталону: стек слева, красный призыв справа, прямые каналы — подвалом. */
+export function Contact() {
+	const t = useTranslations('contact')
+	const githubHandle = site.github.split('/').at(-1)
 
 	return (
-		<Section
+		<section
 			id="contact"
-			index={index}
-			title={t('sections.contact.title')}
-			lead={t('sections.contact.lead')}
+			aria-labelledby="contact-title"
+			className="scroll-mt-(--topbar-h)"
 		>
-			<div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-				<ul className="lg:col-span-8 lg:col-start-3">
-					{links.map(link => (
-						<li key={link.label}>
-							<a
-								href={link.href}
-								{...(link.href.startsWith('http')
-									? { target: '_blank', rel: 'noreferrer' }
-									: {})}
-								className="group grid gap-1 border-t border-border py-5 transition-colors duration-(--dur-fast) hover:bg-surface sm:grid-cols-[10rem_1fr_auto] sm:items-baseline sm:px-3"
+			<div className="grid gap-8 pt-6 lg:grid-cols-[41fr_59fr] lg:gap-10">
+				<div className="px-4 lg:pl-10">
+					<h2 className="label-mono text-[0.9375rem] tracking-[0.18em]">
+						{t('stackLabel')}
+					</h2>
+					{/* «+» раскрывает остальной стек прямо в строке, как на эталоне. */}
+					<ul className="group/stack mt-5 flex flex-wrap items-center gap-2.5">
+						{mainStack.map(item => (
+							<Chip key={item}>{item}</Chip>
+						))}
+						{moreStack.map(item => (
+							<Chip
+								key={item}
+								more
 							>
-								<span className="label-mono text-fg-muted">{link.label}</span>
-								<span className="text-xl break-all sm:text-2xl">
-									{link.value}
-								</span>
-								<span
-									aria-hidden="true"
-									className="hidden text-fg-muted transition-colors duration-(--dur-fast) group-hover:text-accent sm:block"
-								>
-									↗
-								</span>
-							</a>
-						</li>
-					))}
-					{site.cvUrl ? (
+								{item}
+							</Chip>
+						))}
 						<li>
-							<a
-								href={site.cvUrl}
-								download
-								className="grid gap-1 border-t border-border py-5 transition-colors duration-(--dur-fast) hover:bg-surface sm:grid-cols-[10rem_1fr] sm:items-baseline sm:px-3"
-							>
-								<span className="label-mono text-fg-muted">CV</span>
-								<span className="text-xl sm:text-2xl">
-									{t('profile.actions.cv')}
-								</span>
-							</a>
+							<details>
+								<summary className="inline-flex h-9 w-10 cursor-pointer list-none items-center justify-center text-[1.75rem] font-light transition-colors duration-(--dur-fast) hover:text-accent pointer-coarse:size-11 [&::-webkit-details-marker]:hidden">
+									<span
+										aria-hidden="true"
+										className="transition-transform duration-(--dur-standard) group-has-[details[open]]/stack:rotate-45"
+									>
+										+
+									</span>
+									<span className="sr-only">{t('stackMore')}</span>
+								</summary>
+							</details>
 						</li>
-					) : null}
-				</ul>
-				<dl className="border-t border-border pt-5 lg:col-span-8 lg:col-start-3">
-					<dt className="label-mono text-fg-muted">
-						{t('sections.contact.languagesLabel')}
-					</dt>
-					<dd className="mt-2">{t('sections.contact.languages')}</dd>
-				</dl>
+					</ul>
+				</div>
+				<div className="hatch-dark relative flex min-h-56 items-center justify-between gap-6 bg-crimson px-6 py-8 text-crimson-fg sm:px-8 lg:min-h-48">
+					<h2
+						id="contact-title"
+						className="display-type text-[clamp(2.5rem,6vw,3.75rem)] leading-[0.92]"
+					>
+						{t.rich('cta', { br })}
+					</h2>
+					<a
+						href={`mailto:${site.email}`}
+						className="grid size-20 shrink-0 place-items-center rounded-full bg-crimson-fg text-band transition-transform duration-(--dur-standard) ease-(--ease-system) hover:scale-105 lg:mr-6 lg:size-22"
+					>
+						<span
+							aria-hidden="true"
+							className="text-[2.5rem] leading-none font-light"
+						>
+							↗
+						</span>
+						<span className="sr-only">{t('write')}</span>
+					</a>
+				</div>
 			</div>
-		</Section>
+			<footer className="flex flex-wrap items-center gap-x-8 gap-y-3 px-4 py-6 text-[0.9375rem] lg:px-10">
+				<span className="flex flex-wrap items-center gap-3">
+					<a
+						href={`mailto:${site.email}`}
+						className={LINK}
+					>
+						{site.email}
+					</a>
+					<CopyEmail email={site.email} />
+				</span>
+				<ExternalLink
+					href={site.telegram}
+					className={LINK}
+				>
+					Telegram · {site.telegramHandle}
+				</ExternalLink>
+				<ExternalLink
+					href={site.github}
+					className={LINK}
+				>
+					GitHub · {githubHandle}
+				</ExternalLink>
+				<span className="flex items-center gap-2 lg:ml-auto">
+					<LocaleSwitch />
+					<ThemeSwitch />
+				</span>
+				<span className="label-mono text-fg-muted">
+					{t('location')} · {t('copyright', { year: 2026 })}
+				</span>
+			</footer>
+		</section>
 	)
 }

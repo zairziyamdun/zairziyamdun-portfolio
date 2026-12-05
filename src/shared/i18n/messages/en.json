@@ -1,7 +1,7 @@
 {
 	"meta": {
 		"title": "Zair Ziyamdun — Fullstack Developer",
-		"description": "Fullstack developer based in Almaty: React, Next.js, NestJS, PostgreSQL. From interface to infrastructure."
+		"description": "Fullstack engineer in Almaty: I build complete products — database to interface. React, Next.js, NestJS, PostgreSQL."
 	},
 	"shell": {
 		"skipToContent": "Skip to content",
@@ -11,11 +11,10 @@
 		"contacts": "Contacts"
 	},
 	"nav": {
-		"profile": "Profile",
-		"projects": "Projects",
+		"work": "Work",
+		"capabilities": "Services",
 		"experience": "Experience",
-		"layers": "Layers",
-		"stack": "Stack",
+		"about": "About",
 		"contact": "Contact"
 	},
 	"theme": {
@@ -58,106 +57,18 @@
 			"cursor": "Interactive cursor"
 		}
 	},
-	"profile": {
-		"name": "Zair Ziyamdun",
-		"role": "Fullstack Developer",
-		"roleStack": "React / Next.js / NestJS",
-		"tagline": "From interface to infrastructure.",
-		"summary": "I design and build web products end to end: React and Next.js interfaces, NestJS and Express APIs, PostgreSQL data. I have worked on a CRM system, education platforms and corporate websites.",
-		"facts": {
-			"label": "At a glance",
-			"experience": "1 year 4 months of experience",
-			"location": "Almaty, Kazakhstan",
-			"format": "On-site · hybrid · remote",
-			"status": "Open to offers"
-		},
-		"actions": {
-			"projects": "View projects",
-			"cv": "Download CV",
-			"write": "Get in touch"
-		},
-		"portraitAlt": "Portrait of Zair Ziyamdun"
-	},
-	"sections": {
-		"projects": {
-			"title": "Selected work",
-			"lead": "Commercial products where I designed and built modules from the database to the interface."
-		},
-		"experience": {
-			"title": "Experience",
-			"lead": "Commercial development and an internship."
-		},
-		"layers": {
-			"title": "Four layers",
-			"lead": "I care about architecture, code quality and performance, and choose solutions with maintenance and growth in mind. Here is what I built on each layer of an application.",
-			"caption": "Architecture Explorer · static view",
-			"proofLink": "Case"
-		},
-		"stack": {
-			"title": "Stack",
-			"lead": "Technologies I have used in commercial projects."
-		},
-		"contact": {
-			"title": "Contact",
-			"lead": "Looking for a full-time role: on-site in Almaty, hybrid or remote. Telegram is the fastest way to reach me.",
-			"languagesLabel": "Languages",
-			"languages": "Kazakh and Russian — fluent, English — A2, Uyghur — native."
-		}
-	},
-	"layers": {
-		"interface": {
-			"name": "Interface",
-			"description": "UI, state, accessibility",
-			"proof": "A drag-and-drop calendar that lays out overlapping events, and a Kanban board with bulk actions and its own task routing."
-		},
-		"application": {
-			"name": "Application",
-			"description": "APIs, business logic, real-time",
-			"proof": "Live updates over WebSocket: events are batched and sent only to people who have access."
-		},
-		"services": {
-			"name": "Services",
-			"description": "Auth, access control, integrations",
-			"proof": "Email OTP two-factor auth, an ABAC permission model, one socket authorization for chat, calendar and the live channel."
-		},
-		"data": {
-			"name": "Data",
-			"description": "Schemas, migrations, caching",
-			"proof": "Moved tasks from nested subtasks to a flat model with a lossless data migration; atomicity via PostgreSQL advisory locks."
-		}
-	},
-	"stackGroups": {
-		"frontend": "Frontend",
-		"backend": "Backend",
-		"data": "Data",
-		"quality": "Quality and tooling"
-	},
 	"jobs": {
 		"circleburo": {
-			"role": "Fullstack Developer (React / NestJS)",
-			"summary": "Four commercial projects: the Opkit operations CRM, the Uopkit university management platform, the Minbo furniture maker website and the company website.",
-			"points": {
-				"realtime": "Designed live updates over WebSocket and a single socket authorization.",
-				"security": "Built email OTP two-factor auth and an ABAC permission model.",
-				"ui": "Wrote the calendar and Kanban from scratch; localized the UI into ru, en and kk."
-			}
+			"role": "Fullstack Developer",
+			"summary": "Features across 4 commercial products in a team: real-time, 2FA, access control, calendar."
 		},
 		"akyl": {
-			"role": "Fullstack Developer (Next.js / Express)",
-			"summary": "A digital platform built on an apartment building management methodology: analytics, an online journal, consulting.",
-			"points": {
-				"tools": "Built five analytics tools, from a management efficiency index to a report builder.",
-				"journal": "Built an online journal with an issue lifecycle and PDF viewing.",
-				"architecture": "Moved the frontend to Feature-Sliced Design, set up RBAC and SEO."
-			}
+			"role": "Fullstack Developer",
+			"summary": "Public site, three dashboards, REST API and role-based access."
 		},
 		"gosu": {
 			"role": "QA Intern",
-			"summary": "Manual testing of a React and Next.js web application.",
-			"points": {
-				"bugs": "Found and reproduced bugs, wrote detailed bug reports with logs and screenshots.",
-				"api": "Tested and debugged REST APIs in Postman."
-			}
+			"summary": "Manual testing of a React / Next.js app and its REST API."
 		}
 	},
 	"projects": {
@@ -243,5 +154,116 @@
 		"text": "The page didn’t load. Try again or go back home.",
 		"retry": "Try again",
 		"home": "Go home"
+	},
+	"actions": {
+		"resume": "Resume PDF",
+		"exploreWork": "Explore work",
+		"readCase": "Read the case",
+		"visit": "Open the {name} website",
+		"newTab": "opens in a new tab",
+		"letsTalk": "Let's talk"
+	},
+	"hero": {
+		"name": "Zair Ziyamdun",
+		"firstName": "Zair",
+		"lastName": "Ziyamdun",
+		"label": "Fullstack engineer — product builder",
+		"statement": "I build digital products<br></br>at the intersection of<br></br><accent>technology and design.</accent>",
+		"sub": "From idea to production. I design, develop and ship scalable, functional and visually strong products.",
+		"location": "Almaty, KZ",
+		"portrait": "Cut-out portrait · B/W · photo coming soon",
+		"focus": {
+			"development": "Development",
+			"design": "Design",
+			"product": "Product"
+		}
+	},
+	"proof": {
+		"title": "At a glance",
+		"years": "year of commercial experience",
+		"products": "commercial products",
+		"e2e": "database to interface",
+		"landscape": "Mountain landscape · B/W · photo coming soon"
+	},
+	"work": {
+		"title": "Selected<br></br>projects",
+		"lead": "Real products, real problems, real results.",
+		"tiles": {
+			"opkit": "Operational CRM for business processes",
+			"akyl": "Platform for apartment-building management",
+			"minbo": "Catalog site for a furniture manufacturer"
+		}
+	},
+	"capabilities": {
+		"title": "What I<br></br>build.",
+		"lead": "Value first, technology second. Each line points to a project where I did it.",
+		"tech": "Technology",
+		"proof": "Where",
+		"items": {
+			"business": {
+				"name": "Business apps & CRM",
+				"value": "Tools teams use daily: tasks, calendars, roles."
+			},
+			"platforms": {
+				"name": "Web platforms",
+				"value": "Public site and private dashboards in one product."
+			},
+			"access": {
+				"name": "Access & security",
+				"value": "The right people see the right data."
+			},
+			"realtime": {
+				"name": "Real-time",
+				"value": "Changes appear for everyone, no reload."
+			},
+			"integrations": {
+				"name": "Integrations",
+				"value": "Connect the services a business already uses."
+			},
+			"motion": {
+				"name": "Interfaces & motion",
+				"value": "Motion that explains, not decorates."
+			}
+		}
+	},
+	"experience": {
+		"title": "Experience",
+		"education": {
+			"name": "Narxoz University",
+			"program": "Digital Engineering",
+			"period": "Graduated 2026",
+			"summary": "State grant."
+		}
+	},
+	"about": {
+		"label": "Philosophy",
+		"title": "Strict<br></br>in principles.<br></br><flex>Flexible</flex><br></br>in approach.",
+		"steps": {
+			"build": {
+				"name": "Build",
+				"text": "Scalable and maintainable solutions."
+			},
+			"refine": {
+				"name": "Refine",
+				"text": "Iterate, improve and raise the quality."
+			},
+			"deliver": {
+				"name": "Deliver",
+				"text": "Turn ideas into real, working products."
+			}
+		},
+		"photo": "Architecture · B/W · photo coming soon"
+	},
+	"contact": {
+		"email": "Email",
+		"copy": "Copy",
+		"copied": "Copied",
+		"copyFailed": "Copy failed — select the address",
+		"location": "Almaty · UTC+5",
+		"copyright": "© {year} Zair Ziyamdun",
+		"stackLabel": "Tech stack",
+		"stackMore": "Show more technologies",
+		"cta": "Let's create<br></br>something great<br></br>together.",
+		"write": "Write an email"
 	}
 }
