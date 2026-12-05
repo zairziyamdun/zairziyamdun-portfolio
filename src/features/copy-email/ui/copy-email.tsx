@@ -7,12 +7,26 @@ import { type CopyState, copyLabelKey } from '../model/copy-state'
 
 const RESET_MS = 2400
 
+// На красной плоскости акцент сливается с фоном — там кнопка инверсная.
+const TONES = {
+	default: {
+		idle: 'border border-border hover:bg-fg hover:text-bg',
+		done: 'bg-accent text-accent-fg'
+	},
+	inverse: {
+		idle: 'border border-crimson-fg hover:bg-crimson-fg hover:text-crimson',
+		done: 'bg-crimson-fg text-crimson'
+	}
+} as const
+
 /** Копирует адрес в буфер; результат объявляется скринридеру. */
 export function CopyEmail({
 	email,
+	tone = 'default',
 	className
 }: {
 	email: string
+	tone?: keyof typeof TONES
 	className?: string
 }) {
 	const t = useTranslations('contact')
@@ -40,9 +54,7 @@ export function CopyEmail({
 			onClick={copy}
 			className={cn(
 				'label-mono inline-flex h-11 items-center px-4 transition-colors duration-(--dur-fast)',
-				state === 'copied'
-					? 'bg-accent text-accent-fg'
-					: 'border border-border hover:bg-fg hover:text-bg',
+				state === 'copied' ? TONES[tone].done : TONES[tone].idle,
 				className
 			)}
 		>

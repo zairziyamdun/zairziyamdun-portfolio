@@ -1,10 +1,32 @@
 import { useTranslations } from 'next-intl'
-import { findWork } from '@/entities/project/model/works'
+import { findProject } from '@/entities/project/model/projects'
+import { Link } from '@/shared/i18n/navigation'
 import { maskLineTags } from '@/shared/ui/mask-lines'
 import { SectionLabel } from '@/shared/ui/section-label'
 import { capabilities } from '../model/capabilities'
 
-/** Умения строками: сначала польза, потом технологии и где это сделано. */
+const PROOF_LINK =
+	'u-link pb-0.5 text-accent transition-colors duration-(--dur-micro) hover:text-fg pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center'
+
+/** Доказательство строки: кейс — ссылкой на его страницу, этот сайт — подписью. */
+function Proof({ slug }: { slug: string }) {
+	const t = useTranslations('capabilities')
+	const project = findProject(slug)
+	if (!project) return <span>{t('thisSite')}</span>
+	return (
+		<Link
+			href={`/projects/${project.slug}`}
+			className={PROOF_LINK}
+		>
+			{project.name} →
+		</Link>
+	)
+}
+
+/**
+ * Возможности: красная плоскость с заголовком держится слева, пока справа
+ * идут строки — сначала польза для клиента, ниже технологии и где сделано.
+ */
 export function Capabilities() {
 	const t = useTranslations('capabilities')
 	const nav = useTranslations('nav')
@@ -14,37 +36,59 @@ export function Capabilities() {
 			id="capabilities"
 			aria-labelledby="capabilities-title"
 			data-scene="capabilities"
-			className="scroll-mt-(--topbar-h) overflow-x-clip border-border border-t"
+			className="scroll-mt-(--topbar-h) overflow-x-clip px-4 pb-16 sm:px-8 lg:px-10 lg:pb-24"
 		>
-			<div className="px-4 py-16 lg:px-10 lg:py-20">
-				<div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
-					<div className="lg:col-span-6">
-						<div data-a="label">
-							<SectionLabel className="text-fg-muted">
-								{nav('capabilities')}
-							</SectionLabel>
-						</div>
-						<h2
-							id="capabilities-title"
-							data-a="title"
-							className="display-type mt-4 text-[clamp(3rem,8vw,4.25rem)] leading-[0.9]"
-						>
-							{t.rich('title', maskLineTags())}
-						</h2>
-					</div>
-					<p
-						data-a="lead"
-						className="max-w-[44ch] text-fg-muted lg:col-span-5 lg:col-start-8 lg:self-end"
+			<div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
+				<div className="lg:col-span-4">
+					<div
+						data-a="block"
+						className="relative text-crimson-fg lg:sticky lg:top-[calc(var(--topbar-h)+1.5rem)]"
 					>
-						{t('lead')}
-					</p>
+						<div
+							aria-hidden="true"
+							data-a="surface"
+							className="absolute inset-0 bg-crimson"
+						/>
+						<div className="relative flex min-h-[19rem] flex-col p-6 sm:p-8 lg:min-h-[26rem]">
+							<div data-a="label">
+								<SectionLabel
+									index={2}
+									accentClassName="text-crimson-fg"
+								>
+									{nav('capabilities')}
+								</SectionLabel>
+							</div>
+							<h2
+								id="capabilities-title"
+								data-a="title"
+								className="display-type mt-6 text-[clamp(3.5rem,9vw,5.5rem)] leading-[0.86]"
+							>
+								{t.rich('title', maskLineTags())}
+							</h2>
+							<div className="mt-auto flex items-end justify-between gap-6 pt-10">
+								<p
+									data-a="lead"
+									className="max-w-[34ch] text-base leading-snug"
+								>
+									{t('lead')}
+								</p>
+								<span
+									aria-hidden="true"
+									data-a="arrow"
+									className="text-[3rem] leading-none font-light"
+								>
+									↘
+								</span>
+							</div>
+						</div>
+					</div>
 				</div>
-				<ul className="mt-14 border-border border-b">
-					{capabilities.map(({ key, tech, proof }) => (
+				<ol className="border-border border-b lg:col-span-8">
+					{capabilities.map(({ key, tech, proof }, index) => (
 						<li
 							key={key}
 							data-a="row"
-							className="group relative grid gap-2 py-6 md:grid-cols-12 md:gap-8"
+							className="group relative grid gap-3 py-7 md:grid-cols-[3rem_1fr_1fr] md:gap-x-8 lg:py-8"
 						>
 							<span
 								aria-hidden="true"
@@ -53,37 +97,48 @@ export function Capabilities() {
 							/>
 							<span
 								aria-hidden="true"
-								className="absolute top-6 left-0 h-7 w-1 origin-top scale-y-0 bg-crimson transition-transform duration-(--dur-ui) ease-(--ease-precision) group-hover:scale-y-100"
+								className="absolute top-7 left-0 h-8 w-1 origin-top scale-y-0 bg-crimson transition-transform duration-(--dur-ui) ease-(--ease-precision) group-hover:scale-y-100 lg:top-8"
 							/>
+							<span
+								aria-hidden="true"
+								data-a="row-index"
+								className="label-mono pt-2 text-accent"
+							>
+								{String(index + 1).padStart(2, '0')}
+							</span>
 							<h3
 								data-a="row-name"
-								className="text-2xl leading-tight font-semibold md:col-span-4"
+								className="font-semibold text-[1.625rem] leading-tight lg:text-[1.875rem]"
 							>
 								{/* Сдвиг при наведении — на вложенном слое: CSS-переход не спорит с GSAP. */}
-								<span className="block transition-transform duration-(--dur-ui) ease-(--ease-precision) group-hover:translate-x-4">
+								<span className="block transition-transform duration-(--dur-ui) ease-(--ease-precision) group-hover:translate-x-3">
 									{t(`items.${key}.name`)}
 								</span>
 							</h3>
-							<p
+							<div
 								data-a="row-value"
-								className="text-fg md:col-span-4"
+								className="md:pt-1"
 							>
-								{t(`items.${key}.value`)}
-							</p>
-							<dl
-								data-a="row-meta"
-								className="label-mono grid gap-1 text-fg-muted transition-colors duration-(--dur-micro) group-hover:text-fg md:col-span-4 md:grid-cols-[auto_1fr] md:gap-x-4"
-							>
-								<dt className="sr-only md:not-sr-only">{t('tech')}</dt>
-								<dd>{tech.join(' · ')}</dd>
-								<dt className="sr-only md:not-sr-only">{t('proof')}</dt>
-								<dd className="text-accent">
-									{proof.map(slug => findWork(slug).name).join(' · ')}
-								</dd>
-							</dl>
+								<p className="text-base leading-relaxed">
+									{t(`items.${key}.value`)}
+								</p>
+								<dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 font-mono text-[0.8125rem]">
+									<dt className="text-fg-muted uppercase">{t('tech')}</dt>
+									<dd>{tech.join(' · ')}</dd>
+									<dt className="text-fg-muted uppercase">{t('proof')}</dt>
+									<dd className="flex flex-wrap gap-x-4">
+										{proof.map(slug => (
+											<Proof
+												key={slug}
+												slug={slug}
+											/>
+										))}
+									</dd>
+								</dl>
+							</div>
 						</li>
 					))}
-				</ul>
+				</ol>
 			</div>
 		</section>
 	)

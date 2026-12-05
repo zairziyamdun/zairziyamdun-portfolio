@@ -1,6 +1,9 @@
-import type { WorkSlug } from '@/entities/project/model/works'
+import type { ProjectSlug } from '@/entities/project/model/projects'
 
-/** Что умею: польза — в словаре, технологии и проект-доказательство — здесь. */
+/**
+ * Что решаю: польза — в словаре, технологии и доказательство — здесь.
+ * Доказательство — кейс (ссылка на страницу) или `site`, этот сайт.
+ */
 export const capabilities = [
 	{
 		key: 'business',
@@ -30,10 +33,10 @@ export const capabilities = [
 	{
 		key: 'motion',
 		tech: ['GSAP', 'Framer Motion', 'Three.js'],
-		proof: ['circleburo']
+		proof: ['site']
 	}
 ] as const satisfies readonly {
 	key: string
 	tech: readonly string[]
-	proof: readonly WorkSlug[]
+	proof: readonly (ProjectSlug | 'site')[]
 }[]

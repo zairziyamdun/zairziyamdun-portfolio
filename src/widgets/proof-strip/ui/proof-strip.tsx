@@ -1,13 +1,14 @@
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 
+// Только проверяемые цифры из резюме: месяцы опыта с 05.2025, продукты и сольная платформа.
 const FACTS = [
-	{ value: '1+', key: 'years' },
+	{ value: '16', key: 'months' },
 	{ value: '5', key: 'products' },
-	{ value: 'E2E', key: 'e2e' }
+	{ value: '1', key: 'solo' }
 ] as const
 
-/** Короткая пауза после обложки: числа собираются из отдельных знаков, кадр открывается справа. */
+/** Базовая линия обложки: три факта и пейзаж; числа поднимаются по знакам, кадр открывается справа. */
 export function ProofStrip() {
 	const t = useTranslations('proof')
 
@@ -33,28 +34,28 @@ export function ProofStrip() {
 			>
 				{t('title')}
 			</h2>
-			<dl className="grid grid-cols-3 px-4 py-6 lg:px-10 lg:py-4">
+			<dl className="grid px-4 py-2 sm:grid-cols-3 sm:px-8 sm:py-6 lg:px-10 lg:py-5">
 				{FACTS.map(({ value, key }, index) => (
 					<div
 						key={key}
-						className="relative flex flex-col-reverse justify-end gap-2 not-first:pl-4 sm:not-first:pl-8 lg:not-first:pl-12"
+						className="relative flex flex-row-reverse items-center justify-end gap-5 border-border py-3 not-first:border-t sm:flex-col-reverse sm:items-start sm:gap-2 sm:py-0 sm:not-first:border-t-0 sm:not-first:pl-8 lg:not-first:pl-12"
 					>
 						{index > 0 ? (
 							<span
 								aria-hidden="true"
 								data-a="divider"
-								className="absolute inset-y-0 left-0 w-px bg-border"
+								className="absolute inset-y-0 left-0 hidden w-px bg-border sm:block"
 							/>
 						) : null}
 						<dt
 							data-a="caption"
-							className="max-w-[14ch] text-[0.75rem] leading-tight font-medium uppercase sm:text-[0.8125rem]"
+							className="max-w-[18ch] text-[0.75rem] leading-tight font-medium uppercase sm:text-[0.8125rem]"
 						>
 							{t(key)}
 						</dt>
 						<dd
 							data-a="number"
-							className="display-type text-[clamp(2.5rem,5vw,3.5rem)]"
+							className="display-type w-14 shrink-0 text-[clamp(2.5rem,5vw,3.5rem)] sm:w-auto"
 						>
 							{value}
 						</dd>

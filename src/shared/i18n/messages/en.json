@@ -1,18 +1,19 @@
 {
 	"meta": {
 		"title": "Zair Ziyamdun — Fullstack Developer",
-		"description": "Fullstack engineer in Almaty: I build complete products — database to interface. React, Next.js, NestJS, PostgreSQL."
+		"description": "Fullstack developer in Almaty (React / Next.js / NestJS): I build web products end to end — from the data model and API to the interface."
 	},
 	"shell": {
 		"skipToContent": "Skip to content",
 		"mainNav": "Main navigation",
-		"openMenu": "Open menu",
+		"openMenu": "Menu",
 		"breadcrumbs": "Breadcrumbs",
-		"contacts": "Contacts"
+		"contacts": "Contacts",
+		"preferences": "Language, theme and motion"
 	},
 	"nav": {
-		"work": "Work",
-		"capabilities": "Services",
+		"work": "Projects",
+		"capabilities": "Capabilities",
 		"experience": "Experience",
 		"about": "About",
 		"contact": "Contact"
@@ -60,11 +61,11 @@
 	"jobs": {
 		"circleburo": {
 			"role": "Fullstack Developer",
-			"summary": "Features across 4 commercial products in a team: real-time, 2FA, access control, calendar."
+			"summary": "Features across four of the studio’s commercial products, in a team: WebSocket live updates, 2FA, ABAC, calendar and Kanban."
 		},
 		"akyl": {
 			"role": "Fullstack Developer",
-			"summary": "Public site, three dashboards, REST API and role-based access."
+			"summary": "Sole developer: public site, three dashboards and a REST API on Next.js, Express and Supabase. FSD architecture, role-based access."
 		},
 		"gosu": {
 			"role": "QA Intern",
@@ -137,8 +138,11 @@
 		"decisions": "Key decisions",
 		"stack": "Stack",
 		"period": "Period",
-		"site": "Product website",
-		"nda": "The code is commercial and private. This page covers the problems and solutions without client data."
+		"site": "Product site",
+		"nda": "The code is commercial and private. This page covers tasks and decisions without client data.",
+		"next": "Next case",
+		"discussTitle": "A similar problem?",
+		"discussText": "Tell me about the product — I’ll reply with how I would approach it."
 	},
 	"notFound": {
 		"label": "Error 404",
@@ -156,114 +160,164 @@
 		"home": "Go home"
 	},
 	"actions": {
-		"resume": "Resume PDF",
-		"exploreWork": "Explore work",
+		"resume": "Résumé PDF",
+		"exploreWork": "See projects",
 		"readCase": "Read the case",
-		"visit": "Open the {name} website",
+		"visit": "Open the {name} site",
 		"newTab": "opens in a new tab",
-		"letsTalk": "Let's talk"
+		"letsTalk": "Let’s talk",
+		"write": "Write to me"
 	},
 	"hero": {
 		"name": "Zair Ziyamdun",
 		"firstName": "Zair",
 		"lastName": "Ziyamdun",
-		"label": "Fullstack engineer — product builder",
-		"statement": "<l>I build digital products</l><l>at the intersection of</l><l><accent>technology and design.</accent></l>",
-		"sub": "From idea to production. I design, develop and ship scalable, functional and visually strong products.",
+		"label": "Fullstack Developer · React / Next.js / NestJS",
+		"statement": "<l>I build web products</l><l>end to end — from the</l><l><accent>data model to the UI.</accent></l>",
+		"sub": "I design modules from the database and API to the screen where a complex system feels simple. A CRM with live updates, a platform with three dashboards, 2FA and access control — in commercial products.",
+		"footnote": "An engineer-constructor with visual thinking.",
 		"location": "Almaty, KZ",
+		"timezone": "UTC+5",
 		"portrait": "Portrait of Zair Ziyamdun",
-		"focus": {
-			"development": "Development",
-			"design": "Design",
-			"product": "Product"
+		"layers": {
+			"title": "Product layers",
+			"interface": "Interface",
+			"api": "API",
+			"data": "Data"
 		}
 	},
 	"proof": {
-		"title": "At a glance",
-		"years": "year of commercial experience",
-		"products": "commercial products",
-		"e2e": "database to interface",
+		"title": "In short",
+		"months": "months of commercial development",
+		"products": "commercial products — solo and in a team",
+		"solo": "platform where I was the sole developer",
 		"landscape": "Black-and-white landscape: snowy mountain peaks in the clouds"
 	},
 	"work": {
-		"title": "<l>Selected</l><l>projects</l>",
-		"lead": "Real products, real problems, real results.",
-		"tiles": {
-			"opkit": "Operational CRM for business processes",
-			"akyl": "Platform for apartment-building management",
-			"minbo": "Catalog site for a furniture manufacturer"
+		"title": "<l>More</l><l>projects</l>",
+		"lead": "A case is a breakdown of tasks and decisions. An external site opens in a new tab.",
+		"kindCase": "Case",
+		"kindSite": "External site",
+		"items": {
+			"akyl": {
+				"type": "Apartment building management platform",
+				"note": "Sole developer: public site, three dashboards, REST API and role-based access."
+			},
+			"minbo": {
+				"type": "Catalogue site for a furniture manufacturer",
+				"note": "Team work at the studio on a commercial site."
+			}
+		},
+		"figures": {
+			"akyl": "Diagram: management efficiency index and budget plan vs actual",
+			"minbo": "Diagram: catalogue grid"
 		}
 	},
 	"capabilities": {
-		"title": "<l>What I</l><l>build.</l>",
-		"lead": "Value first, technology second. Each line points to a project where I did it.",
-		"tech": "Technology",
+		"title": "<l>What I</l><l>solve</l>",
+		"lead": "Problems I have already solved in commercial products. Business value first; below — how and where it was built.",
+		"tech": "With",
 		"proof": "Where",
+		"thisSite": "This site",
 		"items": {
 			"business": {
-				"name": "Business apps & CRM",
-				"value": "Tools teams use daily: tasks, calendars, roles."
+				"name": "Team operations tools",
+				"value": "CRMs and internal systems where tasks, projects, calendar and chat live in one product instead of five tabs."
 			},
 			"platforms": {
-				"name": "Web platforms",
-				"value": "Public site and private dashboards in one product."
+				"name": "Site and dashboards in one product",
+				"value": "A public site, dashboards for different roles and a REST API — one system with a shared data model."
 			},
 			"access": {
-				"name": "Access & security",
-				"value": "The right people see the right data."
+				"name": "Access and security",
+				"value": "Everyone sees only their own data: roles and access policies, invite-only sign-up, two-factor authentication."
 			},
 			"realtime": {
-				"name": "Real-time",
-				"value": "Changes appear for everyone, no reload."
+				"name": "Data without reloads",
+				"value": "Changes to tasks and projects reach the right people instantly — no “refresh” button."
 			},
 			"integrations": {
-				"name": "Integrations",
-				"value": "Connect the services a business already uses."
+				"name": "Connected to business tools",
+				"value": "Requests to Telegram, email, subscriptions and external APIs: the product fits into what the company already uses."
 			},
 			"motion": {
-				"name": "Interfaces & motion",
-				"value": "Motion that explains, not decorates."
+				"name": "Interfaces that explain",
+				"value": "Layout and motion that guide the eye and show relationships instead of decorating."
 			}
 		}
 	},
 	"experience": {
-		"title": "Experience",
+		"title": "<l>Path</l><l>and stack</l>",
+		"lead": "From manual testing to products I own end to end.",
+		"current": "Latest",
 		"education": {
 			"name": "Narxoz University",
 			"program": "Digital Engineering",
-			"period": "Graduated 2026",
-			"summary": "State grant."
+			"period": "Class of 2026",
+			"summary": "Bachelor’s degree on a state grant."
+		},
+		"stack": {
+			"title": "Stack",
+			"interface": "Interface",
+			"server": "Server and API",
+			"data": "Data",
+			"tools": "Tools"
 		}
 	},
 	"about": {
-		"label": "Philosophy",
-		"title": "<l>Strict</l><l>in principles.</l><soft><flex>Flexible</flex></soft><soft>in approach.</soft>",
-		"steps": {
-			"build": {
-				"name": "Build",
-				"text": "Scalable and maintainable solutions."
+		"label": "About",
+		"title": "<l>Simple</l><l>outside.</l><soft><flex>Engineering</flex></soft><soft>inside.</soft>",
+		"intro": "I am drawn to complex systems that feel simple to the user, and to the product as a whole rather than a single task. First I work out how a system is built, then decide how it should look.",
+		"notes": {
+			"focus": {
+				"name": "Rhythm",
+				"text": "Evenings and nights, at home, in silence. Deep focus to atmospheric electronic music and film scores."
 			},
-			"refine": {
-				"name": "Refine",
-				"text": "Iterate, improve and raise the quality."
+			"team": {
+				"name": "In a team",
+				"text": "Curious, proactive and demanding. I argue with reasons — and accept a strong argument even when it isn’t mine."
 			},
-			"deliver": {
-				"name": "Deliver",
-				"text": "Turn ideas into real, working products."
+			"pride": {
+				"name": "Proud of",
+				"text": "Not a single task, but progress and discipline."
+			},
+			"outside": {
+				"name": "Outside code",
+				"text": "Blender and 3D printing on a Bambu Lab P1S with AMS, design and animation, entrepreneurship, psychology, strength training."
+			},
+			"taste": {
+				"name": "Taste",
+				"text": "Architecture with geometry, contrast and light. Hence this site."
+			},
+			"next": {
+				"name": "Next",
+				"text": "A strong product or an international team. Long term — my own products."
 			}
 		},
-		"photo": "Architecture · B/W · photo coming soon"
+		"quote": "“He doesn’t just write code — he understands how to design and build complete products.”",
+		"quoteSource": "From a recruiter’s feedback"
 	},
 	"contact": {
+		"label": "Contact",
+		"cta": "<l>Write to me —</l><l>let’s talk about</l><l>your product.</l>",
+		"lead": "I am looking for a strong product or an international team and am open to project work. Email or Telegram is fastest.",
 		"email": "Email",
 		"copy": "Copy",
 		"copied": "Copied",
-		"copyFailed": "Copy failed — select the address",
+		"copyFailed": "Failed — select the address",
 		"location": "Almaty · UTC+5",
 		"copyright": "© {year} Zair Ziyamdun",
-		"stackLabel": "Tech stack",
-		"stackMore": "Show more technologies",
-		"cta": "<l>Let's create</l><l>something great</l><l>together.</l>",
-		"write": "Write an email"
+		"write": "Send an email",
+		"channels": "Contact channels"
+	},
+	"featured": {
+		"label": "Lead case",
+		"points": {
+			"realtime": "WebSocket live updates: changes appear instantly, and only for people with access.",
+			"twoFactor": "Email 2FA with OTP: rate limits, session binding, atomicity via advisory locks.",
+			"access": "ABAC: access to data and actions depends on user attributes and policies.",
+			"planning": "A calendar built from scratch and a Kanban board with bulk actions and drag-and-drop."
+		},
+		"figure": "Module diagram: calendar week and Kanban board"
 	}
 }
