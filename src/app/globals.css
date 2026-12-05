@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ── Цвет ─────────────────────────────────────────────────────────────
+   Daylight / Graphite. --accent — версия Signal Orange, прошедшая
+   проверку контраста для текста; --signal — фирменный цвет для
+   линий и точек, не для текста. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f3ef;
+  --surface: #ebeae5;
+  --fg: #20221f;
+  --fg-muted: #62665e; /* #6C7068 из брифа давал 4.2:1 на surface */
+  --border: #d4d5ce;
+  --accent: #be431d;
+  --accent-fg: #ffffff;
+  --signal: #f25a24;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141615;
+  --surface: #1b1e1c;
+  --fg: #e9eae4;
+  --fg-muted: #989e96;
+  --border: #353a35;
+  --accent: #ff713e;
+  --accent-fg: #141615;
+  --signal: #f25a24;
+}
+
+/* ── Движение ─────────────────────────────────────────────────────── */
+:root {
+  --dur-instant: 80ms;
+  --dur-fast: 140ms;
+  --dur-standard: 220ms;
+  --dur-layout: 350ms;
+  --dur-expressive: 550ms;
+  --dur-signature: 800ms;
+  --ease-system: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --sidebar-w: 232px;
+  --topbar-h: 56px;
+}
+
+/* Essential и системное уменьшение движения: без переходов. */
+[data-motion="off"] *,
+[data-motion="off"] *::before,
+[data-motion="off"] *::after {
+  transition-duration: 0s !important;
+  animation-duration: 0s !important;
+  animation-iteration-count: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="on"]) *,
+  :root:not([data-motion="on"]) *::before,
+  :root:not([data-motion="on"]) *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-signal: var(--signal);
+
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-label--letter-spacing: 0.06em;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --ease-system: var(--ease-system);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply font-sans text-base;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--signal);
+    color: #141615;
+  }
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+}

@@ -1,0 +1,47 @@
+# Personal System
+
+Сайт-портфолио Заира Зиямдуна, Fullstack-разработчика. *From interface to infrastructure.*
+
+Языки: казахский (`/kz`), русский (`/ru`), английский (`/en`). Темы: светлая (Daylight), тёмная (Graphite), системная.
+Experience Engine — режимы Essential / Balanced / Immersive / Custom: уровень анимации и 3D выбирает посетитель, содержимое одинаково во всех режимах.
+
+Требования и арт-дирекция — [docs/BRIEF.md](docs/BRIEF.md). Правила для агентов — [AGENTS.md](AGENTS.md).
+
+## Стек
+
+| Слой | Что |
+| --- | --- |
+| Фреймворк | Next.js 16 (App Router, Cache Components), React 19, TypeScript strict |
+| Стили | Tailwind CSS 4, дизайн-токены в `src/app/globals.css` |
+| i18n | next-intl, `kk` в адресе — `/kz` |
+| Состояние | Zustand (только настройки Experience Engine) |
+| Анимация | Motion; 3D — Three.js + React Three Fiber, только по запросу режима |
+| Шрифты | Onest, IBM Plex Mono (кириллица с казахскими буквами) |
+| Качество | Biome, Vitest |
+
+## Команды
+
+```bash
+pnpm dev         # http://localhost:3000 → /ru
+pnpm build       # прод-сборка
+pnpm typecheck   # типы маршрутов + tsc
+pnpm lint        # Biome
+pnpm format      # Biome с автоисправлением
+pnpm test        # Vitest
+pnpm check       # typecheck + lint + test
+```
+
+## Структура
+
+```
+src/
+  app/                Next.js: только маршруты и layout
+  views/              страницы целиком (overview, заглушки разделов)
+  widgets/            sidebar, topbar, architecture-schema
+  features/           theme-switch, locale-switch, experience-settings
+  shared/             config, i18n (routing, messages), lib, ui
+  proxy.ts            выбор локали
+```
+
+Слои по Feature-Sliced Design: импорт только сверху вниз (`app → views → widgets → features → shared`).
+Слой `pages` назван `views`, чтобы не конфликтовать с Pages Router.
