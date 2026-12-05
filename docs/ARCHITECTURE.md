@@ -24,7 +24,7 @@ src/app/
   sitemap.ts                   все локали × маршруты, alternates           (I18N-003)
   robots.ts                                                                (I18N-003)
   icon.svg / apple-icon.png    монограмма                                  (UI-001)
-src/proxy.ts                   next-intl: / → /ru (или по Accept-Language), /kk → /kz
+src/proxy.ts                   next-intl: / → /ru (или по Accept-Language), /kk → /kz; неизвестный кейс → 404
 public/cv/                     zairziyamdun-cv-{ru,kk,en}.pdf              (CNT-003)
 ```
 
@@ -32,7 +32,7 @@ public/cv/                     zairziyamdun-cv-{ru,kk,en}.pdf              (CNT-
 | --- | --- | --- |
 | `/` | редирект proxy на локаль | — |
 | `/{ru,kz,en}` | главная, якоря `#profile` … `#contact` | — |
-| `/{locale}/projects/{slug}` | кейс | неизвестный slug → `notFound()` → `[locale]/not-found.tsx` |
+| `/{locale}/projects/{slug}` | кейс | неизвестный slug отсекает `proxy.ts` (`isUnknownCasePath`) и переписывает на `[...rest]`: с `cacheComponents` оболочка кейса ушла бы со статусом 200 раньше `notFound()` |
 | `/{locale}/что-угодно` | — | `[...rest]` → `notFound()` (локализованная 404 в оболочке) |
 | `/de/...` (неизвестная локаль) | — | proxy перенаправляет на локаль по умолчанию с тем же путём; если путь не совпал — 404 |
 | `/cv/*.pdf` | статичный файл | 404 Next |

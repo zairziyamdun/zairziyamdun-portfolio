@@ -86,7 +86,7 @@ Phase 9  Production — DEP-001 сразу после M1, остальное п�
 - **I18N-001** — `shared/lib/metadata.ts`: `buildMetadata({ locale, path, title, description })` → `Metadata` с `metadataBase`, `alternates.canonical`, `alternates.languages` (`ru`, `kk` → `/kz…`, `en`, `x-default` → `/ru…`), `openGraph.locale/alternateLocale`. Пути — через `getPathname` next-intl. *Готово:* unit-тест на три локали и кейс. Size **S**.
 - **I18N-002** — применить I18N-001 в `[locale]/layout.tsx` и `projects/[slug]/page.tsx`. *Готово:* E-19 (часть про head). Size **S** (build).
 - **I18N-003** — `app/sitemap.ts` (локали × `/` и кейсы, `alternates.languages`) и `app/robots.ts`. *Готово:* `/sitemap.xml` валиден, 3 + 3×N адресов. Size **S** (build).
-- **I18N-004** — `[locale]/not-found.tsx` (в оболочке, ссылки на главную и проекты), `[locale]/[...rest]/page.tsx` → `notFound()`, `[locale]/error.tsx`. Ключи `notFound.*`, `error.*` во всех словарях. *Готово:* E-10; статус 404. Size **M** (build).
+- **I18N-004** — ✅ `[locale]/not-found.tsx` (в оболочке, ссылки на главную и проекты), `[locale]/[...rest]/page.tsx` → `notFound()`, `[locale]/error.tsx`. Ключи `notFound.*`, `error.*` во всех словарях. *Готово:* E-10; статус 404 (неизвестный кейс отсекает `proxy.ts`). Сделано: анимированный SVG-робот (`widgets/lost-robot`, MOTION_SPEC §4.5), `ThemeSync` — тема на 404, где ранний скрипт не выполняется. Size **M** (build).
 - **I18N-005** — переключатель языка сохраняет путь и якорь; проверить на кейсе. *Готово:* E-02. Size **S**.
 - **CNT-001** — `ProjectSlug` вместо `string` в `jobs` и `layers`. Size **S**.
 - **CNT-002** — тесты целостности контента ([ARCHITECTURE.md §7](ARCHITECTURE.md#валидация)). Size **S**.
