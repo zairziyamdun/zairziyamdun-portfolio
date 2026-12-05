@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { earlyScript } from '@/features/experience-settings/model/early-script'
 import { ExperienceSync } from '@/features/experience-settings/ui/experience-sync'
+import { ThemeSync } from '@/features/theme-switch/ui/theme-sync'
 import { routing } from '@/shared/i18n/routing'
 import { cn } from '@/shared/lib/cn'
 import { Sidebar } from '@/widgets/sidebar/ui/sidebar'
@@ -68,6 +69,7 @@ export default async function LocaleLayout({
 						{t('skipToContent')}
 					</a>
 					<ExperienceSync />
+					<ThemeSync />
 					<div className="flex min-h-dvh">
 						<Sidebar />
 						<div className="flex min-w-0 flex-1 flex-col">

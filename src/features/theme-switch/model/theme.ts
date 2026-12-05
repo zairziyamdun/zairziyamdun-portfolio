@@ -10,7 +10,7 @@ export { THEMES }
 const CHANGE_EVENT = 'ps-theme-change'
 const darkQuery = () => window.matchMedia('(prefers-color-scheme: dark)')
 
-function read(): Theme {
+export function readTheme(): Theme {
 	try {
 		const value = localStorage.getItem(THEME_STORAGE_KEY)
 		return THEMES.includes(value as Theme) ? (value as Theme) : 'system'
@@ -37,7 +37,7 @@ export function setTheme(theme: Theme) {
 function subscribe(onChange: () => void) {
 	const query = darkQuery()
 	const onSystemChange = () => {
-		if (read() === 'system') applyTheme('system')
+		if (readTheme() === 'system') applyTheme('system')
 		onChange()
 	}
 	window.addEventListener(CHANGE_EVENT, onChange)
@@ -51,5 +51,5 @@ function subscribe(onChange: () => void) {
 }
 
 export function useTheme(): Theme {
-	return useSyncExternalStore(subscribe, read, () => 'system')
+	return useSyncExternalStore(subscribe, readTheme, () => 'system')
 }
