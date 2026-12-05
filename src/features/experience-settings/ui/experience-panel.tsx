@@ -9,7 +9,10 @@ const PANEL_ID = 'experience-panel'
 
 export function ExperiencePanel() {
 	const t = useTranslations('experience')
-	const { mode, flags, setMode, setFlag } = useExperience()
+	const mode = useExperience(s => s.mode)
+	const flags = useExperience(s => s.flags)
+	const setMode = useExperience(s => s.setMode)
+	const setFlag = useExperience(s => s.setFlag)
 	const reducedMotion = useReducedMotion()
 
 	return (
