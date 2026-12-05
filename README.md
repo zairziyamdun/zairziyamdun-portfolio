@@ -17,7 +17,7 @@ Experience Engine — режимы Essential / Balanced / Immersive / Custom: у
 | Состояние | Zustand (только настройки Experience Engine) |
 | Анимация | Motion; 3D — Three.js + React Three Fiber, только по запросу режима |
 | Шрифты | Onest, IBM Plex Mono (кириллица с казахскими буквами) |
-| Качество | Biome, Vitest |
+| Качество | Biome, Vitest, Playwright + axe |
 
 ## Команды
 
@@ -29,6 +29,7 @@ pnpm lint        # Biome
 pnpm format      # Biome с автоисправлением (табы, без `;`, одинарные кавычки)
 pnpm test        # Vitest
 pnpm check       # typecheck + lint + test
+pnpm test:e2e    # Playwright + axe на прод-сборке (порт 3100)
 ```
 
 ## Структура

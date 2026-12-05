@@ -8,8 +8,8 @@
 | --- | --- | --- | --- |
 | Unit | Vitest | чистые функции: резолвер, миграции, `formatPeriod`, построение metadata, целостность контента и словарей | `src/**/__tests__/*.test.ts` |
 | Integration | Vitest + jsdom | ранний скрипт ↔ резолвер (паритет), стор + persist | там же |
-| E2E | Playwright на прод-сборке | сценарии §2 | `e2e/*.spec.ts` |
-| Accessibility | @axe-core/playwright + ручная проверка | каждая страница × тема × локаль | `e2e/a11y.spec.ts` |
+| E2E | Playwright на прод-сборке | сценарии §2 | `e2e/*.e2e.ts` |
+| Accessibility | @axe-core/playwright + ручная проверка | каждая страница × тема × локаль | `e2e/a11y.e2e.ts` |
 | Performance | Lighthouse CI | §4 | `lighthouserc.json` |
 | Visual regression | — | **не вводим** в MVP: скриншоты шрифтов в CI нестабильны, стоимость поддержки выше пользы для сайта из 2 шаблонов; вернуться, если появятся регрессии вёрстки | — |
 

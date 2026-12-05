@@ -1,0 +1,34 @@
+import { defineConfig, devices } from '@playwright/test'
+
+const PORT = 3100
+const baseURL = `http://localhost:${PORT}`
+
+/**
+ * E2E гоняются на прод-сборке: dev-сервер компилирует страницы на лету и
+ * ведёт себя иначе, чем сайт у посетителя.
+ */
+export default defineConfig({
+	testDir: './e2e',
+	testMatch: '**/*.e2e.ts',
+	fullyParallel: true,
+	forbidOnly: !!process.env.CI,
+	retries: process.env.CI ? 1 : 0,
+	reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
+	use: {
+		baseURL,
+		locale: 'ru-RU',
+		trace: 'retain-on-failure'
+	},
+	projects: [
+		{
+			name: 'chromium',
+			use: { ...devices['Desktop Chrome'] }
+		}
+	],
+	webServer: {
+		command: `pnpm build && pnpm start --port ${PORT}`,
+		url: `${baseURL}/ru`,
+		reuseExistingServer: !process.env.CI,
+		timeout: 240_000
+	}
+})
