@@ -5,7 +5,7 @@
 
 ## Слои и маршруты — ARCH-1, ARCH-2
 
-- Импорт только вниз: `app → views → widgets → features → shared`. Виджет не
+- Импорт только вниз: `app → views → widgets → features → entities → shared`. Виджет не
   импортирует виджет, фича — фичу.
 - `src/app/**/page.tsx` — только `setRequestLocale` и рендер view.
   Метаданные — `generateMetadata` с переводами.
