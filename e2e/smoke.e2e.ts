@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { projects } from '@/entities/project/model/projects'
+import { findWork } from '@/entities/project/model/works'
+import { sections, site } from '@/shared/config/site'
 import en from '@/shared/i18n/messages/en.json'
 import kk from '@/shared/i18n/messages/kk.json'
 import ru from '@/shared/i18n/messages/ru.json'
@@ -48,13 +50,68 @@ test.describe('локали', () => {
 
 	test('переключатель языка сохраняет страницу', async ({ page }) => {
 		await page.goto(`/ru/projects/${project.slug}`)
+		// Язык живёт в общем меню настроек шапки.
+		await page.getByRole('button', { name: ru.shell.preferences }).click()
 		await page
+			.getByRole('dialog', { name: ru.shell.preferences })
 			.getByRole('navigation', { name: ru.locale.label })
 			.getByRole('link', { name: 'EN' })
-			.filter({ visible: true })
-			.first()
 			.click()
 		await expect(page).toHaveURL(`/en/projects/${project.slug}`)
 		await expect(page.locator('html')).toHaveAttribute('lang', 'en')
 	})
+})
+
+test.describe('главная', () => {
+	test('у каждого раздела навигации есть якорь', async ({ page }) => {
+		await page.goto('/ru')
+		for (const section of sections)
+			await expect(page.locator(`#${section}`)).toBeAttached()
+	})
+
+	test('обложка ведёт к проектам и к письму', async ({ page }) => {
+		await page.goto('/ru')
+		await expect(
+			page.getByRole('link', { name: ru.actions.exploreWork })
+		).toHaveAttribute('href', '/ru#work')
+		await expect(
+			page.getByRole('link', { name: ru.actions.write }).first()
+		).toHaveAttribute('href', `mailto:${site.email}`)
+	})
+
+	test('внешний сайт помечен и открывается в новой вкладке', async ({
+		page
+	}) => {
+		const external = findWork('minbo')
+		await page.goto('/ru')
+		await expect(
+			page.getByText(ru.work.kindSite, { exact: true })
+		).toBeVisible()
+		const link = page
+			.getByRole('link', { name: external.name, exact: false })
+			.first()
+		await expect(link).toHaveAttribute('target', '_blank')
+	})
+
+	test('главный кейс открывает страницу кейса', async ({ page }) => {
+		await page.goto('/ru')
+		await page.getByRole('link', { name: ru.actions.readCase }).click()
+		await expect(page).toHaveURL(`/ru/projects/${project.slug}`)
+		await expect(
+			page.getByRole('heading', { level: 1, name: project.name })
+		).toBeVisible()
+	})
+})
+
+test('кейс заканчивается переходом к следующему', async ({ page }) => {
+	const next = projects[1]
+	await page.goto(`/ru/projects/${project.slug}`)
+	await page
+		.getByRole('navigation', { name: ru.case.next })
+		.getByRole('link')
+		.click()
+	await expect(page).toHaveURL(`/ru/projects/${next.slug}`)
+	await expect(
+		page.getByRole('heading', { level: 1, name: next.name })
+	).toBeVisible()
 })
