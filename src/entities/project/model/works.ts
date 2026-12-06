@@ -2,12 +2,28 @@ import type { SchematicKind } from '@/shared/ui/schematic'
 import type { ProjectSlug } from './projects'
 
 /**
- * Все коммерческие продукты из резюме, включая те, у которых ещё нет кейса.
+ * Все продукты из резюме и собственные проекты, включая те, у которых ещё нет кейса.
  * Тексты — в `work.items.<slug>` словарей; `caseSlug` ведёт на страницу кейса,
  * `media` — скриншот 4:3 из `public/images/projects`, `schematic` — схема
  * модуля на месте скриншота, которого ещё нет (docs/MEDIA_REQUIREMENTS.md).
  */
 export const works = [
+	{
+		slug: 'znlab',
+		name: 'ZNLab',
+		url: 'https://130-61-17-100.sslip.io/ru',
+		caseSlug: null,
+		schematic: null,
+		media: '/images/projects/znlab-cover.webp'
+	},
+	{
+		slug: 'cofelier',
+		name: 'Cofelier',
+		url: 'https://cofelier.vercel.app',
+		caseSlug: null,
+		schematic: null,
+		media: '/images/projects/cofelier-cover.webp'
+	},
 	{
 		slug: 'opkit',
 		name: 'Opkit',
@@ -38,7 +54,7 @@ export const works = [
 		url: 'https://minbo.kz',
 		caseSlug: null,
 		schematic: 'catalog',
-		media: null
+		media: '/images/projects/minbo-home.webp'
 	},
 	{
 		slug: 'circleburo',

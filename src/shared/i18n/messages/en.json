@@ -194,7 +194,7 @@
 	},
 	"work": {
 		"title": "<l>More</l><l>projects</l>",
-		"lead": "A case is a breakdown of tasks and decisions. An external site opens in a new tab.",
+		"lead": "Project sites open in a new tab.",
 		"kindCase": "Case",
 		"kindSite": "External site",
 		"items": {
@@ -205,11 +205,17 @@
 			"minbo": {
 				"type": "Catalogue site for a furniture manufacturer",
 				"note": "Team work at the studio on a commercial site."
+			},
+			"cofelier": {
+				"type": "Website and staff panel for a coffee shop with its own roastery",
+				"note": "Personal project: menu and pre-orders for guests, a live WebSocket order board for baristas and staff roles. Next.js and NestJS."
 			}
 		},
 		"figures": {
 			"akyl": "AKYL knowledge library: covers of books on professional apartment building management and the library sections",
-			"minbo": "Diagram: catalogue grid"
+			"minbo": "Minbo home page: upholstered furniture and the headline “Modern upholstered furniture for comfortable living”",
+			"znlab": "ZNLab studio home page: the headline “Websites and apps for business at an exact estimate” on a drawing-sheet grid",
+			"cofelier": "Cofelier home page: the headline “The atelier of your coffee” and a coffee bean on a dark background"
 		}
 	},
 	"capabilities": {
@@ -310,13 +316,16 @@
 		"channels": "Contact channels"
 	},
 	"featured": {
-		"label": "Lead case",
+		"label": "Featured project",
+		"type": "Website and admin panel for a development studio",
+		"summary": "The corporate website of the ZNLab studio: services and pricing, case studies, a blog, vacancies and lead intake, backed by its own admin panel for all the content. Built by two people: I owned the frontend and UI/UX, a colleague owned the backend and infrastructure.",
+		"role": "Frontend and UI/UX",
 		"points": {
-			"realtime": "WebSocket live updates: changes appear instantly, and only for people with access.",
-			"twoFactor": "Email 2FA with OTP: rate limits, session binding, atomicity via advisory locks.",
-			"access": "ABAC: access to data and actions depends on user attributes and policies.",
-			"planning": "A calendar built from scratch and a Kanban board with bulk actions and drag-and-drop."
+			"pages": "Public site in three languages (ru, kz, en): services, case studies, blog, vacancies and legal pages.",
+			"admin": "Content admin: a blog with a block editor, media library, leads, vacancies, team and pricing.",
+			"api": "The API client is typed from the backend OpenAPI spec: types are generated, not written by hand.",
+			"delivery": "The site's design system and art direction, auto-deploy after a green CI run."
 		},
-		"figure": "Module diagram: calendar week and Kanban board"
+		"figure": "ZNLab website home page"
 	}
 }

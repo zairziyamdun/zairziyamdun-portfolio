@@ -10,7 +10,7 @@ import { maskLineTags } from '@/shared/ui/mask-lines'
 // Разный размер и цвет плиток — иерархия: кейс крупнее и на красном, внешний сайт — на тёмном.
 const TILES = [
 	{
-		slug: 'akyl',
+		slug: 'cofelier',
 		tone: 'bg-crimson text-crimson-fg',
 		lines: 'text-crimson-fg/70',
 		fill: 'fill-band',
@@ -24,7 +24,7 @@ const TILES = [
 		span: 'lg:col-span-5 lg:mt-28'
 	}
 ] as const satisfies readonly {
-	slug: Exclude<WorkSlug, 'opkit'>
+	slug: Exclude<WorkSlug, 'znlab'>
 	tone: string
 	lines: string
 	fill: string
