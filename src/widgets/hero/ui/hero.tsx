@@ -42,16 +42,16 @@ export function Hero() {
 							aria-hidden="true"
 							className="size-2 shrink-0 bg-band-accent"
 						/>
-						{t('hero.label')}
+						<span className="whitespace-nowrap">{t('hero.label')}</span>
 						<span
 							aria-hidden="true"
-							className="h-px w-full max-w-36 bg-band-border"
+							className="h-px min-w-0 max-w-36 flex-1 bg-band-border"
 						/>
 					</p>
 					<div className="relative mt-6 flex items-start justify-between gap-6 lg:mt-8">
 						<h1
 							id="hero-title"
-							className="font-extrabold font-sans uppercase leading-[0.9] tracking-[-0.045em]"
+							className="wide-type"
 						>
 							<span className="block text-[min(15vw,7.5rem)] lg:text-[min(7.6vw,7.5rem)]">
 								{t('hero.firstName')}
