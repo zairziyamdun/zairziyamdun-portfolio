@@ -1,10 +1,11 @@
 import { useTranslations } from 'next-intl'
+import { MOTION_ENABLED } from '@/features/experience-settings/model/experience'
 import { ExperienceModes } from '@/features/experience-settings/ui/experience-modes'
 import { LocaleSwitch } from '@/features/locale-switch/ui/locale-switch'
 import { ThemeSwitch } from '@/features/theme-switch/ui/theme-switch'
 import { cn } from '@/shared/lib/cn'
 
-/** Язык, тема и анимация одним блоком: в шапке это поповер, на мобильном — часть меню. */
+/** Язык, тема и (когда она есть) анимация одним блоком: в шапке это поповер, на мобильном — часть меню. */
 export function PrefsPanel({ className }: { className?: string }) {
 	const t = useTranslations()
 
@@ -24,7 +25,7 @@ export function PrefsPanel({ className }: { className?: string }) {
 					</div>
 				</div>
 			</div>
-			<ExperienceModes />
+			{MOTION_ENABLED ? <ExperienceModes /> : null}
 		</div>
 	)
 }

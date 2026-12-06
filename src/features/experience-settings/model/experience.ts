@@ -2,16 +2,17 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { EXPERIENCE_STORAGE_KEY } from './constants'
 
+/**
+ * Анимация на сайте временно выключена целиком (DECISIONS D-22): движение
+ * будет возвращаться заново. Пока флаг false, у всех посетителей Essential,
+ * а выбор режима в меню скрыт.
+ */
+export const MOTION_ENABLED = false
+
 export const MODES = ['essential', 'balanced', 'immersive', 'custom'] as const
 export type Mode = (typeof MODES)[number]
 
-export const FLAGS = [
-	'motion',
-	'transitions',
-	'webgl',
-	'parallax',
-	'cursor'
-] as const
+export const FLAGS = ['motion', 'transitions', 'webgl', 'cursor'] as const
 export type Flag = (typeof FLAGS)[number]
 export type Flags = Record<Flag, boolean>
 
@@ -30,21 +31,18 @@ export const PRESETS: Record<Exclude<Mode, 'custom'>, Flags> = {
 		motion: false,
 		transitions: false,
 		webgl: false,
-		parallax: false,
 		cursor: false
 	},
 	balanced: {
 		motion: true,
 		transitions: true,
 		webgl: false,
-		parallax: true,
 		cursor: false
 	},
 	immersive: {
 		motion: true,
 		transitions: true,
 		webgl: true,
-		parallax: true,
 		cursor: true
 	}
 }

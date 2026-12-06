@@ -54,7 +54,6 @@
 			"motion": "Interface motion",
 			"transitions": "Page transitions",
 			"webgl": "3D / WebGL",
-			"parallax": "Parallax",
 			"cursor": "Interactive cursor"
 		}
 	},

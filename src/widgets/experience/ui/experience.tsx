@@ -10,9 +10,7 @@ import { stack } from '../model/stack'
 
 const ROW =
 	'relative grid gap-3 border-band-border border-b py-7 md:grid-cols-12 md:gap-x-8 lg:py-9'
-// Запись вне зоны чтения приглушена только при живой хореографии; без JS и в Essential — полный цвет.
-const COMPANY =
-	'display-type text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[0.86] transition-colors duration-(--dur-reveal) ease-(--ease-fluid) [:root[data-motion-live]_&]:text-band-muted [:root[data-motion-live]_[data-active]_&]:text-band-fg'
+const COMPANY = 'display-type text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[0.86]'
 
 type Entry = {
 	key: string
@@ -26,10 +24,7 @@ type Entry = {
 function Row({ entry, caseLabel }: { entry: Entry; caseLabel: string }) {
 	const project = entry.caseSlug ? findProject(entry.caseSlug) : undefined
 	return (
-		<li
-			data-a="row"
-			className={ROW}
-		>
+		<li className={ROW}>
 			<p className="label-mono pt-2 text-band-muted md:col-span-3">
 				{entry.period}
 			</p>
@@ -84,18 +79,16 @@ export function Experience() {
 		<section
 			id="experience"
 			aria-labelledby="experience-title"
-			data-scene="experience"
 			className="relative scroll-mt-(--topbar-h) overflow-x-clip text-band-fg"
 		>
 			<div
 				aria-hidden="true"
-				data-a="band"
 				className="absolute inset-0 bg-band"
 			/>
 			<div className="relative px-4 py-16 sm:px-8 lg:px-10 lg:py-24">
 				<div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
 					<div className="lg:col-span-7">
-						<div data-a="label">
+						<div>
 							<SectionLabel
 								index={3}
 								accentClassName="text-band-accent"
@@ -105,33 +98,20 @@ export function Experience() {
 						</div>
 						<h2
 							id="experience-title"
-							data-a="title"
 							className="display-type mt-5 text-[clamp(3.5rem,9vw,6.5rem)] leading-[0.86]"
 						>
 							{t.rich('experience.title', maskLineTags())}
 						</h2>
 					</div>
-					<p
-						data-a="lead"
-						className="max-w-[36ch] text-[1.0625rem] text-band-muted lg:col-span-4 lg:col-start-9"
-					>
+					<p className="max-w-[36ch] text-[1.0625rem] text-band-muted lg:col-span-4 lg:col-start-9">
 						{t('experience.lead')}
 					</p>
 				</div>
 
-				{/* Текст опыта не прячется: движется только индикатор хронологии и акцент записи в зоне чтения. */}
-				<div
-					data-a="timeline"
-					className="relative mt-12 border-band-border border-t lg:mt-16 lg:pl-10"
-				>
+				<div className="relative mt-12 border-band-border border-t lg:mt-16 lg:pl-10">
 					<span
 						aria-hidden="true"
 						className="absolute inset-y-0 left-0 hidden w-px bg-band-border lg:block"
-					/>
-					<span
-						aria-hidden="true"
-						data-a="progress"
-						className="absolute inset-y-0 -left-px hidden w-0.75 origin-top bg-crimson lg:block"
 					/>
 					<ol>
 						{entries.map(entry => (
@@ -145,17 +125,13 @@ export function Experience() {
 				</div>
 
 				<div className="mt-16 lg:mt-20">
-					<h3
-						data-a="stack-title"
-						className="display-type text-[clamp(2.5rem,5vw,3.5rem)]"
-					>
+					<h3 className="display-type text-[clamp(2.5rem,5vw,3.5rem)]">
 						{t('experience.stack.title')}
 					</h3>
 					<div className="mt-6 grid grid-cols-2 border-band-border border-t lg:grid-cols-4">
 						{stack.map(({ key, items }, index) => (
 							<div
 								key={key}
-								data-a="stack-group"
 								className={cn(
 									'relative py-6 pr-4 even:pl-6 lg:px-6 lg:first:pl-0',
 									index > 1 && 'border-band-border border-t lg:border-t-0'
@@ -165,7 +141,6 @@ export function Experience() {
 								{index > 0 ? (
 									<span
 										aria-hidden="true"
-										data-a="stack-rule"
 										className={cn(
 											'absolute inset-y-0 left-0 w-px bg-band-border',
 											index % 2 === 0 && 'hidden lg:block'
@@ -181,7 +156,7 @@ export function Experience() {
 											key={item}
 											className="r-line text-[1.125rem] font-medium lg:text-[1.25rem]"
 										>
-											<span data-a="stack-item">{item}</span>
+											<span>{item}</span>
 										</li>
 									))}
 								</ul>

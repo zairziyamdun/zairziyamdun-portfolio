@@ -12,13 +12,9 @@ const LINK =
 
 function Channel({ label, children }: { label: string; children: ReactNode }) {
 	return (
-		<div
-			data-a="channel"
-			className="relative grid gap-1.5 py-4"
-		>
+		<div className="relative grid gap-1.5 py-4">
 			<span
 				aria-hidden="true"
-				data-a="channel-rule"
 				className="absolute inset-x-0 top-0 h-px bg-crimson-fg/40"
 			/>
 			<dt className="label-mono">{label}</dt>
@@ -41,21 +37,16 @@ export function Contact() {
 		<section
 			id="contact"
 			aria-labelledby="contact-title"
-			data-scene="contact"
 			className="scroll-mt-(--topbar-h) overflow-x-clip"
 		>
-			<div
-				data-a="cta"
-				className="relative text-crimson-fg"
-			>
+			<div className="relative text-crimson-fg">
 				<div
 					aria-hidden="true"
-					data-a="surface"
 					className="absolute inset-0 bg-crimson"
 				/>
 				<div className="relative grid gap-12 px-4 py-16 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-10 lg:py-24">
 					<div className="lg:col-span-7">
-						<div data-a="label">
+						<div>
 							<SectionLabel
 								index={5}
 								accentClassName="text-crimson-fg"
@@ -65,17 +56,13 @@ export function Contact() {
 						</div>
 						<h2
 							id="contact-title"
-							data-a="title"
 							className="display-type mt-6 text-[clamp(3.5rem,10vw,8rem)] leading-[0.86]"
 						>
 							{t.rich('cta', maskLineTags())}
 						</h2>
 					</div>
 					<div className="flex flex-col justify-end lg:col-span-5">
-						<p
-							data-a="lead"
-							className="max-w-[44ch] text-[1.0625rem] leading-relaxed"
-						>
+						<p className="max-w-[44ch] text-[1.0625rem] leading-relaxed">
 							{t('lead')}
 						</p>
 						<dl
@@ -114,19 +101,11 @@ export function Contact() {
 								</ExternalLink>
 							</Channel>
 						</dl>
-						<p
-							data-a="location"
-							className="label-mono mt-6"
-						>
-							{t('location')}
-						</p>
+						<p className="label-mono mt-6">{t('location')}</p>
 					</div>
 				</div>
 			</div>
-			<footer
-				data-a="footer"
-				className="label-mono flex flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-6 text-fg-muted sm:px-8 lg:px-10"
-			>
+			<footer className="label-mono flex flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-6 text-fg-muted sm:px-8 lg:px-10">
 				<span>{t('copyright', { year: 2026 })}</span>
 			</footer>
 		</section>

@@ -35,22 +35,17 @@ export function Capabilities() {
 		<section
 			id="capabilities"
 			aria-labelledby="capabilities-title"
-			data-scene="capabilities"
 			className="scroll-mt-(--topbar-h) overflow-x-clip px-4 pb-16 sm:px-8 lg:px-10 lg:pb-24"
 		>
 			<div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
 				<div className="lg:col-span-4">
-					<div
-						data-a="block"
-						className="relative text-crimson-fg lg:sticky lg:top-[calc(var(--topbar-h)+1.5rem)]"
-					>
+					<div className="relative text-crimson-fg lg:sticky lg:top-[calc(var(--topbar-h)+1.5rem)]">
 						<div
 							aria-hidden="true"
-							data-a="surface"
 							className="absolute inset-0 bg-crimson"
 						/>
 						<div className="relative flex min-h-[19rem] flex-col p-6 sm:p-8 lg:min-h-[26rem]">
-							<div data-a="label">
+							<div>
 								<SectionLabel
 									index={2}
 									accentClassName="text-crimson-fg"
@@ -60,21 +55,16 @@ export function Capabilities() {
 							</div>
 							<h2
 								id="capabilities-title"
-								data-a="title"
 								className="display-type mt-6 text-[clamp(3.5rem,9vw,5.5rem)] leading-[0.86]"
 							>
 								{t.rich('title', maskLineTags())}
 							</h2>
 							<div className="mt-auto flex items-end justify-between gap-6 pt-10">
-								<p
-									data-a="lead"
-									className="max-w-[34ch] text-base leading-snug"
-								>
+								<p className="max-w-[34ch] text-base leading-snug">
 									{t('lead')}
 								</p>
 								<span
 									aria-hidden="true"
-									data-a="arrow"
 									className="text-[3rem] leading-none font-light"
 								>
 									↘
@@ -87,12 +77,10 @@ export function Capabilities() {
 					{capabilities.map(({ key, tech, proof }, index) => (
 						<li
 							key={key}
-							data-a="row"
 							className="group relative grid gap-3 py-7 md:grid-cols-[3rem_1fr_1fr] md:gap-x-8 lg:py-8"
 						>
 							<span
 								aria-hidden="true"
-								data-a="row-rule"
 								className="absolute inset-x-0 top-0 h-px bg-border"
 							/>
 							<span
@@ -101,24 +89,17 @@ export function Capabilities() {
 							/>
 							<span
 								aria-hidden="true"
-								data-a="row-index"
 								className="label-mono pt-2 text-accent"
 							>
 								{String(index + 1).padStart(2, '0')}
 							</span>
-							<h3
-								data-a="row-name"
-								className="font-semibold text-[1.625rem] leading-tight lg:text-[1.875rem]"
-							>
-								{/* Сдвиг при наведении — на вложенном слое: CSS-переход не спорит с GSAP. */}
+							<h3 className="font-semibold text-[1.625rem] leading-tight lg:text-[1.875rem]">
+								{/* Сдвиг при наведении — на вложенном слое, у строки своя вёрстка. */}
 								<span className="block transition-transform duration-(--dur-ui) ease-(--ease-precision) group-hover:translate-x-3">
 									{t(`items.${key}.name`)}
 								</span>
 							</h3>
-							<div
-								data-a="row-value"
-								className="md:pt-1"
-							>
+							<div className="md:pt-1">
 								<p className="text-base leading-relaxed">
 									{t(`items.${key}.value`)}
 								</p>

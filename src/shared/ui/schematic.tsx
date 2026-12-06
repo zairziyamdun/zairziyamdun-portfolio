@@ -5,12 +5,10 @@ export type SchematicKind = 'calendar' | 'dashboard' | 'catalog' | 'facade'
 
 /*
  * Линейные схемы на месте отсутствующих скриншотов и фото: чертёж того, как
- * устроен модуль, в языке сайта. Линии рисуются сценой (pathLength = 1 даёт
- * общую длину для stroke-dashoffset), заливки раскрываются шторкой.
+ * устроен модуль, в языке сайта. pathLength = 1 задаёт масштаб пунктира.
  */
 
-const line = { pathLength: 1, 'data-a': 'draw' } as const
-const fill = { 'data-a': 'fill' } as const
+const line = { pathLength: 1 } as const
 
 function Calendar({ accent }: { accent: string }) {
 	const days = [0, 1, 2, 3, 4, 5, 6]
@@ -96,7 +94,6 @@ function Calendar({ accent }: { accent: string }) {
 				markerEnd="url(#schematic-arrow)"
 			/>
 			<rect
-				{...fill}
 				x="246"
 				y="208"
 				width="48"
@@ -151,7 +148,6 @@ function Dashboard({ accent }: { accent: string }) {
 				opacity="0.5"
 			/>
 			<path
-				{...fill}
 				d="M40 230 A 70 70 0 0 1 152 174 L 141 187 A 54 54 0 0 0 56 230 Z"
 				className={accent}
 			/>
@@ -172,7 +168,6 @@ function Dashboard({ accent }: { accent: string }) {
 						height={plan}
 					/>
 					<rect
-						{...fill}
 						x={274 + index * 54}
 						y={300 - fact}
 						width="18"
@@ -210,7 +205,6 @@ function Catalog({ accent }: { accent: string }) {
 						/>
 						{cell === 4 ? (
 							<rect
-								{...fill}
 								x={x + 16}
 								y={y + 16}
 								width="127"
@@ -279,7 +273,6 @@ function Facade({ accent }: { accent: string }) {
 				opacity="0.5"
 			/>
 			<rect
-				{...fill}
 				x="232"
 				y="240"
 				width="96"
@@ -318,7 +311,6 @@ export function Schematic({
 		<svg
 			viewBox={box}
 			aria-hidden="true"
-			data-a="schematic"
 			fill="none"
 			stroke="currentColor"
 			strokeWidth="1"
