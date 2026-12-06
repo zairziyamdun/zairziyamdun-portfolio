@@ -4,18 +4,16 @@ import { Contact } from '@/widgets/contact/ui/contact'
 import { Experience } from '@/widgets/experience/ui/experience'
 import { Featured } from '@/widgets/featured/ui/featured'
 import { Hero } from '@/widgets/hero/ui/hero'
-import { ProofStrip } from '@/widgets/proof-strip/ui/proof-strip'
 import { WorkSection } from '@/widgets/work/ui/work'
 
 /**
- * Главная: кто я и чем полезен → главный кейс → остальные проекты →
+ * Главная: кто я, чем полезен и избранные проекты → главный кейс → остальные проекты →
  * что решаю → путь и стек → характер и подход → прямой контакт.
  */
 export function OverviewPage() {
 	return (
 		<>
 			<Hero />
-			<ProofStrip />
 			<Featured />
 			<WorkSection />
 			<Capabilities />

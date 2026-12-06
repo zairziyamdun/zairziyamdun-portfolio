@@ -49,7 +49,7 @@ app → views → widgets → features → entities → shared
 | --- | --- | --- |
 | `app` | маршруты, layout, metadata, файлы-конвенции Next | `[locale]`, `projects/[slug]` |
 | `views` | страница целиком: порядок блоков | `overview`, `project-case` |
-| `widgets` | самостоятельные блоки страницы и оболочки | `hero`, `proof-strip`, `work`, `capabilities`, `experience`, `about`, `contact`, `site-header`, `lost-robot` |
+| `widgets` | самостоятельные блоки страницы и оболочки | `hero`, `work`, `capabilities`, `experience`, `about`, `contact`, `site-header`, `lost-robot` |
 | `features` | действие пользователя | `section-nav`, `theme-switch`, `locale-switch`, `experience-settings` |
 | `entities` | данные предметной области и их отображение | `project`, `job` |
 | `shared` | без предметной области: i18n, config, lib, ui, assets | — |
