@@ -140,7 +140,7 @@
 		"site": "Product site",
 		"nda": "The code is commercial and private. This page covers tasks and decisions without client data.",
 		"next": "Next case",
-		"discussTitle": "A similar problem?",
+		"discussTitle": "Working on something similar?",
 		"discussText": "Tell me about the product — I’ll reply with how I would approach it."
 	},
 	"notFound": {
@@ -274,20 +274,20 @@
 		"intro": "I am drawn to complex systems that feel simple to the user, and to the product as a whole rather than a single task. First I work out how a system is built, then decide how it should look.",
 		"notes": {
 			"focus": {
-				"name": "Rhythm",
-				"text": "Evenings and nights, at home, in silence. Deep focus to atmospheric electronic music and film scores."
+				"name": "How I work",
+				"text": "In long blocks of deep focus: first I figure out how the system works, then I write code."
 			},
 			"team": {
 				"name": "In a team",
-				"text": "Curious, proactive and demanding. I argue with reasons — and accept a strong argument even when it isn’t mine."
+				"text": "Curious, proactive and demanding. I make my case with evidence — and change my mind when someone makes a better one."
 			},
 			"pride": {
 				"name": "Proud of",
-				"text": "Not a single task, but progress and discipline."
+				"text": "In 16 months — from manual testing to a platform I launched on my own."
 			},
 			"outside": {
 				"name": "Outside code",
-				"text": "Blender and 3D printing on a Bambu Lab P1S with AMS, design and animation, entrepreneurship, psychology, strength training."
+				"text": "Blender and 3D printing, design and animation, strength training."
 			},
 			"taste": {
 				"name": "Taste",
@@ -295,14 +295,14 @@
 			},
 			"next": {
 				"name": "Next",
-				"text": "A strong product or an international team. Long term — my own products."
+				"text": "A product team where I can own a module end to end."
 			}
 		}
 	},
 	"contact": {
 		"label": "Contact",
-		"cta": "<l>Write to me —</l><l>let’s talk about</l><l>your product.</l>",
-		"lead": "I am looking for a strong product or an international team and am open to project work. Email or Telegram is fastest.",
+		"cta": "<l>Write to me —</l><l>let’s talk</l><l>about the work.</l>",
+		"lead": "Looking for a full-time role in a product team: Almaty — on-site, hybrid or remote. Open to project work too. Email or Telegram is fastest.",
 		"email": "Email",
 		"copy": "Copy",
 		"copied": "Copied",
