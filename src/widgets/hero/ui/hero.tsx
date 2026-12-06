@@ -10,7 +10,6 @@ const accent = (chunks: ReactNode) => (
 )
 
 const LAYERS = ['interface', 'api', 'data'] as const
-const COORDS = ['43.2389° N', '76.8897° E'] as const
 
 /**
  * Обложка: имя постерным кеглем, утверждение о пользе и два действия.
@@ -119,17 +118,9 @@ export function Hero() {
 						<span className="sr-only">{`${t('hero.location')} ${t('hero.timezone')}`}</span>
 						<span aria-hidden="true">{t('hero.location')}</span>
 						<span aria-hidden="true">{t('hero.timezone')}</span>
-						{COORDS.map(value => (
-							<span
-								key={value}
-								aria-hidden="true"
-							>
-								{value}
-							</span>
-						))}
 					</p>
 				</div>
-				{/* Портрет — первый экран, поэтому грузится с приоритетом; сверху оставлено место координатам. */}
+				{/* Портрет — первый экран, поэтому грузится с приоритетом; сверху оставлено место городу и часовому поясу. */}
 				<div className="absolute right-0 bottom-0 left-0 h-[72%] overflow-hidden sm:right-4 lg:right-0 lg:h-[80%]">
 					<Image
 						src="/images/portrait.webp"
