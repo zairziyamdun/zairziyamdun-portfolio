@@ -26,7 +26,7 @@ export const projects = [
 		slug: 'akyl',
 		name: 'AKYL',
 		url: 'https://akyl.kz',
-		period: { start: '2026-01', end: '2026-08' },
+		period: { start: '2026-01', end: '2026-07' },
 		stack: [
 			'Next.js 16',
 			'React 19',

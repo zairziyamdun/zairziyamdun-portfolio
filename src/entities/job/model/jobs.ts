@@ -11,9 +11,9 @@ export const jobs = [
 	},
 	{
 		key: 'akyl',
-		company: 'Akyl',
+		company: 'AKYL',
 		url: 'https://akyl.kz',
-		period: { start: '2026-01', end: '2026-08' },
+		period: { start: '2026-01', end: '2026-07' },
 		project: 'akyl'
 	},
 	{

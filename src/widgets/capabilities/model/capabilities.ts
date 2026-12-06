@@ -2,7 +2,7 @@ import type { ProjectSlug } from '@/entities/project/model/projects'
 
 /**
  * Что решаю: польза — в словаре, технологии и доказательство — здесь.
- * Доказательство — кейс (ссылка на страницу) или `site`, этот сайт.
+ * Доказательство — кейс (ссылка на страницу) или `site` — работа без кейса: сайт студии и Minbo.
  */
 export const capabilities = [
 	{
@@ -32,7 +32,7 @@ export const capabilities = [
 	},
 	{
 		key: 'motion',
-		tech: ['GSAP', 'Framer Motion', 'Three.js'],
+		tech: ['React Three Fiber', 'GSAP'],
 		proof: ['site']
 	}
 ] as const satisfies readonly {

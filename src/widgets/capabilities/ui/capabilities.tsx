@@ -8,11 +8,11 @@ import { capabilities } from '../model/capabilities'
 const PROOF_LINK =
 	'u-link pb-0.5 text-accent transition-colors duration-(--dur-micro) hover:text-fg pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center'
 
-/** Доказательство строки: кейс — ссылкой на его страницу, этот сайт — подписью. */
+/** Доказательство строки: кейс — ссылкой на его страницу, работы без кейса — подписью. */
 function Proof({ slug }: { slug: string }) {
 	const t = useTranslations('capabilities')
 	const project = findProject(slug)
-	if (!project) return <span>{t('thisSite')}</span>
+	if (!project) return <span>{t('studioWork')}</span>
 	return (
 		<Link
 			href={`/projects/${project.slug}`}
