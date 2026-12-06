@@ -9,7 +9,7 @@ function formatMonth(value: string) {
 	return `${match[2]}.${match[1]}`
 }
 
-/** Период в технической записи `08.2026 — 11.2026`; без конца — `08.2026 — now`. */
-export function formatPeriod({ start, end }: Period, present = 'now') {
+/** Период в технической записи `08.2026 — 11.2026`; без конца — со словом текущего языка: `08.2026 — сейчас`. */
+export function formatPeriod({ start, end }: Period, present: string) {
 	return `${formatMonth(start)} — ${end ? formatMonth(end) : present}`
 }

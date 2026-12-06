@@ -51,7 +51,9 @@ export function ProjectCasePage({ project }: { project: Project }) {
 						</div>
 						<div>
 							<dt className="label-mono text-fg-muted">{t('case.period')}</dt>
-							<dd className="mt-1 font-mono">{formatPeriod(project.period)}</dd>
+							<dd className="mt-1 font-mono">
+								{formatPeriod(project.period, t('experience.current'))}
+							</dd>
 						</div>
 						<div>
 							<dt className="label-mono text-fg-muted">{t('case.site')}</dt>

@@ -13,7 +13,7 @@
 	},
 	"nav": {
 		"work": "Projects",
-		"capabilities": "Capabilities",
+		"capabilities": "What I solve",
 		"experience": "Experience",
 		"about": "About",
 		"contact": "Contact"
@@ -29,7 +29,7 @@
 	},
 	"experienceSettings": {
 		"label": "Motion settings",
-		"title": "Your experience. Your settings.",
+		"title": "How much motion to show",
 		"description": "How much motion the site uses. The content is the same in every mode.",
 		"reducedMotion": "Your system asks for reduced motion, so Essential is selected by default.",
 		"modes": {
@@ -60,7 +60,7 @@
 	"jobs": {
 		"circleburo": {
 			"role": "Fullstack Developer",
-			"summary": "Features across four of the studio’s commercial products, in a team: WebSocket live updates, 2FA, ABAC, calendar and Kanban."
+			"summary": "Features across four of the studio’s commercial products, in a team: real-time updates over WebSocket, 2FA, ABAC, calendar and Kanban."
 		},
 		"akyl": {
 			"role": "Fullstack Developer",
@@ -79,7 +79,7 @@
 			"context": "A product for teams whose tasks and projects change all the time: people need to see changes instantly, and the company needs to control access to data and hand work over safely.",
 			"decisions": {
 				"realtime": {
-					"title": "Live updates",
+					"title": "Real-time updates",
 					"text": "A WebSocket module: new tasks and project changes appear without a page reload. To reduce load, events are batched and sent only to people who have access. One socket authorization (SocketAuthService) for chat, calendar and the live channel."
 				},
 				"twoFactor": {
@@ -246,14 +246,14 @@
 			},
 			"motion": {
 				"name": "Interfaces that explain",
-				"value": "Layout and motion that guide the eye and show relationships instead of decorating."
+				"value": "Layout and motion that guide the eye and show how things connect, rather than just decorate the page."
 			}
 		}
 	},
 	"experience": {
 		"title": "<l>Path</l><l>and stack</l>",
 		"lead": "From manual testing to products I own end to end.",
-		"current": "Latest",
+		"current": "present",
 		"education": {
 			"name": "Narxoz University",
 			"program": "Digital Engineering",
@@ -318,7 +318,7 @@
 		"summary": "The corporate website of the ZNLab studio: services and pricing, case studies, a blog, vacancies and lead intake, backed by its own admin panel for all the content. Built by two people: I owned the frontend and UI/UX, a colleague owned the backend and infrastructure.",
 		"role": "Frontend and UI/UX",
 		"points": {
-			"pages": "Public site in three languages (ru, kz, en): services, case studies, blog, vacancies and legal pages.",
+			"pages": "Public site in three languages (ru, kk, en): services, case studies, blog, vacancies and legal pages.",
 			"admin": "Content admin: a blog with a block editor, media library, leads, vacancies, team and pricing.",
 			"api": "The API client is typed from the backend OpenAPI spec: types are generated, not written by hand.",
 			"delivery": "The site's design system and art direction, auto-deploy after a green CI run."

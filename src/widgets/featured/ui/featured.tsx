@@ -74,7 +74,7 @@ export function Featured() {
 									{t('case.period')}
 								</dt>
 								<dd className="mt-1 font-mono text-[0.9375rem]">
-									{formatPeriod(PERIOD)}
+									{formatPeriod(PERIOD, t('experience.current'))}
 								</dd>
 							</div>
 						</dl>

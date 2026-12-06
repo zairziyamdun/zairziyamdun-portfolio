@@ -3,7 +3,7 @@ import { formatPeriod } from '../format-period'
 
 describe('formatPeriod', () => {
 	it('записывает период в формате MM.YYYY', () => {
-		expect(formatPeriod({ start: '2026-08', end: '2026-11' })).toBe(
+		expect(formatPeriod({ start: '2026-08', end: '2026-11' }, 'сейчас')).toBe(
 			'08.2026 — 11.2026'
 		)
 	})
@@ -15,6 +15,8 @@ describe('formatPeriod', () => {
 	})
 
 	it('отклоняет неверный месяц', () => {
-		expect(() => formatPeriod({ start: '2026-13', end: null })).toThrow()
+		expect(() =>
+			formatPeriod({ start: '2026-13', end: null }, 'сейчас')
+		).toThrow()
 	})
 })
