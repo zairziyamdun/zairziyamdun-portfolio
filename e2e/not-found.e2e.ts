@@ -52,12 +52,13 @@ test('Essential: робот спокоен, подсказки и кружени
 	await expect(robot).not.toHaveAttribute('data-dizzy')
 })
 
-test('Balanced: подсказка видна, клик кружит робота', async ({ page }) => {
+// Анимация на сайте выключена целиком (D-22): даже без выбора режима робот стоит.
+test('По умолчанию анимации нет: робот спокоен', async ({ page }) => {
 	await page.goto('/ru/no-such-page')
-	await expect(page.locator('html')).toHaveAttribute('data-motion', 'on')
+	await expect(page.locator('html')).toHaveAttribute('data-motion', 'off')
+	await expect(page.locator('html')).toHaveAttribute('data-transitions', 'off')
 	const robot = page.locator('[data-robot]')
-	await expect(page.getByText(ru.notFound.robotHint)).toBeVisible()
+	await expect(page.getByText(ru.notFound.robotHint)).toBeHidden()
 	await robot.click()
-	await expect(robot).toHaveAttribute('data-dizzy', '')
 	await expect(robot).not.toHaveAttribute('data-dizzy')
 })

@@ -6,6 +6,8 @@
 
 Сейчас (`features/experience-settings/model/experience.ts`): стор хранит `mode`, `flags`, `configured`; reduced-motion учитывается только как значение по умолчанию; возможности устройства (WebGL, указатель) не учитываются; итоговые флаги = сохранённые флаги.
 
+**Пока `MOTION_ENABLED = false`** (DECISIONS D-22): ранний скрипт и `ExperienceSync` ставят всем Essential независимо от сохранённого выбора, а выбор режима в меню шапки скрыт. Сохранённые настройки не стираются и снова применятся, когда флаг вернут в `true`.
+
 Цель: разделить **что хочет посетитель** (сохраняется) и **что может устройство** (вычисляется), а итог получать чистой функцией `resolveExperience`. Иначе первая же сцена 3D включится на устройстве без WebGL, а сохранённое «webgl: false» после потери контекста останется навсегда.
 
 ## 2. Схема
@@ -26,7 +28,7 @@
           └───────────────────────┬──────────────────────────┘
                                   ▼
                        ResolvedExperience
-              { motion, transitions, webgl, parallax, cursor,
+              { motion, transitions, webgl, cursor,
                 reasons: Partial<Record<Flag, Reason>> }
                  │                          │
        ExperienceSync                  useResolvedExperience(flag)
@@ -40,7 +42,7 @@
 
 ```ts
 // shared/experience/model/types.ts
-type Flag = 'motion' | 'transitions' | 'webgl' | 'parallax' | 'cursor'
+type Flag = 'motion' | 'transitions' | 'webgl' | 'cursor'
 type Flags = Record<Flag, boolean>
 type Mode = 'essential' | 'balanced' | 'immersive' | 'custom'
 
@@ -77,21 +79,20 @@ interface ResolvedExperience extends Flags {
 | --- | --- | --- | --- | --- |
 | 1 | WebGL недоступен | `webgl` off | `unsupported` | нет |
 | 2 | Узкий viewport (< 48rem) | `webgl` off | `narrowViewport` | нет |
-| 3 | Грубый указатель или нет hover | `cursor`, `parallax` off | `coarsePointer` | нет |
+| 3 | Грубый указатель или нет hover | `cursor` off | `coarsePointer` | нет |
 | 4 | `reducedMotion` и посетитель **не выбирал** режим | режим по умолчанию = Essential | `reducedMotion` | да — явным выбором |
-| 5 | `reducedMotion` и посетитель **выбрал** Balanced/Immersive/Custom | `parallax`, `cursor` off; `motion`, `transitions`, `webgl` — как выбрано; signature-анимации — в укороченном варианте | `reducedMotion` | нет |
+| 5 | `reducedMotion` и посетитель **выбрал** Balanced/Immersive/Custom | `cursor` off; `motion`, `transitions`, `webgl` — как выбрано; signature-анимации — в укороченном варианте | `reducedMotion` | нет |
 | 6 | Иначе | значения пресета или `custom` | — | — |
 
-Правило 5 — компромисс: явный выбор посетителя уважается (он мог включить анимацию сознательно), но вестибулярно опасные эффекты — параллакс и следящий курсор — при системной настройке не включаются никогда. Это строже текущей реализации (там явный выбор включает всё) — Proposed, Q-04.
+Правило 5 — компромисс: явный выбор посетителя уважается (он мог включить анимацию сознательно), но вестибулярно опасный эффект — следящий курсор — при системной настройке не включаются никогда. Это строже текущей реализации (там явный выбор включает всё) — Proposed, Q-04.
 
 ## 5. Пресеты и матрица
 
 | Флаг | Essential | Balanced (по умолчанию) | Immersive | Custom |
 | --- | --- | --- | --- | --- |
-| motion — микровзаимодействия и раскрытия при прокрутке | off | on | on | выбор |
+| motion — микровзаимодействия, смена темы, робот 404 | off | on | on | выбор |
 | transitions — переходы между страницами | off | on | on | выбор |
 | webgl — 3D | off | off | on | выбор |
-| parallax — глубина обложки и кадров (≤ 4rem, только ≥ 64rem) | off | on | on | выбор |
 | cursor — интерактивный курсор | off | off | on | выбор |
 
 Матрица итоговых состояний (основные комбинации):
@@ -102,8 +103,8 @@ interface ResolvedExperience extends Flags {
 | не выбран | да | есть | fine | Essential |
 | Immersive | нет | есть | fine, ≥ 48rem | всё on |
 | Immersive | нет | нет | fine | webgl off (`unsupported`) → статичная схема, остальное on |
-| Immersive | нет | есть | coarse | parallax, cursor off; webgl on, если ≥ 48rem |
-| Immersive | да | есть | fine | parallax, cursor off; webgl on; signature укорочены |
+| Immersive | нет | есть | coarse | cursor off; webgl on, если ≥ 48rem |
+| Immersive | да | есть | fine | cursor off; webgl on; signature укорочены |
 | Essential | любое | любое | любой | всё off |
 | Custom webgl on | нет | есть | fine, < 48rem | webgl off (`narrowViewport`) |
 

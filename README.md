@@ -15,7 +15,7 @@ Experience Engine — режимы Essential / Balanced / Immersive / Custom: у
 | Стили | Tailwind CSS 4, дизайн-токены в `src/app/globals.css` |
 | i18n | next-intl, `kk` в адресе — `/kz` |
 | Состояние | Zustand (только настройки Experience Engine) |
-| Анимация | GSAP (Timeline, ScrollTrigger, SplitText) для сцен главной, CSS и View Transitions; 3D — Three.js + React Three Fiber, только по запросу режима |
+| Анимация | CSS-микровзаимодействия и View Transitions, без анимации сцен; 3D — Three.js + React Three Fiber, только по запросу режима |
 | Шрифты | Onest, IBM Plex Mono (кириллица с казахскими буквами) |
 | Качество | Biome, Vitest, Playwright + axe |
 

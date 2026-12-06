@@ -1,18 +1,16 @@
 import { useTranslations } from 'next-intl'
 import { ViewTransition } from 'react'
 import type { Project } from '@/entities/project/model/projects'
-import { findWork } from '@/entities/project/model/works'
+import { ProjectVisual } from '@/entities/project/ui/project-visual'
 import { site } from '@/shared/config/site'
 import { Link } from '@/shared/i18n/navigation'
-import { Schematic } from '@/shared/ui/schematic'
 
 /**
- * Конец кейса — не тупик: следующий кейс постерным кеглем (название и схема
+ * Конец кейса — не тупик: следующий кейс постерным кеглем (название и кадр
  * переезжают в его шапку) и прямой призыв обсудить похожую задачу.
  */
 export function CaseNext({ next }: { next: Project }) {
 	const t = useTranslations()
-	const schematic = findWork(next.slug).schematic ?? 'catalog'
 
 	return (
 		<>
@@ -52,7 +50,10 @@ export function CaseNext({ next }: { next: Project }) {
 							default="none"
 						>
 							<span className="block">
-								<Schematic kind={schematic} />
+								<ProjectVisual
+									slug={next.slug}
+									sizes="38vw"
+								/>
 							</span>
 						</ViewTransition>
 					</span>

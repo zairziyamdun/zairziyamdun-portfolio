@@ -84,22 +84,26 @@ test.describe('главная', () => {
 	}) => {
 		const external = findWork('minbo')
 		await page.goto('/ru')
+		// Внешних плиток несколько: проверяем пометку внутри плитки этого сайта.
+		const link = page.getByRole('link', { name: external.name, exact: false })
+		const tile = page.getByRole('listitem').filter({ has: link })
 		await expect(
-			page.getByText(ru.work.kindSite, { exact: true })
+			tile.getByText(ru.work.kindSite, { exact: true })
 		).toBeVisible()
-		const link = page
-			.getByRole('link', { name: external.name, exact: false })
-			.first()
+		await expect(link).toHaveAttribute('href', external.url)
 		await expect(link).toHaveAttribute('target', '_blank')
 	})
 
-	test('главный кейс открывает страницу кейса', async ({ page }) => {
+	test('главный проект открывает свой сайт в новой вкладке', async ({
+		page
+	}) => {
+		const featured = findWork('znlab')
 		await page.goto('/ru')
-		await page.getByRole('link', { name: ru.actions.readCase }).click()
-		await expect(page).toHaveURL(`/ru/projects/${project.slug}`)
-		await expect(
-			page.getByRole('heading', { level: 1, name: project.name })
-		).toBeVisible()
+		const link = page.getByRole('link', {
+			name: ru.actions.visit.replace('{name}', featured.name)
+		})
+		await expect(link).toHaveAttribute('href', featured.url)
+		await expect(link).toHaveAttribute('target', '_blank')
 	})
 })
 

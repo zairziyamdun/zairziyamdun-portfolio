@@ -15,17 +15,14 @@ export function ProofStrip() {
 	return (
 		<section
 			aria-labelledby="proof-title"
-			data-scene="proof"
 			className="relative grid lg:grid-cols-[56fr_44fr]"
 		>
 			<span
 				aria-hidden="true"
-				data-a="rule-top"
 				className="absolute inset-x-0 top-0 h-px bg-border"
 			/>
 			<span
 				aria-hidden="true"
-				data-a="rule-bottom"
 				className="absolute inset-x-0 bottom-0 h-px bg-border"
 			/>
 			<h2
@@ -43,34 +40,20 @@ export function ProofStrip() {
 						{index > 0 ? (
 							<span
 								aria-hidden="true"
-								data-a="divider"
 								className="absolute inset-y-0 left-0 hidden w-px bg-border sm:block"
 							/>
 						) : null}
-						<dt
-							data-a="caption"
-							className="max-w-[18ch] text-[0.75rem] leading-tight font-medium uppercase sm:text-[0.8125rem]"
-						>
+						<dt className="max-w-[18ch] text-[0.75rem] leading-tight font-medium uppercase sm:text-[0.8125rem]">
 							{t(key)}
 						</dt>
-						<dd
-							data-a="number"
-							className="display-type w-14 shrink-0 text-[clamp(2.5rem,5vw,3.5rem)] sm:w-auto"
-						>
+						<dd className="display-type w-14 shrink-0 text-[clamp(2.5rem,5vw,3.5rem)] sm:w-auto">
 							{value}
 						</dd>
 					</div>
 				))}
 			</dl>
-			<div
-				data-a="frame"
-				className="min-h-32 overflow-hidden lg:min-h-0"
-			>
-				<div
-					data-a="frame-media"
-					className="h-full"
-				>
-					{/* Вложенный слой нужен скрабу параллакса сцены proof. */}
+			<div className="min-h-32 overflow-hidden lg:min-h-0">
+				<div className="h-full">
 					<div className="relative h-full min-h-32">
 						<Image
 							src="/images/mountains.webp"

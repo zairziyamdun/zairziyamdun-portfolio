@@ -37,8 +37,7 @@
 
 ## Как подключить
 
-1. Положить файл в `public/images/` (видео — в `public/video/`).
-2. В виджете заменить `<Schematic … />` внутри кадра на `next/image` с `fill` и `sizes`. Слои `data-a` и обёртку `<ViewTransition name="project-media-…">` не трогать: анимация и переход завязаны на них.
-3. Для слотов №2–5 добавить поле с путём к медиа в `works.ts`. `schematic` оставить: схема остаётся запасным вариантом, если файла нет.
-4. Альтернативный текст — в словарях `{ru,kk,en}.json`. Он описывает, что видно на экране, а не «скриншот проекта».
-5. Видео: `autoPlay muted loop playsInline`, `preload="none"`, постер обязателен. Воспроизведение — только при `data-motion="on"`.
+1. Положить файл в `public/images/` (видео — в `public/video/`). Скриншоты проектов — в `public/images/projects/<slug>.webp`.
+2. Для слотов №3–5 указать путь в поле `media` проекта в `works.ts`. Кадр рисует `entities/project/ui/project-visual.tsx` — в плитке, в кейсе и в блоке «Следующий кейс»; `schematic` остаётся запасным вариантом, пока `media` равно `null`. Для слотов №1–2 заменить `<Schematic … />` на `next/image` с `fill` и `sizes` в самом виджете. Слои `data-a` и обёртку `<ViewTransition name="project-media-…">` не трогать: анимация и переход завязаны на них.
+3. Альтернативный текст — в словарях `{ru,kk,en}.json`, для проектов — `work.figures.<slug>`. Он описывает, что видно на экране, а не «скриншот проекта».
+4. Видео: `autoPlay muted loop playsInline`, `preload="none"`, постер обязателен. Воспроизведение — только при `data-motion="on"`.
