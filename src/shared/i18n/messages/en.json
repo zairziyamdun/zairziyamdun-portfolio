@@ -1,7 +1,7 @@
 {
 	"meta": {
 		"title": "Zair Ziyamdun — Fullstack Developer",
-		"description": "Fullstack developer in Almaty (React / Next.js / NestJS): I build web products end to end — from the data model and API to the interface."
+		"description": "Fullstack developer in Almaty (React / Next.js / NestJS): I build web products end to end — from the database and API to the interface."
 	},
 	"shell": {
 		"skipToContent": "Skip to content",
@@ -13,7 +13,7 @@
 	},
 	"nav": {
 		"work": "Projects",
-		"capabilities": "Capabilities",
+		"capabilities": "What I solve",
 		"experience": "Experience",
 		"about": "About",
 		"contact": "Contact"
@@ -29,7 +29,7 @@
 	},
 	"experienceSettings": {
 		"label": "Motion settings",
-		"title": "Your experience. Your settings.",
+		"title": "How much motion to show",
 		"description": "How much motion the site uses. The content is the same in every mode.",
 		"reducedMotion": "Your system asks for reduced motion, so Essential is selected by default.",
 		"modes": {
@@ -60,11 +60,11 @@
 	"jobs": {
 		"circleburo": {
 			"role": "Fullstack Developer",
-			"summary": "Features across four of the studio’s commercial products, in a team: WebSocket live updates, 2FA, ABAC, calendar and Kanban."
+			"summary": "Product studio, a team of ~15 developers. Opkit CRM: 2FA, real-time updates, ABAC, Kanban and calendar. Studio website: a React Three Fiber 3D block and CMS. Minbo: 3D models in product cards."
 		},
 		"akyl": {
-			"role": "Fullstack Developer",
-			"summary": "Sole developer: public site, three dashboards and a REST API on Next.js, Express and Supabase. FSD architecture, role-based access."
+			"role": "Fullstack developer, contract",
+			"summary": "Sole developer: built the platform from scratch — 59 pages and 34 API routes, a public site, dashboards and an admin panel on Next.js, Express and Supabase."
 		},
 		"gosu": {
 			"role": "QA Intern",
@@ -74,36 +74,36 @@
 	"projects": {
 		"opkit": {
 			"type": "Operations CRM for agencies and service companies",
-			"role": "Fullstack Developer (React / NestJS)",
-			"summary": "Tasks, projects, calendar, chat and integrations in one product. I designed and built modules end to end — from the data schema and API to the interface.",
+			"role": "Fullstack developer (React / NestJS), team of ~15 developers",
+			"summary": "Tasks, projects, calendar, chat and integrations in one product. In a team of ~15 developers I shipped security, real-time updates and data migrations — from the database schema and API to the interface.",
 			"context": "A product for teams whose tasks and projects change all the time: people need to see changes instantly, and the company needs to control access to data and hand work over safely.",
 			"decisions": {
 				"realtime": {
-					"title": "Live updates",
-					"text": "A WebSocket module: new tasks and project changes appear without a page reload. To reduce load, events are batched and sent only to people who have access. One socket authorization (SocketAuthService) for chat, calendar and the live channel."
+					"title": "Real-time updates",
+					"text": "WebSocket updates for 19 task and project event types. Events are batched — one update per item per tick — and reach only people with access. One socket authorization for chat, calendar and the update channel."
 				},
 				"twoFactor": {
 					"title": "Two-factor authentication",
-					"text": "Email OTP 2FA: resend limits, cooldown, code bound to the session, atomicity via PostgreSQL advisory locks. SMTP transport, invitation sign-in and email change under 2FA."
+					"text": "Email 2FA: a 6-digit code lives 5 minutes, allows 5 attempts, and can be resent after 60 seconds. The code is bound to the session; races are ruled out with PostgreSQL advisory locks. Covered by 110+ tests."
 				},
 				"access": {
-					"title": "Access control",
-					"text": "A flexible ABAC model: access to resources and actions depends on user attributes and security policies."
+					"title": "ABAC access control",
+					"text": "User attributes and policies decide access: who sees tasks and projects, who can create tasks in a project, and how tasks outside projects behave."
 				},
 				"handover": {
 					"title": "Deactivation with handover",
-					"text": "A handover plan service: when someone leaves, their tasks, projects, meetings, chats and files move to chosen people. The frontend shows a preview and asks for confirmation."
+					"text": "Offboarding is one flow: tasks, projects, meetings and chats move to the chosen people. The frontend shows a handover preview and a confirmation. Covered by 100+ tests."
 				},
 				"planning": {
 					"title": "Calendar and Kanban",
-					"text": "A time grid from scratch: drag-and-drop events, quick task and meeting creation, layout of overlapping events. A Kanban board with bulk actions; tasks moved from nested subtasks to a flat model without data loss."
+					"text": "Kanban with drag and drop and bulk actions, a calendar grid with event moves and overlap layout (36 layout tests). Subtasks migrated into standalone tasks without data loss — ~10.7k lines of code removed."
 				}
 			}
 		},
 		"akyl": {
 			"type": "Apartment building management platform",
-			"role": "Fullstack Developer (Next.js / Express)",
-			"summary": "A digital platform built on an apartment building management methodology: analytics tools, an online journal and consulting services.",
+			"role": "Sole developer, contract (Next.js / Express / Supabase)",
+			"summary": "Built the platform from scratch, solo: 59 pages and 34 API routes — a public site, dashboards and an admin panel. AKYL is a platform for managing apartment buildings: analytics tools, an online journal and consulting.",
 			"context": "The platform evolved with the business: modules were added and removed, so the architecture had to absorb change without losing stability.",
 			"decisions": {
 				"analytics": {
@@ -112,15 +112,15 @@
 				},
 				"journal": {
 					"title": "Online journal",
-					"text": "Publications with an issue lifecycle: draft, submission, publishing, archive. Covers and PDFs in Supabase Storage, documents viewed with PDF.js."
+					"text": "The journal moved to online publishing: draft → published → archive. PDFs upload directly via signed URLs, with a PDF.js reader on mobile. Editors get a TipTap visual editor with drag-and-drop photos and autosave."
 				},
 				"access": {
 					"title": "Role-based access",
-					"text": "RBAC on Supabase Auth and JWT: permissions for users, editors and admins are checked both in Next.js middleware and in the backend API."
+					"text": "Role-based access for 4 roles — user, editor, manager, admin — on JWT, checked in middleware and in the API; blocked accounts are kept out. Verified sessions are cached for 30 seconds, so dashboards open without a spinner."
 				},
 				"architecture": {
 					"title": "Frontend architecture",
-					"text": "Moved the app to Feature-Sliced Design. When the business dropped the building and finance modules, I removed them while keeping the rest of the app stable."
+					"text": "Moved the frontend to Feature-Sliced Design (500 files) and Biome, removed ~10k lines of dead code. When the business dropped the building and finance modules, I removed them without hurting stability."
 				},
 				"integrations": {
 					"title": "Requests and subscriptions",
@@ -140,7 +140,7 @@
 		"site": "Product site",
 		"nda": "The code is commercial and private. This page covers tasks and decisions without client data.",
 		"next": "Next case",
-		"discussTitle": "A similar problem?",
+		"discussTitle": "Working on something similar?",
 		"discussText": "Tell me about the product — I’ll reply with how I would approach it."
 	},
 	"notFound": {
@@ -172,9 +172,9 @@
 		"firstName": "Zair",
 		"lastName": "Ziyamdun",
 		"label": "Fullstack Developer · React / Next.js / NestJS",
-		"statement": "<l>I build web products</l><l>end to end — from the</l><l><accent>data model to the UI.</accent></l>",
-		"sub": "I design modules from the database and API to the screen where a complex system feels simple. A CRM with live updates, a platform with three dashboards, 2FA and access control — in commercial products.",
-		"footnote": "An engineer-constructor with visual thinking.",
+		"statement": "<l>I build web products</l><l>end to end — from the</l><l><accent>database to the UI.</accent></l>",
+		"sub": "TypeScript, React / Next.js, NestJS and PostgreSQL. Built the AKYL platform from scratch, solo; in a team of ~15 developers, shipped 2FA, real-time updates and data migrations in the Opkit CRM.",
+		"footnote": "Open to full-time roles: Almaty — on-site, hybrid or remote.",
 		"location": "Almaty, KZ",
 		"timezone": "UTC+5",
 		"portrait": "Portrait of Zair Ziyamdun",
@@ -189,22 +189,21 @@
 		"title": "In short",
 		"months": "months of commercial development",
 		"products": "commercial products — solo and in a team",
-		"solo": "platform where I was the sole developer",
+		"solo": "pages and 34 API routes in a platform I built solo",
 		"landscape": "Black-and-white landscape: snowy mountain peaks in the clouds"
 	},
 	"work": {
 		"title": "<l>More</l><l>projects</l>",
-		"lead": "Project sites open in a new tab.",
 		"kindCase": "Case",
 		"kindSite": "External site",
 		"items": {
 			"akyl": {
 				"type": "Apartment building management platform",
-				"note": "Sole developer: public site, three dashboards, REST API and role-based access."
+				"note": "Sole developer: 59 pages and 34 API routes — a public site, dashboards and an admin panel."
 			},
 			"minbo": {
 				"type": "Catalogue site for a furniture manufacturer",
-				"note": "Team work at the studio on a commercial site."
+				"note": "In the studio team: 3D models in product cards and site blocks, responsive layout and skeleton loading."
 			},
 			"cofelier": {
 				"type": "Website and staff panel for a coffee shop with its own roastery",
@@ -223,7 +222,7 @@
 		"lead": "Problems I have already solved in commercial products. Business value first; below — how and where it was built.",
 		"tech": "With",
 		"proof": "Where",
-		"thisSite": "This site",
+		"studioWork": "Studio website, Minbo",
 		"items": {
 			"business": {
 				"name": "Team operations tools",
@@ -247,14 +246,14 @@
 			},
 			"motion": {
 				"name": "Interfaces that explain",
-				"value": "Layout and motion that guide the eye and show relationships instead of decorating."
+				"value": "Interactive 3D on React Three Fiber and GSAP ScrollTrigger animation — with separate mobile controls and settings in the admin panel."
 			}
 		}
 	},
 	"experience": {
 		"title": "<l>Path</l><l>and stack</l>",
 		"lead": "From manual testing to products I own end to end.",
-		"current": "Latest",
+		"current": "present",
 		"education": {
 			"name": "Narxoz University",
 			"program": "Digital Engineering",
@@ -275,20 +274,20 @@
 		"intro": "I am drawn to complex systems that feel simple to the user, and to the product as a whole rather than a single task. First I work out how a system is built, then decide how it should look.",
 		"notes": {
 			"focus": {
-				"name": "Rhythm",
-				"text": "Evenings and nights, at home, in silence. Deep focus to atmospheric electronic music and film scores."
+				"name": "How I work",
+				"text": "In long blocks of deep focus: first I figure out how the system works, then I write code."
 			},
 			"team": {
 				"name": "In a team",
-				"text": "Curious, proactive and demanding. I argue with reasons — and accept a strong argument even when it isn’t mine."
+				"text": "Curious, proactive and demanding. I make my case with evidence — and change my mind when someone makes a better one."
 			},
 			"pride": {
 				"name": "Proud of",
-				"text": "Not a single task, but progress and discipline."
+				"text": "In 16 months — from manual testing to a platform I launched on my own."
 			},
 			"outside": {
 				"name": "Outside code",
-				"text": "Blender and 3D printing on a Bambu Lab P1S with AMS, design and animation, entrepreneurship, psychology, strength training."
+				"text": "Blender and 3D printing, design and animation, strength training."
 			},
 			"taste": {
 				"name": "Taste",
@@ -296,16 +295,14 @@
 			},
 			"next": {
 				"name": "Next",
-				"text": "A strong product or an international team. Long term — my own products."
+				"text": "A product team where I can own a module end to end."
 			}
-		},
-		"quote": "“He doesn’t just write code — he understands how to design and build complete products.”",
-		"quoteSource": "From a recruiter’s feedback"
+		}
 	},
 	"contact": {
 		"label": "Contact",
-		"cta": "<l>Write to me —</l><l>let’s talk about</l><l>your product.</l>",
-		"lead": "I am looking for a strong product or an international team and am open to project work. Email or Telegram is fastest.",
+		"cta": "<l>Write to me —</l><l>let’s talk</l><l>about the work.</l>",
+		"lead": "Looking for a full-time role in a product team: Almaty — on-site, hybrid or remote. Open to project work too. Email or Telegram is fastest.",
 		"email": "Email",
 		"copy": "Copy",
 		"copied": "Copied",
@@ -321,7 +318,7 @@
 		"summary": "The corporate website of the ZNLab studio: services and pricing, case studies, a blog, vacancies and lead intake, backed by its own admin panel for all the content. Built by two people: I owned the frontend and UI/UX, a colleague owned the backend and infrastructure.",
 		"role": "Frontend and UI/UX",
 		"points": {
-			"pages": "Public site in three languages (ru, kz, en): services, case studies, blog, vacancies and legal pages.",
+			"pages": "Public site in three languages (ru, kk, en): services, case studies, blog, vacancies and legal pages.",
 			"admin": "Content admin: a blog with a block editor, media library, leads, vacancies, team and pricing.",
 			"api": "The API client is typed from the backend OpenAPI spec: types are generated, not written by hand.",
 			"delivery": "The site's design system and art direction, auto-deploy after a green CI run."

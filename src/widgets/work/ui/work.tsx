@@ -73,13 +73,6 @@ export function WorkSection() {
 				>
 					{t.rich('title', maskLineTags())}
 				</h2>
-				<div className="flex items-end gap-6 lg:col-span-5 lg:col-start-8">
-					<span
-						aria-hidden="true"
-						className="mb-2 h-1.5 w-16 shrink-0 bg-crimson"
-					/>
-					<p className="max-w-[40ch] text-base text-fg-muted">{t('lead')}</p>
-				</div>
 			</div>
 			<ul className="mt-12 grid gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-12 lg:gap-10">
 				{TILES.map(({ slug, tone, lines, fill, span }, index) => {

@@ -61,7 +61,7 @@ export function Experience() {
 			key: job.key,
 			company: job.company,
 			role: t(`jobs.${job.key}.role`),
-			period: formatPeriod(job.period),
+			period: formatPeriod(job.period, t('experience.current')),
 			summary: t(`jobs.${job.key}.summary`),
 			caseSlug: job.project
 		})),
