@@ -1,7 +1,7 @@
 {
 	"meta": {
 		"title": "Zair Ziyamdun — Fullstack Developer",
-		"description": "Fullstack developer in Almaty (React / Next.js / NestJS): I build web products end to end — from the data model and API to the interface."
+		"description": "Fullstack developer in Almaty (React / Next.js / NestJS): I build web products end to end — from the database and API to the interface."
 	},
 	"shell": {
 		"skipToContent": "Skip to content",
@@ -172,9 +172,9 @@
 		"firstName": "Zair",
 		"lastName": "Ziyamdun",
 		"label": "Fullstack Developer · React / Next.js / NestJS",
-		"statement": "<l>I build web products</l><l>end to end — from the</l><l><accent>data model to the UI.</accent></l>",
-		"sub": "I design modules from the database and API to the screen where a complex system feels simple. A CRM with live updates, a platform with three dashboards, 2FA and access control — in commercial products.",
-		"footnote": "An engineer-constructor with visual thinking.",
+		"statement": "<l>I build web products</l><l>end to end — from the</l><l><accent>database to the UI.</accent></l>",
+		"sub": "TypeScript, React / Next.js and NestJS. 700+ commits shipped to production on the Opkit CRM in 4 months; built a platform with a public site, three dashboards and an API from scratch, solo.",
+		"footnote": "Open to full-time roles: Almaty — on-site, hybrid or remote.",
 		"location": "Almaty, KZ",
 		"timezone": "UTC+5",
 		"portrait": "Portrait of Zair Ziyamdun",
