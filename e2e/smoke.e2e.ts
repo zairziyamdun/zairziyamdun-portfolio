@@ -84,12 +84,13 @@ test.describe('главная', () => {
 	}) => {
 		const external = findWork('minbo')
 		await page.goto('/ru')
+		// Внешних плиток несколько: проверяем пометку внутри плитки этого сайта.
+		const link = page.getByRole('link', { name: external.name, exact: false })
+		const tile = page.getByRole('listitem').filter({ has: link })
 		await expect(
-			page.getByText(ru.work.kindSite, { exact: true })
+			tile.getByText(ru.work.kindSite, { exact: true })
 		).toBeVisible()
-		const link = page
-			.getByRole('link', { name: external.name, exact: false })
-			.first()
+		await expect(link).toHaveAttribute('href', external.url)
 		await expect(link).toHaveAttribute('target', '_blank')
 	})
 
