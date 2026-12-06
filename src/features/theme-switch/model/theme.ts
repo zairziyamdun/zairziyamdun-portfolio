@@ -19,9 +19,15 @@ export function readTheme(): Theme {
 	}
 }
 
+/** Какая тема будет на экране: «системная» раскрывается по настройке ОС. */
+export function resolveTheme(theme: Theme): 'dark' | 'light' {
+	return theme === 'dark' || (theme === 'system' && darkQuery().matches)
+		? 'dark'
+		: 'light'
+}
+
 export function applyTheme(theme: Theme) {
-	const dark = theme === 'dark' || (theme === 'system' && darkQuery().matches)
-	document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+	document.documentElement.dataset.theme = resolveTheme(theme)
 }
 
 export function setTheme(theme: Theme) {

@@ -1,21 +1,21 @@
 {
 	"meta": {
 		"title": "Zair Ziyamdun — Fullstack Developer",
-		"description": "Fullstack developer based in Almaty: React, Next.js, NestJS, PostgreSQL. From interface to infrastructure."
+		"description": "Fullstack developer in Almaty (React / Next.js / NestJS): I build web products end to end — from the data model and API to the interface."
 	},
 	"shell": {
 		"skipToContent": "Skip to content",
 		"mainNav": "Main navigation",
-		"openMenu": "Open menu",
+		"openMenu": "Menu",
 		"breadcrumbs": "Breadcrumbs",
-		"contacts": "Contacts"
+		"contacts": "Contacts",
+		"preferences": "Language, theme and motion"
 	},
 	"nav": {
-		"profile": "Profile",
-		"projects": "Projects",
+		"work": "Projects",
+		"capabilities": "Capabilities",
 		"experience": "Experience",
-		"layers": "Layers",
-		"stack": "Stack",
+		"about": "About",
 		"contact": "Contact"
 	},
 	"theme": {
@@ -58,106 +58,18 @@
 			"cursor": "Interactive cursor"
 		}
 	},
-	"profile": {
-		"name": "Zair Ziyamdun",
-		"role": "Fullstack Developer",
-		"roleStack": "React / Next.js / NestJS",
-		"tagline": "From interface to infrastructure.",
-		"summary": "I design and build web products end to end: React and Next.js interfaces, NestJS and Express APIs, PostgreSQL data. I have worked on a CRM system, education platforms and corporate websites.",
-		"facts": {
-			"label": "At a glance",
-			"experience": "1 year 4 months of experience",
-			"location": "Almaty, Kazakhstan",
-			"format": "On-site · hybrid · remote",
-			"status": "Open to offers"
-		},
-		"actions": {
-			"projects": "View projects",
-			"cv": "Download CV",
-			"write": "Get in touch"
-		},
-		"portraitAlt": "Portrait of Zair Ziyamdun"
-	},
-	"sections": {
-		"projects": {
-			"title": "Selected work",
-			"lead": "Commercial products where I designed and built modules from the database to the interface."
-		},
-		"experience": {
-			"title": "Experience",
-			"lead": "Commercial development and an internship."
-		},
-		"layers": {
-			"title": "Four layers",
-			"lead": "I care about architecture, code quality and performance, and choose solutions with maintenance and growth in mind. Here is what I built on each layer of an application.",
-			"caption": "Architecture Explorer · static view",
-			"proofLink": "Case"
-		},
-		"stack": {
-			"title": "Stack",
-			"lead": "Technologies I have used in commercial projects."
-		},
-		"contact": {
-			"title": "Contact",
-			"lead": "Looking for a full-time role: on-site in Almaty, hybrid or remote. Telegram is the fastest way to reach me.",
-			"languagesLabel": "Languages",
-			"languages": "Kazakh and Russian — fluent, English — A2, Uyghur — native."
-		}
-	},
-	"layers": {
-		"interface": {
-			"name": "Interface",
-			"description": "UI, state, accessibility",
-			"proof": "A drag-and-drop calendar that lays out overlapping events, and a Kanban board with bulk actions and its own task routing."
-		},
-		"application": {
-			"name": "Application",
-			"description": "APIs, business logic, real-time",
-			"proof": "Live updates over WebSocket: events are batched and sent only to people who have access."
-		},
-		"services": {
-			"name": "Services",
-			"description": "Auth, access control, integrations",
-			"proof": "Email OTP two-factor auth, an ABAC permission model, one socket authorization for chat, calendar and the live channel."
-		},
-		"data": {
-			"name": "Data",
-			"description": "Schemas, migrations, caching",
-			"proof": "Moved tasks from nested subtasks to a flat model with a lossless data migration; atomicity via PostgreSQL advisory locks."
-		}
-	},
-	"stackGroups": {
-		"frontend": "Frontend",
-		"backend": "Backend",
-		"data": "Data",
-		"quality": "Quality and tooling"
-	},
 	"jobs": {
 		"circleburo": {
-			"role": "Fullstack Developer (React / NestJS)",
-			"summary": "Four commercial projects: the Opkit operations CRM, the Uopkit university management platform, the Minbo furniture maker website and the company website.",
-			"points": {
-				"realtime": "Designed live updates over WebSocket and a single socket authorization.",
-				"security": "Built email OTP two-factor auth and an ABAC permission model.",
-				"ui": "Wrote the calendar and Kanban from scratch; localized the UI into ru, en and kk."
-			}
+			"role": "Fullstack Developer",
+			"summary": "Features across four of the studio’s commercial products, in a team: WebSocket live updates, 2FA, ABAC, calendar and Kanban."
 		},
 		"akyl": {
-			"role": "Fullstack Developer (Next.js / Express)",
-			"summary": "A digital platform built on an apartment building management methodology: analytics, an online journal, consulting.",
-			"points": {
-				"tools": "Built five analytics tools, from a management efficiency index to a report builder.",
-				"journal": "Built an online journal with an issue lifecycle and PDF viewing.",
-				"architecture": "Moved the frontend to Feature-Sliced Design, set up RBAC and SEO."
-			}
+			"role": "Fullstack Developer",
+			"summary": "Sole developer: public site, three dashboards and a REST API on Next.js, Express and Supabase. FSD architecture, role-based access."
 		},
 		"gosu": {
 			"role": "QA Intern",
-			"summary": "Manual testing of a React and Next.js web application.",
-			"points": {
-				"bugs": "Found and reproduced bugs, wrote detailed bug reports with logs and screenshots.",
-				"api": "Tested and debugged REST APIs in Postman."
-			}
+			"summary": "Manual testing of a React / Next.js app and its REST API."
 		}
 	},
 	"projects": {
@@ -226,8 +138,11 @@
 		"decisions": "Key decisions",
 		"stack": "Stack",
 		"period": "Period",
-		"site": "Product website",
-		"nda": "The code is commercial and private. This page covers the problems and solutions without client data."
+		"site": "Product site",
+		"nda": "The code is commercial and private. This page covers tasks and decisions without client data.",
+		"next": "Next case",
+		"discussTitle": "A similar problem?",
+		"discussText": "Tell me about the product — I’ll reply with how I would approach it."
 	},
 	"notFound": {
 		"label": "Error 404",
@@ -243,5 +158,166 @@
 		"text": "The page didn’t load. Try again or go back home.",
 		"retry": "Try again",
 		"home": "Go home"
+	},
+	"actions": {
+		"resume": "Résumé PDF",
+		"exploreWork": "See projects",
+		"readCase": "Read the case",
+		"visit": "Open the {name} site",
+		"newTab": "opens in a new tab",
+		"letsTalk": "Let’s talk",
+		"write": "Write to me"
+	},
+	"hero": {
+		"name": "Zair Ziyamdun",
+		"firstName": "Zair",
+		"lastName": "Ziyamdun",
+		"label": "Fullstack Developer · React / Next.js / NestJS",
+		"statement": "<l>I build web products</l><l>end to end — from the</l><l><accent>data model to the UI.</accent></l>",
+		"sub": "I design modules from the database and API to the screen where a complex system feels simple. A CRM with live updates, a platform with three dashboards, 2FA and access control — in commercial products.",
+		"footnote": "An engineer-constructor with visual thinking.",
+		"location": "Almaty, KZ",
+		"timezone": "UTC+5",
+		"portrait": "Portrait of Zair Ziyamdun",
+		"layers": {
+			"title": "Product layers",
+			"interface": "Interface",
+			"api": "API",
+			"data": "Data"
+		}
+	},
+	"proof": {
+		"title": "In short",
+		"months": "months of commercial development",
+		"products": "commercial products — solo and in a team",
+		"solo": "platform where I was the sole developer",
+		"landscape": "Black-and-white landscape: snowy mountain peaks in the clouds"
+	},
+	"work": {
+		"title": "<l>More</l><l>projects</l>",
+		"lead": "A case is a breakdown of tasks and decisions. An external site opens in a new tab.",
+		"kindCase": "Case",
+		"kindSite": "External site",
+		"items": {
+			"akyl": {
+				"type": "Apartment building management platform",
+				"note": "Sole developer: public site, three dashboards, REST API and role-based access."
+			},
+			"minbo": {
+				"type": "Catalogue site for a furniture manufacturer",
+				"note": "Team work at the studio on a commercial site."
+			}
+		},
+		"figures": {
+			"akyl": "Diagram: management efficiency index and budget plan vs actual",
+			"minbo": "Diagram: catalogue grid"
+		}
+	},
+	"capabilities": {
+		"title": "<l>What I</l><l>solve</l>",
+		"lead": "Problems I have already solved in commercial products. Business value first; below — how and where it was built.",
+		"tech": "With",
+		"proof": "Where",
+		"thisSite": "This site",
+		"items": {
+			"business": {
+				"name": "Team operations tools",
+				"value": "CRMs and internal systems where tasks, projects, calendar and chat live in one product instead of five tabs."
+			},
+			"platforms": {
+				"name": "Site and dashboards in one product",
+				"value": "A public site, dashboards for different roles and a REST API — one system with a shared data model."
+			},
+			"access": {
+				"name": "Access and security",
+				"value": "Everyone sees only their own data: roles and access policies, invite-only sign-up, two-factor authentication."
+			},
+			"realtime": {
+				"name": "Data without reloads",
+				"value": "Changes to tasks and projects reach the right people instantly — no “refresh” button."
+			},
+			"integrations": {
+				"name": "Connected to business tools",
+				"value": "Requests to Telegram, email, subscriptions and external APIs: the product fits into what the company already uses."
+			},
+			"motion": {
+				"name": "Interfaces that explain",
+				"value": "Layout and motion that guide the eye and show relationships instead of decorating."
+			}
+		}
+	},
+	"experience": {
+		"title": "<l>Path</l><l>and stack</l>",
+		"lead": "From manual testing to products I own end to end.",
+		"current": "Latest",
+		"education": {
+			"name": "Narxoz University",
+			"program": "Digital Engineering",
+			"period": "Class of 2026",
+			"summary": "Bachelor’s degree on a state grant."
+		},
+		"stack": {
+			"title": "Stack",
+			"interface": "Interface",
+			"server": "Server and API",
+			"data": "Data",
+			"tools": "Tools"
+		}
+	},
+	"about": {
+		"label": "About",
+		"title": "<l>Simple</l><l>outside.</l><soft><flex>Engineering</flex></soft><soft>inside.</soft>",
+		"intro": "I am drawn to complex systems that feel simple to the user, and to the product as a whole rather than a single task. First I work out how a system is built, then decide how it should look.",
+		"notes": {
+			"focus": {
+				"name": "Rhythm",
+				"text": "Evenings and nights, at home, in silence. Deep focus to atmospheric electronic music and film scores."
+			},
+			"team": {
+				"name": "In a team",
+				"text": "Curious, proactive and demanding. I argue with reasons — and accept a strong argument even when it isn’t mine."
+			},
+			"pride": {
+				"name": "Proud of",
+				"text": "Not a single task, but progress and discipline."
+			},
+			"outside": {
+				"name": "Outside code",
+				"text": "Blender and 3D printing on a Bambu Lab P1S with AMS, design and animation, entrepreneurship, psychology, strength training."
+			},
+			"taste": {
+				"name": "Taste",
+				"text": "Architecture with geometry, contrast and light. Hence this site."
+			},
+			"next": {
+				"name": "Next",
+				"text": "A strong product or an international team. Long term — my own products."
+			}
+		},
+		"quote": "“He doesn’t just write code — he understands how to design and build complete products.”",
+		"quoteSource": "From a recruiter’s feedback"
+	},
+	"contact": {
+		"label": "Contact",
+		"cta": "<l>Write to me —</l><l>let’s talk about</l><l>your product.</l>",
+		"lead": "I am looking for a strong product or an international team and am open to project work. Email or Telegram is fastest.",
+		"email": "Email",
+		"copy": "Copy",
+		"copied": "Copied",
+		"copyFailed": "Failed — select the address",
+		"location": "Almaty · UTC+5",
+		"copyright": "© {year} Zair Ziyamdun",
+		"write": "Send an email",
+		"channels": "Contact channels"
+	},
+	"featured": {
+		"label": "Lead case",
+		"points": {
+			"realtime": "WebSocket live updates: changes appear instantly, and only for people with access.",
+			"twoFactor": "Email 2FA with OTP: rate limits, session binding, atomicity via advisory locks.",
+			"access": "ABAC: access to data and actions depends on user attributes and policies.",
+			"planning": "A calendar built from scratch and a Kanban board with bulk actions and drag-and-drop."
+		},
+		"figure": "Module diagram: calendar week and Kanban board"
 	}
 }

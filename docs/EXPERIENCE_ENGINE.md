@@ -88,10 +88,10 @@ interface ResolvedExperience extends Flags {
 
 | Флаг | Essential | Balanced (по умолчанию) | Immersive | Custom |
 | --- | --- | --- | --- | --- |
-| motion — микровзаимодействия | off | on | on | выбор |
+| motion — микровзаимодействия и раскрытия при прокрутке | off | on | on | выбор |
 | transitions — переходы между страницами | off | on | on | выбор |
 | webgl — 3D | off | off | on | выбор |
-| parallax | off | off | on | выбор |
+| parallax — глубина обложки и кадров (≤ 4rem, только ≥ 64rem) | off | on | on | выбор |
 | cursor — интерактивный курсор | off | off | on | выбор |
 
 Матрица итоговых состояний (основные комбинации):
@@ -149,7 +149,7 @@ configured | dismissed ──▶ больше не показывается
 
 ## 9. Интеграция с UI
 
-- `ExperiencePanel` (есть): радио-группа режимов, переключатели Custom с `role="switch"`, строка про системное уменьшение движения, причины из `reasons`.
+- `ExperienceModes` (есть, `features/experience-settings`): радио-группа видимых режимов и строка про системное уменьшение движения. Стоит в общем меню настроек шапки (`PrefsMenu`) рядом с языком и темой и в мобильном листе меню. Переключатели Custom вернутся, когда появятся флаги, которые есть что показывать.
 - Command Palette (EXT-001): команды «Режим: Essential / Balanced / Immersive».
 - Ссылка «Отключить эффекты» в подвале Architecture Explorer → Essential одним действием.
 - Смена режима не перезагружает страницу и не сбрасывает прокрутку; переход 3D ↔ схема — Experience Transformation ([MOTION_SPEC.md §5](MOTION_SPEC.md#5-experience-transformation)).

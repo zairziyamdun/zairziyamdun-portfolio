@@ -3,7 +3,8 @@
 import { useTranslations } from 'next-intl'
 import { useId } from 'react'
 import { MoonIcon, SunIcon, SystemIcon } from '@/shared/ui/icons'
-import { setTheme, THEMES, useTheme } from '../model/theme'
+import { THEMES, useTheme } from '../model/theme'
+import { switchTheme } from '../model/theme-transition'
 
 const ICONS = { light: SunIcon, dark: MoonIcon, system: SystemIcon } as const
 
@@ -29,7 +30,12 @@ export function ThemeSwitch() {
 							name={name}
 							value={theme}
 							checked={current === theme}
-							onChange={() => setTheme(theme)}
+							onChange={event =>
+								switchTheme(
+									theme,
+									event.currentTarget.parentElement ?? event.currentTarget
+								)
+							}
 							className="sr-only"
 						/>
 						<Icon />

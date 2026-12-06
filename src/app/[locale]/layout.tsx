@@ -1,5 +1,9 @@
 import type { Metadata } from 'next'
-import { IBM_Plex_Mono, Onest } from 'next/font/google'
+import {
+	IBM_Plex_Mono,
+	Onest,
+	Sofia_Sans_Extra_Condensed
+} from 'next/font/google'
 import { notFound } from 'next/navigation'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -8,13 +12,19 @@ import { ExperienceSync } from '@/features/experience-settings/ui/experience-syn
 import { ThemeSync } from '@/features/theme-switch/ui/theme-sync'
 import { routing } from '@/shared/i18n/routing'
 import { cn } from '@/shared/lib/cn'
-import { Sidebar } from '@/widgets/sidebar/ui/sidebar'
-import { Topbar } from '@/widgets/topbar/ui/topbar'
+import { SiteHeader } from '@/widgets/site-header/ui/site-header'
 import '../globals.css'
 
 const onest = Onest({
 	subsets: ['latin', 'cyrillic', 'cyrillic-ext'],
 	variable: '--font-onest',
+	display: 'swap'
+})
+
+// Вариативный: «Flexible» в About меняет насыщенность по оси wght.
+const sofiaCondensed = Sofia_Sans_Extra_Condensed({
+	subsets: ['latin', 'cyrillic', 'cyrillic-ext'],
+	variable: '--font-sofia-condensed',
 	display: 'swap'
 })
 
@@ -53,7 +63,9 @@ export default async function LocaleLayout({
 	return (
 		<html
 			lang={locale}
-			className={cn(onest.variable, plexMono.variable)}
+			// Next отключает плавную прокрутку на время смены маршрута: кейс открывается сверху, без проезда.
+			data-scroll-behavior="smooth"
+			className={cn(onest.variable, sofiaCondensed.variable, plexMono.variable)}
 			suppressHydrationWarning
 		>
 			<head>
@@ -70,18 +82,13 @@ export default async function LocaleLayout({
 					</a>
 					<ExperienceSync />
 					<ThemeSync />
-					<div className="flex min-h-dvh">
-						<Sidebar />
-						<div className="flex min-w-0 flex-1 flex-col">
-							<Topbar />
-							<main
-								id="content"
-								className="flex-1"
-							>
-								{children}
-							</main>
-						</div>
-					</div>
+					<SiteHeader />
+					<main
+						id="content"
+						className="min-h-[calc(100dvh-var(--topbar-h))]"
+					>
+						{children}
+					</main>
 				</NextIntlClientProvider>
 			</body>
 		</html>

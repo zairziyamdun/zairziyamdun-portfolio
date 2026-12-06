@@ -37,7 +37,7 @@ export const PRESETS: Record<Exclude<Mode, 'custom'>, Flags> = {
 		motion: true,
 		transitions: true,
 		webgl: false,
-		parallax: false,
+		parallax: true,
 		cursor: false
 	},
 	immersive: {

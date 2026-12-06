@@ -1,72 +1,134 @@
 import { useTranslations } from 'next-intl'
+import type { ReactNode } from 'react'
+import { CopyEmail } from '@/features/copy-email/ui/copy-email'
 import { site } from '@/shared/config/site'
-import { Section } from '@/shared/ui/section'
+import { cn } from '@/shared/lib/cn'
+import { ExternalLink } from '@/shared/ui/external-link'
+import { maskLineTags } from '@/shared/ui/mask-lines'
+import { SectionLabel } from '@/shared/ui/section-label'
 
-export function Contact({ index }: { index: number }) {
-	const t = useTranslations()
-	const links = [
-		{ label: 'Telegram', value: site.telegramHandle, href: site.telegram },
-		{ label: 'Email', value: site.email, href: `mailto:${site.email}` },
-		{
-			label: 'GitHub',
-			value: site.github.replace('https://', ''),
-			href: site.github
-		}
-	]
+const LINK =
+	'u-link inline-flex min-h-11 items-center transition-opacity duration-(--dur-micro) hover:opacity-80'
+
+function Channel({ label, children }: { label: string; children: ReactNode }) {
+	return (
+		<div
+			data-a="channel"
+			className="relative grid gap-1.5 py-4"
+		>
+			<span
+				aria-hidden="true"
+				data-a="channel-rule"
+				className="absolute inset-x-0 top-0 h-px bg-crimson-fg/40"
+			/>
+			<dt className="label-mono">{label}</dt>
+			<dd className="flex flex-wrap items-center gap-x-4 gap-y-2">
+				{children}
+			</dd>
+		</div>
+	)
+}
+
+/**
+ * Финал: красная плоскость с прямым призывом и каналами связи. Почта —
+ * крупно и с копированием, потому что это главный способ связаться.
+ */
+export function Contact() {
+	const t = useTranslations('contact')
+	const githubHandle = site.github.split('/').at(-1)
 
 	return (
-		<Section
+		<section
 			id="contact"
-			index={index}
-			title={t('sections.contact.title')}
-			lead={t('sections.contact.lead')}
+			aria-labelledby="contact-title"
+			data-scene="contact"
+			className="scroll-mt-(--topbar-h) overflow-x-clip"
 		>
-			<div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-				<ul className="lg:col-span-8 lg:col-start-3">
-					{links.map(link => (
-						<li key={link.label}>
-							<a
-								href={link.href}
-								{...(link.href.startsWith('http')
-									? { target: '_blank', rel: 'noreferrer' }
-									: {})}
-								className="group grid gap-1 border-t border-border py-5 transition-colors duration-(--dur-fast) hover:bg-surface sm:grid-cols-[10rem_1fr_auto] sm:items-baseline sm:px-3"
+			<div
+				data-a="cta"
+				className="relative text-crimson-fg"
+			>
+				<div
+					aria-hidden="true"
+					data-a="surface"
+					className="absolute inset-0 bg-crimson"
+				/>
+				<div className="relative grid gap-12 px-4 py-16 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-10 lg:py-24">
+					<div className="lg:col-span-7">
+						<div data-a="label">
+							<SectionLabel
+								index={5}
+								accentClassName="text-crimson-fg"
 							>
-								<span className="label-mono text-fg-muted">{link.label}</span>
-								<span className="text-xl break-all sm:text-2xl">
-									{link.value}
-								</span>
-								<span
-									aria-hidden="true"
-									className="hidden text-fg-muted transition-colors duration-(--dur-fast) group-hover:text-accent sm:block"
+								{t('label')}
+							</SectionLabel>
+						</div>
+						<h2
+							id="contact-title"
+							data-a="title"
+							className="display-type mt-6 text-[clamp(3.5rem,10vw,8rem)] leading-[0.86]"
+						>
+							{t.rich('cta', maskLineTags())}
+						</h2>
+					</div>
+					<div className="flex flex-col justify-end lg:col-span-5">
+						<p
+							data-a="lead"
+							className="max-w-[44ch] text-[1.0625rem] leading-relaxed"
+						>
+							{t('lead')}
+						</p>
+						<dl
+							aria-label={t('channels')}
+							className="mt-8 border-crimson-fg/40 border-b"
+						>
+							<Channel label={t('email')}>
+								<a
+									href={`mailto:${site.email}`}
+									className={cn(
+										LINK,
+										'break-all font-medium text-[clamp(1.25rem,2.4vw,1.75rem)]'
+									)}
 								>
-									↗
-								</span>
-							</a>
-						</li>
-					))}
-					{site.cvUrl ? (
-						<li>
-							<a
-								href={site.cvUrl}
-								download
-								className="grid gap-1 border-t border-border py-5 transition-colors duration-(--dur-fast) hover:bg-surface sm:grid-cols-[10rem_1fr] sm:items-baseline sm:px-3"
-							>
-								<span className="label-mono text-fg-muted">CV</span>
-								<span className="text-xl sm:text-2xl">
-									{t('profile.actions.cv')}
-								</span>
-							</a>
-						</li>
-					) : null}
-				</ul>
-				<dl className="border-t border-border pt-5 lg:col-span-8 lg:col-start-3">
-					<dt className="label-mono text-fg-muted">
-						{t('sections.contact.languagesLabel')}
-					</dt>
-					<dd className="mt-2">{t('sections.contact.languages')}</dd>
-				</dl>
+									{site.email}
+								</a>
+								<CopyEmail
+									email={site.email}
+									tone="inverse"
+								/>
+							</Channel>
+							<Channel label="Telegram">
+								<ExternalLink
+									href={site.telegram}
+									className={LINK}
+								>
+									{site.telegramHandle}
+								</ExternalLink>
+							</Channel>
+							<Channel label="GitHub">
+								<ExternalLink
+									href={site.github}
+									className={LINK}
+								>
+									{githubHandle}
+								</ExternalLink>
+							</Channel>
+						</dl>
+						<p
+							data-a="location"
+							className="label-mono mt-6"
+						>
+							{t('location')}
+						</p>
+					</div>
+				</div>
 			</div>
-		</Section>
+			<footer
+				data-a="footer"
+				className="label-mono flex flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-6 text-fg-muted sm:px-8 lg:px-10"
+			>
+				<span>{t('copyright', { year: 2026 })}</span>
+			</footer>
+		</section>
 	)
 }

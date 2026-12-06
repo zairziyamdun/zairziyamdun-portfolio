@@ -102,7 +102,7 @@
 
 ### Практики
 
-Статическая генерация всех страниц; `next/image` с размерами (нет CLS); `next/font` с `adjustFontFallback` (по умолчанию); никакого JS для контента; острова — без подписок на прокрутку (только IntersectionObserver); стор читается через селекторы; 3D — `frameloop="demand"`, остановка вне viewport и в скрытой вкладке.
+Статическая генерация всех страниц; `next/image` с размерами (нет CLS); `next/font` с `adjustFontFallback` (по умолчанию); никакого JS для контента; острова — без своих подписок на прокрутку (IntersectionObserver; сцены главной — ScrollTrigger, D-13); стор читается через селекторы; 3D — `frameloop="demand"`, остановка вне viewport и в скрытой вкладке.
 
 ## 5. CI quality gates
 

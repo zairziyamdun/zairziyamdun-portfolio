@@ -1,38 +1,55 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { sections } from '@/shared/config/site'
+import { type SectionKey, sections } from '@/shared/config/site'
 import { Link } from '@/shared/i18n/navigation'
+import { cn } from '@/shared/lib/cn'
 import { useActiveSection } from '../model/use-active-section'
 
-export function SectionNav({ onNavigate }: { onNavigate?: () => void }) {
+type Layout = 'row' | 'column'
+
+/** Разделы главной: строкой в шапке, крупным столбцом в мобильном меню. */
+export function SectionNav({
+	layout = 'column',
+	exclude = [],
+	onNavigate
+}: {
+	layout?: Layout
+	exclude?: readonly SectionKey[]
+	onNavigate?: () => void
+}) {
 	const t = useTranslations('nav')
 	const active = useActiveSection()
 
 	return (
-		<ul className="grid gap-px">
-			{sections.map((key, index) => (
-				<li key={key}>
-					<Link
-						href={{ pathname: '/', hash: key }}
-						onClick={onNavigate}
-						aria-current={active === key ? 'location' : undefined}
-						className="group relative flex h-9 items-center gap-3 rounded-sm px-3 text-sm text-fg-muted transition-colors duration-(--dur-fast) hover:bg-surface hover:text-fg aria-[current]:bg-surface aria-[current]:text-fg pointer-coarse:h-11"
-					>
-						<span
-							aria-hidden="true"
-							className="absolute inset-y-2 left-0 w-0.5 bg-signal opacity-0 transition-opacity duration-(--dur-fast) group-aria-[current]:opacity-100"
-						/>
-						<span
-							aria-hidden="true"
-							className="label-mono w-5 text-fg-muted"
+		<ul className={cn(layout === 'row' ? 'flex gap-6 xl:gap-10' : 'grid')}>
+			{sections
+				.filter(key => !exclude.includes(key))
+				.map((key, index) => (
+					<li key={key}>
+						<Link
+							href={{ pathname: '/', hash: key }}
+							onClick={onNavigate}
+							aria-current={active === key ? 'location' : undefined}
+							className={cn(
+								'relative flex items-center gap-3 transition-colors duration-(--dur-fast)',
+								layout === 'row'
+									? 'h-11 whitespace-nowrap text-[0.8125rem] font-medium uppercase tracking-wide text-fg hover:text-accent after:absolute after:inset-x-0 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-(--dur-standard) after:ease-(--ease-sharp) aria-[current]:after:scale-x-100'
+									: 'display-type items-baseline border-border border-b py-3 text-[clamp(2.75rem,13vw,4.5rem)] hover:text-accent aria-[current]:text-accent'
+							)}
 						>
-							{String(index + 1).padStart(2, '0')}
-						</span>
-						{t(key)}
-					</Link>
-				</li>
-			))}
+							{layout === 'column' ? (
+								<span
+									aria-hidden="true"
+									className="label-mono w-6 text-accent"
+								>
+									{String(index + 1).padStart(2, '0')}
+								</span>
+							) : null}
+							{t(key)}
+						</Link>
+					</li>
+				))}
 		</ul>
 	)
 }

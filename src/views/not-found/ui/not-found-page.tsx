@@ -37,7 +37,7 @@ export function NotFoundPage() {
 						<ArrowIcon />
 					</Link>
 					<Link
-						href={{ pathname: '/', hash: 'projects' }}
+						href={{ pathname: '/', hash: 'work' }}
 						className="inline-flex h-11 items-center rounded-md border border-border px-5 font-medium transition-colors duration-(--dur-fast) hover:bg-surface"
 					>
 						{t('projects')}
