@@ -2,10 +2,9 @@ import { useMessages, useTranslations } from 'next-intl'
 import { ViewTransition } from 'react'
 import type { Project } from '@/entities/project/model/projects'
 import { projects } from '@/entities/project/model/projects'
-import { findWork } from '@/entities/project/model/works'
+import { ProjectVisual } from '@/entities/project/ui/project-visual'
 import { Link } from '@/shared/i18n/navigation'
 import { formatPeriod } from '@/shared/lib/format-period'
-import { Schematic } from '@/shared/ui/schematic'
 import { CaseNext } from './case-next'
 
 export function ProjectCasePage({ project }: { project: Project }) {
@@ -15,7 +14,6 @@ export function ProjectCasePage({ project }: { project: Project }) {
 	const index = projects.findIndex(item => item.slug === project.slug)
 	const number = index + 1
 	const next = projects[(index + 1) % projects.length]
-	const schematic = findWork(project.slug).schematic ?? 'catalog'
 
 	return (
 		<>
@@ -72,7 +70,7 @@ export function ProjectCasePage({ project }: { project: Project }) {
 				</header>
 
 				<div className="mt-12 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
-					{/* Схема модуля — общий элемент с плиткой главной: переезжает сюда при переходе. */}
+					{/* Кадр проекта — общий элемент с плиткой главной: переезжает сюда при переходе. */}
 					<figure className="border border-border p-[4%] text-fg-muted lg:col-span-8">
 						<ViewTransition
 							name={`project-media-${project.slug}`}
@@ -80,7 +78,10 @@ export function ProjectCasePage({ project }: { project: Project }) {
 							default="none"
 						>
 							<div>
-								<Schematic kind={schematic} />
+								<ProjectVisual
+									slug={project.slug}
+									sizes="(min-width: 64rem) 62vw, 92vw"
+								/>
 							</div>
 						</ViewTransition>
 					</figure>

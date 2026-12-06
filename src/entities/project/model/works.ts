@@ -4,7 +4,8 @@ import type { ProjectSlug } from './projects'
 /**
  * Все коммерческие продукты из резюме, включая те, у которых ещё нет кейса.
  * Тексты — в `work.items.<slug>` словарей; `caseSlug` ведёт на страницу кейса,
- * `schematic` — схема модуля, пока нет скриншотов (docs/MEDIA_REQUIREMENTS.md).
+ * `media` — скриншот 4:3 из `public/images/projects`, `schematic` — схема
+ * модуля на месте скриншота, которого ещё нет (docs/MEDIA_REQUIREMENTS.md).
  */
 export const works = [
 	{
@@ -12,35 +13,40 @@ export const works = [
 		name: 'Opkit',
 		url: 'https://opkit.kz',
 		caseSlug: 'opkit',
-		schematic: 'calendar'
+		schematic: 'calendar',
+		media: null
 	},
 	{
 		slug: 'akyl',
 		name: 'AKYL',
 		url: 'https://akyl.kz',
 		caseSlug: 'akyl',
-		schematic: 'dashboard'
+		schematic: 'dashboard',
+		media: '/images/projects/akyl-cover.webp'
 	},
 	{
 		slug: 'uopkit',
 		name: 'Uopkit',
 		url: 'https://uopkit.kz',
 		caseSlug: null,
-		schematic: null
+		schematic: null,
+		media: null
 	},
 	{
 		slug: 'minbo',
 		name: 'Minbo',
 		url: 'https://minbo.kz',
 		caseSlug: null,
-		schematic: 'catalog'
+		schematic: 'catalog',
+		media: null
 	},
 	{
 		slug: 'circleburo',
 		name: 'Circleburo',
 		url: 'https://circleburo.kz/en',
 		caseSlug: null,
-		schematic: null
+		schematic: null,
+		media: null
 	}
 ] as const satisfies readonly {
 	slug: string
@@ -48,6 +54,7 @@ export const works = [
 	url: string
 	caseSlug: ProjectSlug | null
 	schematic: SchematicKind | null
+	media: string | null
 }[]
 
 export type Work = (typeof works)[number]

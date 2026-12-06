@@ -1,11 +1,11 @@
 import { useTranslations } from 'next-intl'
 import { ViewTransition } from 'react'
 import { findWork, type WorkSlug } from '@/entities/project/model/works'
+import { ProjectVisual } from '@/entities/project/ui/project-visual'
 import { Link } from '@/shared/i18n/navigation'
 import { cn } from '@/shared/lib/cn'
 import { ExternalLink } from '@/shared/ui/external-link'
 import { maskLineTags } from '@/shared/ui/mask-lines'
-import { Schematic } from '@/shared/ui/schematic'
 
 // Разный размер и цвет плиток — иерархия: кейс крупнее и на красном, внешний сайт — на тёмном.
 const TILES = [
@@ -30,6 +30,8 @@ const TILES = [
 	fill: string
 	span: string
 }[]
+
+const TILE_SIZES = '(min-width: 64rem) 50vw, (min-width: 48rem) 45vw, 90vw'
 
 const TITLE =
 	'display-type inline-flex items-baseline gap-3 text-[clamp(3rem,6vw,4.5rem)] leading-[0.86] after:absolute after:inset-0'
@@ -128,7 +130,7 @@ export function WorkSection() {
 									data-a="tile-media"
 									className={cn('my-8 overflow-hidden', lines)}
 								>
-									{/* Схема медленно приближается при наведении — плавная физика изображения. */}
+									{/* Кадр медленно приближается при наведении — плавная физика изображения. */}
 									<div className="transition-transform duration-(--dur-editorial) ease-(--ease-fluid) group-hover:scale-[1.04]">
 										{work.caseSlug ? (
 											<ViewTransition
@@ -137,16 +139,18 @@ export function WorkSection() {
 												default="none"
 											>
 												<div>
-													<Schematic
-														kind={work.schematic ?? 'catalog'}
+													<ProjectVisual
+														slug={slug}
 														accent={fill}
+														sizes={TILE_SIZES}
 													/>
 												</div>
 											</ViewTransition>
 										) : (
-											<Schematic
-												kind={work.schematic ?? 'catalog'}
+											<ProjectVisual
+												slug={slug}
 												accent={fill}
+												sizes={TILE_SIZES}
 											/>
 										)}
 									</div>
