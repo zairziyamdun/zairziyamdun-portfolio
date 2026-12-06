@@ -67,19 +67,6 @@ export function About() {
 							</div>
 						))}
 					</dl>
-
-					<figure className="relative mt-12 pl-6 sm:pl-8">
-						<span
-							aria-hidden="true"
-							className="absolute inset-y-0 left-0 w-1.5 bg-crimson"
-						/>
-						<blockquote className="display-type text-[clamp(1.875rem,3.6vw,2.75rem)] leading-[1.02] tracking-normal text-balance">
-							<p>{t('about.quote')}</p>
-						</blockquote>
-						<figcaption className="label-mono mt-4 text-fg-muted">
-							— {t('about.quoteSource')}
-						</figcaption>
-					</figure>
 				</div>
 			</div>
 		</section>

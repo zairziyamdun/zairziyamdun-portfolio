@@ -194,7 +194,6 @@
 	},
 	"work": {
 		"title": "<l>More</l><l>projects</l>",
-		"lead": "Project sites open in a new tab.",
 		"kindCase": "Case",
 		"kindSite": "External site",
 		"items": {
@@ -298,9 +297,7 @@
 				"name": "Next",
 				"text": "A strong product or an international team. Long term — my own products."
 			}
-		},
-		"quote": "“He doesn’t just write code — he understands how to design and build complete products.”",
-		"quoteSource": "From a recruiter’s feedback"
+		}
 	},
 	"contact": {
 		"label": "Contact",
