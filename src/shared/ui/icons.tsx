@@ -78,3 +78,33 @@ export const ArrowIcon = (p: IconProps) => (
 		<path d="M3 8h10M9 4l4 4-4 4" />
 	</Icon>
 )
+
+export const LayersIcon = (p: IconProps) => (
+	<Icon {...p}>
+		<path d="M8 2 14 5.5 8 9 2 5.5Z" />
+		<path d="M2 8.5 8 12l6-3.5M2 11.5 8 15l6-3.5" />
+	</Icon>
+)
+
+export const TeamIcon = (p: IconProps) => (
+	<Icon {...p}>
+		<circle
+			cx="5.5"
+			cy="5"
+			r="2"
+		/>
+		<circle
+			cx="11"
+			cy="5.5"
+			r="1.5"
+		/>
+		<path d="M1.5 13.5c0-2.5 1.8-4 4-4s4 1.5 4 4M10 9.5c2 0 4 1.2 4 3.5" />
+	</Icon>
+)
+
+export const ShieldIcon = (p: IconProps) => (
+	<Icon {...p}>
+		<path d="M8 1.5 13.5 3.5v4c0 3.2-2.3 5.8-5.5 7-3.2-1.2-5.5-3.8-5.5-7v-4Z" />
+		<path d="m5.5 8 2 2 3-3.5" />
+	</Icon>
+)

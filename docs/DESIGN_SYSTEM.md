@@ -39,7 +39,9 @@ Crimson `#9E1728` на тёмном фоне даёт 2.27:1, поэтому `--
 
 ## 3. Типографика
 
-Гарнитуры: Onest (sans), IBM Plex Mono (метки, метаданные, периоды) — [DECISIONS.md D-06](DECISIONS.md).
+Гарнитуры: Onest (sans), IBM Plex Mono (метки, метаданные, периоды) — [DECISIONS.md D-06](DECISIONS.md); Sofia Sans Extra Condensed — крупные заголовки разделов (`display-type`); Geologica 800 с осью `SHRP` 100 — только имя на обложке (`wide-type`, [D-23](DECISIONS.md)).
+
+Почему Geologica: широкий гротеск, как в макете обложки, с острыми клиновидными окончаниями, и все 18 казахских букв на месте. Unbounded и Wix Madefor Display ближе к макету по форме, но казахские буквы в них подставляются из запасного шрифта (проверено 07.12.2026).
 
 Шкала (DS-003) — токены `--text-*` в `@theme`, `rem`, адаптивность через `clamp()` только для Display/H1:
 

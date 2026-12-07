@@ -1,20 +1,30 @@
-import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import type { ReactNode } from 'react'
 import { site } from '@/shared/config/site'
 import { Link } from '@/shared/i18n/navigation'
-import { maskLineTags } from '@/shared/ui/mask-lines'
+import { LayersIcon, ShieldIcon, TeamIcon } from '@/shared/ui/icons'
+import { HeroFootnote } from './hero-footnote'
+import { HeroVisual } from './hero-visual'
+import { SelectedProjects } from './selected-projects'
 
-const accent = (chunks: ReactNode) => (
-	<span className="text-accent">{chunks}</span>
-)
+// Технологии — названия, а не текст интерфейса, поэтому живут в коде.
+const STACK = [
+	'React / Next.js',
+	'NestJS',
+	'PostgreSQL',
+	'TypeScript',
+	'Redis / WebSocket'
+] as const
 
-const LAYERS = ['interface', 'api', 'data'] as const
+// Вместо общих слов — три факта из резюме, которые рекрутер может проверить.
+const PROOFS = [
+	{ key: 'solo', Icon: LayersIcon },
+	{ key: 'team', Icon: TeamIcon },
+	{ key: 'tests', Icon: ShieldIcon }
+] as const
 
 /**
- * Обложка: имя постерным кеглем, утверждение о пользе и два действия.
- * Звёздочка — сноска к имени, столбец справа — слои продукта, которые я
- * делаю сам.
+ * Обложка — тёмная полоса в обеих темах: имя, обещание результата, три
+ * доказательства, два действия и лента избранных проектов внизу.
  */
 export function Hero() {
 	const t = useTranslations()
@@ -23,65 +33,74 @@ export function Hero() {
 		<section
 			id="top"
 			aria-labelledby="hero-title"
-			className="relative grid overflow-hidden lg:min-h-[clamp(36rem,calc(100svh-var(--topbar-h)-8rem),48rem)] lg:grid-cols-[55fr_45fr]"
+			className="relative overflow-hidden bg-band text-band-fg"
 		>
-			<div className="relative z-10 flex flex-col px-4 pt-8 pb-10 sm:px-8 lg:px-10 lg:pt-10 lg:pb-10">
-				<p className="label-mono text-[0.8125rem] tracking-[0.14em]">
-					{t('hero.label')}
-				</p>
-				<div className="relative mt-8 lg:mt-10">
-					<h1
-						id="hero-title"
-						className="display-type"
-					>
-						<span className="flex items-start gap-[1.5vw]">
-							<span className="block shrink-0 text-[min(27vw,11rem)] lg:text-[min(13vw,11rem)]">
-								{t('hero.firstName')}
-							</span>
-							{/* Звёздочка — сноска: её текст стоит под кнопками. */}
-							<span
-								aria-hidden="true"
-								className="block text-[min(16vw,6rem)] leading-[0.8] text-accent lg:text-[min(7vw,6rem)]"
-							>
-								*
-							</span>
-						</span>
-						<span className="block text-[min(26vw,11rem)] text-accent lg:-mr-28 lg:text-[min(14vw,11.5rem)]">
-							{t('hero.lastName')}
-						</span>
-					</h1>
-					{/* Слои продукта, которые я делаю сам, — сверху вниз, как в стеке. */}
-					<div className="absolute top-[min(4vw,2.5rem)] right-0 hidden pl-4 sm:block lg:right-[4%]">
+			<div className="relative grid lg:min-h-[clamp(34rem,calc(100svh-var(--topbar-h)-9rem),44rem)] lg:grid-cols-[54fr_46fr]">
+				<div className="relative z-10 flex flex-col px-4 pt-8 pb-10 sm:px-8 lg:px-10 lg:pt-10 lg:pb-12">
+					<p className="flex items-center gap-4 label-mono text-[0.8125rem] tracking-[0.14em]">
 						<span
 							aria-hidden="true"
-							className="absolute inset-y-0 left-0 w-px bg-fg"
+							className="size-2 shrink-0 bg-band-accent"
 						/>
-						<p className="sr-only">{t('hero.layers.title')}</p>
-						<ol className="font-medium text-[0.875rem] uppercase leading-[1.8] tracking-wide">
-							{LAYERS.map(key => (
-								<li
-									key={key}
-									className="r-line"
+						<span className="whitespace-nowrap">{t('hero.label')}</span>
+						<span
+							aria-hidden="true"
+							className="h-px min-w-0 max-w-36 flex-1 bg-band-border"
+						/>
+					</p>
+					<div className="relative mt-6 flex items-start justify-between gap-6 lg:mt-8">
+						<h1
+							id="hero-title"
+							className="wide-type"
+						>
+							<span className="block text-[min(15vw,7.5rem)] lg:text-[min(7.6vw,7.5rem)]">
+								{t('hero.firstName')}
+							</span>
+							<span className="flex items-start text-[min(15vw,7.5rem)] text-band-accent lg:text-[min(7.6vw,7.5rem)]">
+								{t('hero.lastName')}
+								{/* Звёздочка — сноска: её текст в рамке «Открыт к full-time». */}
+								<span
+									aria-hidden="true"
+									className="ml-1 text-[0.5em] leading-none"
 								>
-									<span>{t(`hero.layers.${key}`)}</span>
-								</li>
-							))}
-						</ol>
+									*
+								</span>
+							</span>
+						</h1>
+						<div className="relative mt-1 hidden shrink-0 pl-4 sm:block">
+							<span
+								aria-hidden="true"
+								className="absolute inset-y-0 left-0 w-px bg-band-border"
+							/>
+							<p className="sr-only">{t('hero.stack')}</p>
+							<ul className="text-[0.8125rem] leading-[1.9] text-band-muted">
+								{STACK.map(item => (
+									<li key={item}>{item}</li>
+								))}
+							</ul>
+						</div>
 					</div>
-				</div>
-				<div className="mt-8 grid gap-6 lg:mt-auto lg:pt-10">
-					<div className="grid gap-5 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] sm:gap-8">
-						<p className="display-type text-[clamp(1.75rem,2.4vw,2.125rem)] leading-[1.02] tracking-normal">
-							{t.rich('hero.statement', { ...maskLineTags(), accent })}
-						</p>
-						<p className="max-w-[40ch] text-base leading-relaxed text-pretty">
-							{t('hero.sub')}
-						</p>
-					</div>
-					<div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+					<p className="mt-6 max-w-[26ch] text-balance font-medium text-[clamp(1.25rem,1.9vw,1.625rem)] leading-snug lg:mt-8">
+						{t('hero.pitch')}
+					</p>
+					<h2 className="sr-only">{t('hero.proofs.title')}</h2>
+					<ul className="mt-6 grid gap-3 sm:grid-cols-3 sm:gap-4">
+						{PROOFS.map(({ key, Icon }) => (
+							<li
+								key={key}
+								className="flex items-center gap-3 text-[0.8125rem] leading-snug"
+							>
+								<span className="grid size-10 shrink-0 place-items-center border border-band-border text-band-accent">
+									<Icon size={16} />
+								</span>
+								<span className="max-w-[18ch]">{t(`hero.proofs.${key}`)}</span>
+							</li>
+						))}
+					</ul>
+					<div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 lg:mt-auto lg:pt-8">
 						<Link
 							href={{ pathname: '/', hash: 'work' }}
-							className="group flex h-13 items-center gap-4 bg-fg px-6 font-medium text-[0.875rem] text-bg uppercase tracking-wide transition-[background-color,color,scale] duration-(--dur-fast) hover:bg-crimson hover:text-crimson-fg active:scale-[0.97]"
+							className="group flex h-13 items-center gap-4 bg-band-fg px-7 font-semibold text-[0.8125rem] text-band uppercase tracking-wide transition-[background-color,color,scale] duration-(--dur-fast) hover:bg-crimson hover:text-crimson-fg active:scale-[0.97]"
 						>
 							{t('actions.exploreWork')}
 							<span
@@ -91,47 +110,31 @@ export function Hero() {
 								↓
 							</span>
 						</Link>
-						<a
-							href={`mailto:${site.email}`}
-							className="u-link flex min-h-11 items-center gap-2 font-medium text-[0.875rem] uppercase tracking-wide transition-colors duration-(--dur-micro) hover:text-accent"
-						>
-							{t('actions.write')}
-							<span aria-hidden="true">↗</span>
-						</a>
+						{site.cvUrl ? (
+							<a
+								href={site.cvUrl}
+								download
+								className="u-link flex min-h-11 items-center gap-2 font-semibold text-[0.8125rem] uppercase tracking-wide transition-colors duration-(--dur-micro) hover:text-band-accent"
+							>
+								{t('actions.resume')}
+								<span aria-hidden="true">↓</span>
+							</a>
+						) : (
+							<a
+								href={`mailto:${site.email}`}
+								className="u-link flex min-h-11 items-center gap-2 font-semibold text-[0.8125rem] uppercase tracking-wide transition-colors duration-(--dur-micro) hover:text-band-accent"
+							>
+								{t('actions.write')}
+								<span aria-hidden="true">↗</span>
+							</a>
+						)}
 					</div>
-					<p className="label-mono text-fg-muted">
-						<span
-							aria-hidden="true"
-							className="text-accent"
-						>
-							*{' '}
-						</span>
-						{t('hero.footnote')}
-					</p>
+					{/* На узком экране сноска стоит в тексте, чтобы не закрывать портрет. */}
+					<HeroFootnote className="mt-8 lg:hidden" />
 				</div>
+				<HeroVisual />
 			</div>
-			<div className="relative min-h-[28rem] sm:min-h-[36rem] lg:min-h-0">
-				<div className="absolute inset-y-6 right-4 left-[22%] sm:right-8 lg:inset-y-4 lg:right-10 lg:left-[34%]">
-					<div className="absolute inset-0 bg-crimson" />
-					{/* Где я и в каком часовом поясе — для удалённой работы это рабочий факт. */}
-					<p className="label-mono absolute top-5 right-5 grid justify-items-end text-[0.8125rem] leading-relaxed text-crimson-fg">
-						<span className="sr-only">{`${t('hero.location')} ${t('hero.timezone')}`}</span>
-						<span aria-hidden="true">{t('hero.location')}</span>
-						<span aria-hidden="true">{t('hero.timezone')}</span>
-					</p>
-				</div>
-				{/* Портрет — первый экран, поэтому грузится с приоритетом; сверху оставлено место городу и часовому поясу. */}
-				<div className="absolute right-0 bottom-0 left-0 h-[72%] overflow-hidden sm:right-4 lg:right-0 lg:h-[80%]">
-					<Image
-						src="/images/portrait.webp"
-						alt={t('hero.portrait')}
-						fill
-						priority
-						sizes="(min-width: 64rem) 45vw, 90vw"
-						className="object-cover object-[50%_30%] grayscale"
-					/>
-				</div>
-			</div>
+			<SelectedProjects />
 		</section>
 	)
 }

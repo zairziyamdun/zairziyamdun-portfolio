@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import {
+	Geologica,
 	IBM_Plex_Mono,
 	Onest,
 	Sofia_Sans_Extra_Condensed
@@ -25,6 +26,14 @@ const onest = Onest({
 const sofiaCondensed = Sofia_Sans_Extra_Condensed({
 	subsets: ['latin', 'cyrillic', 'cyrillic-ext'],
 	variable: '--font-sofia-condensed',
+	display: 'swap'
+})
+
+// Широкий гротеск для имени на обложке: ось SHRP даёт клиновидные окончания, а казахские буквы есть все.
+const geologica = Geologica({
+	subsets: ['latin', 'cyrillic', 'cyrillic-ext'],
+	axes: ['SHRP'],
+	variable: '--font-geologica',
 	display: 'swap'
 })
 
@@ -65,7 +74,12 @@ export default async function LocaleLayout({
 			lang={locale}
 			// Next отключает плавную прокрутку на время смены маршрута: кейс открывается сверху, без проезда.
 			data-scroll-behavior="smooth"
-			className={cn(onest.variable, sofiaCondensed.variable, plexMono.variable)}
+			className={cn(
+				onest.variable,
+				sofiaCondensed.variable,
+				geologica.variable,
+				plexMono.variable
+			)}
 			suppressHydrationWarning
 		>
 			<head>

@@ -171,26 +171,30 @@
 		"name": "Zair Ziyamdun",
 		"firstName": "Zair",
 		"lastName": "Ziyamdun",
-		"label": "Fullstack Developer · React / Next.js / NestJS",
-		"statement": "<l>I build web products</l><l>end to end — from the</l><l><accent>database to the UI.</accent></l>",
-		"sub": "TypeScript, React / Next.js, NestJS and PostgreSQL. Built the AKYL platform from scratch, solo; in a team of ~15 developers, shipped 2FA, real-time updates and data migrations in the Opkit CRM.",
+		"label": "Fullstack developer",
 		"footnote": "Open to full-time roles: Almaty — on-site, hybrid or remote.",
 		"location": "Almaty, KZ",
 		"timezone": "UTC+5",
 		"portrait": "Portrait of Zair Ziyamdun",
-		"layers": {
-			"title": "Product layers",
-			"interface": "Interface",
-			"api": "API",
-			"data": "Data"
+		"pitch": "I take a feature from the database to the interface and ship it to production.",
+		"stack": "Core stack",
+		"proofs": {
+			"title": "What backs it up",
+			"solo": "Built a 59-page platform solo",
+			"team": "Shipped features in a team of ~15",
+			"tests": "110+ tests on 2FA sign-in"
+		},
+		"selected": {
+			"title": "Selected projects",
+			"prev": "Previous project",
+			"next": "Next project",
+			"items": {
+				"opkit": "CRM for agencies and service companies",
+				"akyl": "Residential building management platform",
+				"znlab": "Website and admin for a dev studio",
+				"cofelier": "Coffee shop website and order panel"
+			}
 		}
-	},
-	"proof": {
-		"title": "In short",
-		"months": "months of commercial development",
-		"products": "commercial products — solo and in a team",
-		"solo": "pages and 34 API routes in a platform I built solo",
-		"landscape": "Black-and-white landscape: snowy mountain peaks in the clouds"
 	},
 	"work": {
 		"title": "<l>More</l><l>projects</l>",

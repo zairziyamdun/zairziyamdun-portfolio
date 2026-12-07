@@ -124,6 +124,8 @@
 	--font-display:
 		var(--font-sofia-condensed), "Arial Narrow", ui-sans-serif, sans-serif;
 	--font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+	--font-wide:
+		var(--font-geologica), var(--font-onest), ui-sans-serif, sans-serif;
 	--font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
 	--text-label: 0.75rem;
@@ -176,6 +178,16 @@
 	text-transform: uppercase;
 	line-height: 0.86;
 	letter-spacing: -0.01em;
+}
+
+/* Имя на обложке: широкий гротеск с острыми окончаниями (D-23). */
+@utility wide-type {
+	font-family: var(--font-wide);
+	font-weight: 800;
+	font-variation-settings: "SHRP" 100;
+	text-transform: uppercase;
+	line-height: 0.92;
+	letter-spacing: -0.035em;
 }
 
 /* Строка крупного заголовка: запас по вертикали, чтобы не резать выносные элементы. */
