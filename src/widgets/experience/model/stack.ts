@@ -1,4 +1,4 @@
-/** Стек по слоям продукта — то, с чем работал в коммерческих проектах; подписи групп в `experience.stack`. */
+/** Стек по слоям продукта — из раздела «Навыки» резюме; подписи групп в `experience.stack`. */
 export const stack = [
 	{
 		key: 'interface',
@@ -9,20 +9,38 @@ export const stack = [
 			'Tailwind CSS',
 			'Zustand',
 			'TanStack Query',
+			'TipTap',
 			'GSAP',
-			'Framer Motion'
+			'Three.js / R3F'
 		]
 	},
 	{
 		key: 'server',
-		items: ['NestJS', 'Express', 'Node.js', 'REST', 'WebSocket', 'OpenAPI']
+		items: ['NestJS', 'Express', 'Node.js', 'REST', 'Socket.IO', 'OpenAPI']
 	},
 	{
 		key: 'data',
-		items: ['PostgreSQL', 'Prisma', 'Supabase', 'Redis']
+		items: [
+			'PostgreSQL',
+			'Prisma',
+			'Supabase',
+			'Redis',
+			'MongoDB',
+			'MinIO / S3'
+		]
 	},
 	{
 		key: 'tools',
-		items: ['Docker', 'Git', 'Vitest', 'Three.js', 'Blender']
+		items: [
+			'Docker',
+			'Git',
+			'GitHub Actions',
+			'GitLab CI',
+			'Caddy',
+			'Vitest',
+			'Jest',
+			'Playwright',
+			'Storybook'
+		]
 	}
 ] as const
