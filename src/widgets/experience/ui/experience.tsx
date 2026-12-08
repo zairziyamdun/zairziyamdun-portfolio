@@ -2,11 +2,10 @@ import { useTranslations } from 'next-intl'
 import { jobs } from '@/entities/job/model/jobs'
 import { findProject } from '@/entities/project/model/projects'
 import { Link } from '@/shared/i18n/navigation'
-import { cn } from '@/shared/lib/cn'
 import { formatPeriod } from '@/shared/lib/format-period'
 import { maskLineTags } from '@/shared/ui/mask-lines'
 import { SectionLabel } from '@/shared/ui/section-label'
-import { stack } from '../model/stack'
+import { StackLayers } from './stack-layers'
 
 const ROW =
 	'relative grid gap-3 border-band-border border-b py-7 md:grid-cols-12 md:gap-x-8 lg:py-9'
@@ -146,47 +145,7 @@ export function Experience() {
 					</ol>
 				</div>
 
-				<div className="mt-16 lg:mt-20">
-					<h3 className="display-type text-[clamp(2.5rem,5vw,3.5rem)]">
-						{t('experience.stack.title')}
-					</h3>
-					<div className="mt-6 grid grid-cols-2 border-band-border border-t lg:grid-cols-4">
-						{stack.map(({ key, items }, index) => (
-							<div
-								key={key}
-								data-m="exp-stack-col"
-								className={cn(
-									'relative py-6 pr-4 even:pl-6 lg:px-6 lg:first:pl-0',
-									index > 1 && 'border-band-border border-t lg:border-t-0'
-								)}
-							>
-								{/* Вертикаль между колонками: две на мобильном, четыре на десктопе. */}
-								{index > 0 ? (
-									<span
-										aria-hidden="true"
-										className={cn(
-											'absolute inset-y-0 left-0 w-px bg-band-border',
-											index % 2 === 0 && 'hidden lg:block'
-										)}
-									/>
-								) : null}
-								<p className="label-mono text-band-accent">
-									{t(`experience.stack.${key}`)}
-								</p>
-								<ul className="mt-4 grid gap-1.5">
-									{items.map(item => (
-										<li
-											key={item}
-											className="r-line text-[1.125rem] font-medium lg:text-[1.25rem]"
-										>
-											<span>{item}</span>
-										</li>
-									))}
-								</ul>
-							</div>
-						))}
-					</div>
-				</div>
+				<StackLayers />
 			</div>
 		</section>
 	)

@@ -44,3 +44,13 @@ export const stack = [
 		]
 	}
 ] as const
+
+/** Основной стек — тот же, что на обложке: им сделана большая часть работы. */
+export const CORE: ReadonlySet<string> = new Set([
+	'React',
+	'Next.js',
+	'TypeScript',
+	'NestJS',
+	'PostgreSQL',
+	'Redis'
+])

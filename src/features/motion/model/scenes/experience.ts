@@ -1,11 +1,12 @@
-import { enterBatch, maskIn, onEnter, pick } from '../primitives'
-import { EASE } from '../tokens'
+import { maskIn, onEnter, pick } from '../primitives'
+import { DUR, EASE, NUDGE, STAGGER } from '../tokens'
 import type { Scene } from '../types'
 
 /**
  * Путь и стек — Engineering Timeline: линия опыта заполняется скроллом, и её
  * конец всегда на одной высоте экрана с тем, что читается сейчас; названия
- * компаний поднимаются из-под масок; колонки стека раскрываются целиком.
+ * компаний поднимаются из-под масок; слои стека собираются по очереди:
+ * линия слоя, номер, подпись, модули сеткой.
  */
 export const experienceScene: Scene = (root, env) => {
 	const { gsap, desktop } = env
@@ -34,10 +35,30 @@ export const experienceScene: Scene = (root, env) => {
 			maskIn(tl, pick(row, 'exp-company'))
 		})
 
-	enterBatch(
-		env,
-		pick(root, 'exp-stack-col'),
-		{ clipPath: 'inset(0% 0% 100% 0%)' },
-		{ clipPath: 'inset(0% 0% 0% 0%)', clearProps: 'clipPath' }
-	)
+	for (const layer of pick(root, 'stack-layer'))
+		onEnter(env, layer, tl => {
+			tl.from(
+				pick(layer, 'stack-rule'),
+				{ scaleX: 0, duration: DUR.type, ease: EASE.strong },
+				0
+			)
+			maskIn(tl, pick(layer, 'stack-index'), 0.1)
+			tl.from(
+				pick(layer, 'stack-meta'),
+				{ x: -NUDGE, autoAlpha: 0, duration: DUR.small, ease: EASE.out },
+				0.25
+			)
+			// Модули встают на место слева направо и сверху вниз — как монтаж панели.
+			tl.from(
+				pick(layer, 'stack-cell'),
+				{
+					clipPath: 'inset(0% 100% 0% 0%)',
+					duration: DUR.small,
+					ease: EASE.out,
+					stagger: { each: STAGGER.tight, grid: 'auto', from: 'start' },
+					clearProps: 'clipPath'
+				},
+				0.3
+			)
+		})
 }
