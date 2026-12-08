@@ -1,9 +1,7 @@
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { HeroFootnote } from './hero-footnote'
-
-// Координаты Алматы — декоративная подпись к городу, сам город назван текстом.
-const COORDS = ['43.2389° N', '76.8897° E'] as const
+import { HeroLinks } from './hero-links'
 
 /** Перекрестье разметки: декоративная метка поля, как на чертёжном листе. */
 function Crosshair({ className }: { className: string }) {
@@ -64,17 +62,10 @@ export function HeroVisual() {
 				className="absolute inset-y-0 left-0 hidden w-1/5 bg-gradient-to-r from-band to-transparent lg:block"
 			/>
 			<HeroFootnote className="absolute hidden lg:bottom-[26%] lg:-left-4 lg:block" />
-			<p
-				aria-hidden="true"
-				className="label-mono absolute right-4 bottom-6 hidden items-center gap-4 text-[0.6875rem] leading-relaxed text-band-muted sm:right-8 sm:flex lg:right-10 lg:bottom-10"
-			>
-				<Crosshair className="relative block size-6" />
-				<span className="grid">
-					{COORDS.map(line => (
-						<span key={line}>{line}</span>
-					))}
-				</span>
-			</p>
+			<div className="absolute right-10 bottom-10 hidden items-center gap-4 lg:flex">
+				<Crosshair className="relative block size-6 text-band-muted" />
+				<HeroLinks className="flex-col gap-y-1" />
+			</div>
 		</div>
 	)
 }

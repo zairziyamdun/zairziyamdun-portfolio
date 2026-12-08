@@ -133,3 +133,16 @@ test('кнопка «Все проекты» открывает страницу
 		works.length
 	)
 })
+
+test('обложка ведёт на GitHub, LinkedIn и резюме', async ({ page }) => {
+	await page.goto('/ru')
+	const links = page.getByRole('list', { name: ru.hero.links }).last()
+	for (const href of [site.github, site.linkedin, site.cvUrl])
+		await expect(links.locator(`a[href="${href}"]`)).toHaveAttribute(
+			'target',
+			'_blank'
+		)
+	const pdf = await page.request.get(site.cvUrl)
+	expect(pdf.status()).toBe(200)
+	expect(pdf.headers()['content-type']).toContain('application/pdf')
+})
