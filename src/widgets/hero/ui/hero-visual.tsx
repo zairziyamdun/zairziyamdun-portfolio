@@ -64,7 +64,7 @@ export function HeroVisual() {
 			<HeroFootnote className="absolute hidden lg:bottom-[26%] lg:-left-4 lg:block" />
 			<div className="absolute right-10 bottom-10 hidden items-center gap-4 lg:flex">
 				<Crosshair className="relative block size-6 text-band-muted" />
-				<HeroLinks className="flex-col gap-y-1" />
+				<HeroLinks className="flex-col gap-y-2 border border-band-border bg-band/85 p-3" />
 			</div>
 		</div>
 	)
