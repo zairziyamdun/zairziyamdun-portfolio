@@ -185,7 +185,7 @@
 			"tests": "110+ tests on 2FA sign-in"
 		},
 		"selected": {
-			"title": "Selected projects",
+			"title": "Projects",
 			"prev": "Previous project",
 			"next": "Next project",
 			"items": {
@@ -212,14 +212,37 @@
 			"cofelier": {
 				"type": "Website and staff panel for a coffee shop with its own roastery",
 				"note": "Personal project: menu and pre-orders for guests, a live WebSocket order board for baristas and staff roles. Next.js and NestJS."
+			},
+			"opkit": {
+				"type": "CRM for agencies and service companies",
+				"note": "In a team of ~15 developers: 2FA (110+ tests), real-time updates for 19 event types, handing over work when an employee leaves, Kanban and calendar."
+			},
+			"circleburo": {
+				"type": "Studio website and CMS",
+				"note": "An interactive React Three Fiber 3D services block configured from the admin, video uploads up to 150 MB via MinIO, an XSS-safe job editor (87 tests)."
+			},
+			"mondiva": {
+				"type": "Online women's clothing store",
+				"note": "Built end to end: a REST API on Express 5 and MongoDB, storefront and admin on Next.js 16, 4 roles, 4-step checkout with delivery options."
+			},
+			"uyghur": {
+				"type": "Multilingual portal: ru, ug, kk",
+				"note": "Next.js and Payload CMS. Set up production myself: Docker, Caddy, auto-deploy with GitHub Actions, database backups and restore."
+			},
+			"znlab": {
+				"type": "Web studio website with admin",
+				"note": "Next.js and NestJS: lead forms with anti-spam (honeypot, rate limit, Turnstile) and Telegram notifications, cache revalidation."
 			}
 		},
 		"figures": {
 			"akyl": "AKYL knowledge library: covers of books on professional apartment building management and the library sections",
 			"minbo": "Minbo home page: upholstered furniture and the headline “Modern upholstered furniture for comfortable living”",
 			"znlab": "ZNLab studio home page: the headline “Websites and apps for business at an exact estimate” on a drawing-sheet grid",
-			"cofelier": "Cofelier home page: the headline “The atelier of your coffee” and a coffee bean on a dark background"
-		}
+			"cofelier": "Cofelier home page: the headline “The atelier of your coffee” and a coffee bean on a dark background",
+			"uyghur": "Uyghur Encyclopedia home page: the heading “Welcome to the website of Professor A. Samsakov” and an old ornamented manuscript"
+		},
+		"all": "All projects",
+		"kindNone": "No public link"
 	},
 	"capabilities": {
 		"title": "<l>What I</l><l>solve</l>",
@@ -327,6 +350,14 @@
 			"api": "The API client is typed from the backend OpenAPI spec: types are generated, not written by hand.",
 			"delivery": "The site's design system and art direction, auto-deploy after a green CI run."
 		},
-		"figure": "ZNLab website home page"
+		"figure": "ZNLab website home page",
+		"section": "Selected projects"
+	},
+	"projectsPage": {
+		"title": "<l>All</l><l>projects</l>",
+		"lead": "Commercial products I worked on and my own projects — from a CRM built in a team to an online store built end to end.",
+		"back": "Home",
+		"metaTitle": "All projects · Zair Ziyamdun",
+		"metaDescription": "Projects by fullstack developer Zair Ziyamdun: CRM, platforms, an online store, company websites and own products."
 	}
 }

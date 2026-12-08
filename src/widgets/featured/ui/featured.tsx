@@ -31,7 +31,7 @@ export function Featured() {
 							index={1}
 							accentClassName="text-band-accent"
 						>
-							{t('nav.work')}
+							{t('featured.section')}
 						</SectionLabel>
 					</h2>
 					<p className="label-mono text-band-muted">{t('featured.label')}</p>

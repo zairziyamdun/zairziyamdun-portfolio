@@ -4,7 +4,12 @@ import { projects } from '@/entities/project/model/projects'
 import { THEME_STORAGE_KEY } from '@/features/theme-switch/model/constants'
 import { useEssential } from './support/experience'
 
-const pages = ['/ru', `/ru/projects/${projects[0].slug}`, '/ru/no-such-page']
+const pages = [
+	'/ru',
+	'/ru/projects',
+	`/ru/projects/${projects[0].slug}`,
+	'/ru/no-such-page'
+]
 const themes = ['light', 'dark'] as const
 
 /** Теги axe, соответствующие цели проекта — WCAG 2.2 AA. */
