@@ -67,8 +67,8 @@
 			"summary": "Sole developer: built the platform from scratch — 59 pages and 34 API routes, a public site, dashboards and an admin panel on Next.js, Express and Supabase."
 		},
 		"gosu": {
-			"role": "QA Intern",
-			"summary": "Manual testing of a React / Next.js app and its REST API."
+			"role": "Fullstack Developer",
+			"summary": "Mondiva, an online women's clothing store. Built it end to end: a REST API on Express 5 and MongoDB, storefront and admin on Next.js 16, JWT sign-in with 4 roles, 4-step checkout, discounts and returns."
 		}
 	},
 	"projects": {
@@ -256,7 +256,7 @@
 	},
 	"experience": {
 		"title": "<l>Path</l><l>and stack</l>",
-		"lead": "From manual testing to products I own end to end.",
+		"lead": "From an online store to products I own end to end.",
 		"current": "present",
 		"education": {
 			"name": "Narxoz University",
@@ -287,7 +287,7 @@
 			},
 			"pride": {
 				"name": "Proud of",
-				"text": "In 16 months — from manual testing to a platform I launched on my own."
+				"text": "In 16 months — from an online store to a platform I launched on my own."
 			},
 			"outside": {
 				"name": "Outside code",
