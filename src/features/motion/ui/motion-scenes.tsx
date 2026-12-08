@@ -26,16 +26,22 @@ export function MotionScenes() {
 			const roots = [
 				...document.querySelectorAll<HTMLElement>('[data-scene]')
 			].filter(root => root.checkVisibility())
+			const cleanups: (() => void)[] = []
 			for (const root of roots) {
 				const scene = scenes[root.dataset.scene ?? '']
 				// Ошибка одной сцены не должна оставить остальные секции без анимации или скрытыми.
 				try {
-					scene?.(root, { gsap, ScrollTrigger, desktop, intro })
+					const cleanup = scene?.(root, { gsap, ScrollTrigger, desktop, intro })
+					if (cleanup) cleanups.push(cleanup)
 				} catch (error) {
 					if (process.env.NODE_ENV !== 'production') console.error(error)
 				}
 			}
 			intro = false
+			// matchMedia вызывает очистку при смене брейкпоинта и при откате вместе с анимациями.
+			return () => {
+				for (const cleanup of cleanups) cleanup()
+			}
 		})
 		// Флаг снимается кадром позже: повторный запуск эффекта (StrictMode) тоже должен увидеть сборку.
 		const release = requestAnimationFrame(() => {

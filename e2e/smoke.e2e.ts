@@ -112,7 +112,7 @@ test('кейс заканчивается переходом к следующе
 	await page.goto(`/ru/projects/${project.slug}`)
 	await page
 		.getByRole('navigation', { name: ru.case.next })
-		.getByRole('link')
+		.getByRole('link', { name: next.name })
 		.click()
 	await expect(page).toHaveURL(`/ru/projects/${next.slug}`)
 	await expect(
@@ -120,15 +120,34 @@ test('кейс заканчивается переходом к следующе
 	).toBeVisible()
 })
 
+test('«Проекты» в шапке и все входы «Все проекты» ведут в каталог', async ({
+	page
+}) => {
+	await page.goto('/ru')
+	await expect(
+		page
+			.getByRole('navigation', { name: ru.shell.mainNav })
+			.getByRole('link', { name: ru.nav.work })
+	).toHaveAttribute('href', '/ru/projects')
+	// Выход в каталог есть и в ленте обложки, и под плитками.
+	const entries = page.getByRole('link', { name: ru.work.all })
+	await expect(entries).toHaveCount(2)
+	for (const entry of await entries.all())
+		await expect(entry).toHaveAttribute('href', '/ru/projects')
+})
+
 test('кнопка «Все проекты» открывает страницу со всеми проектами', async ({
 	page
 }) => {
 	await page.goto('/ru')
-	await page.getByRole('link', { name: ru.work.all }).click()
+	await page.getByRole('link', { name: ru.work.all }).last().click()
 	await expect(page).toHaveURL('/ru/projects')
 	await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 	// Проект без публичной ссылки подписан, чтобы клик не удивлял.
-	await expect(page.getByText(ru.work.kindNone, { exact: true })).toBeVisible()
+	// first(): пока карточка согнута сценой каталога, рядом лежат её копии-полосы.
+	await expect(
+		page.getByText(ru.work.kindNone, { exact: true }).first()
+	).toBeVisible()
 	await expect(page.getByRole('heading', { level: 2 })).toHaveCount(
 		works.length
 	)

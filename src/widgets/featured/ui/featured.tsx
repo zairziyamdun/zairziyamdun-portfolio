@@ -1,11 +1,12 @@
 import { useTranslations } from 'next-intl'
+import { showcase } from '@/entities/project/model/showcase'
 import { findWork } from '@/entities/project/model/works'
 import { ProjectVisual } from '@/entities/project/ui/project-visual'
 import { formatPeriod, type Period } from '@/shared/lib/format-period'
 import { ExternalLink } from '@/shared/ui/external-link'
 import { SectionLabel } from '@/shared/ui/section-label'
 
-const SLUG = 'znlab'
+const SLUG = showcase.featured
 const PERIOD: Period = { start: '2026-11', end: null }
 const POINTS = ['pages', 'admin', 'api', 'delivery'] as const
 

@@ -2,12 +2,12 @@ import { useTranslations } from 'next-intl'
 import { ViewTransition } from 'react'
 import type { Project } from '@/entities/project/model/projects'
 import { ProjectVisual } from '@/entities/project/ui/project-visual'
-import { site } from '@/shared/config/site'
 import { Link } from '@/shared/i18n/navigation'
+import { DiscussCta } from '@/widgets/discuss-cta/ui/discuss-cta'
 
 /**
  * Конец кейса — не тупик: следующий кейс постерным кеглем (название и кадр
- * переезжают в его шапку) и прямой призыв обсудить похожую задачу.
+ * переезжают в его шапку), выход в каталог и прямой призыв обсудить задачу.
  */
 export function CaseNext({ next }: { next: Project }) {
 	const t = useTranslations()
@@ -58,34 +58,15 @@ export function CaseNext({ next }: { next: Project }) {
 						</ViewTransition>
 					</span>
 				</Link>
+				<Link
+					href="/projects"
+					className="label-mono mt-10 inline-flex min-h-6 items-center gap-3 text-fg-muted hover:text-fg pointer-coarse:min-h-11"
+				>
+					{t('work.all')}
+					<span aria-hidden="true">→</span>
+				</Link>
 			</nav>
-			<aside className="bg-crimson px-4 py-12 text-crimson-fg sm:px-8 lg:px-10 lg:py-16">
-				<div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-10">
-					<div className="lg:col-span-7">
-						<p className="display-type text-[clamp(2.75rem,6vw,4.5rem)] leading-[0.9]">
-							{t('case.discussTitle')}
-						</p>
-						<p className="mt-4 max-w-[44ch] text-[1.0625rem]">
-							{t('case.discussText')}
-						</p>
-					</div>
-					<div className="flex flex-wrap items-center gap-x-6 gap-y-4 lg:col-span-5 lg:justify-end">
-						<a
-							href={`mailto:${site.email}`}
-							className="group flex h-13 items-center gap-4 bg-crimson-fg px-6 font-medium text-[0.875rem] text-crimson uppercase tracking-wide transition-[background-color,color,scale] duration-(--dur-fast) hover:bg-band hover:text-band-fg active:scale-[0.97]"
-						>
-							{t('actions.write')}
-							<span aria-hidden="true">↗</span>
-						</a>
-						<Link
-							href={{ pathname: '/', hash: 'contact' }}
-							className="u-link flex min-h-11 items-center font-medium text-[0.875rem] uppercase tracking-wide"
-						>
-							{t('nav.contact')}
-						</Link>
-					</div>
-				</div>
-			</aside>
+			<DiscussCta />
 		</>
 	)
 }

@@ -1,6 +1,7 @@
 import type { Scene } from '../types'
 import { aboutScene } from './about'
 import { capabilitiesScene } from './capabilities'
+import { catalogScene } from './catalog'
 import { contactScene } from './contact'
 import { experienceScene } from './experience'
 import { featuredScene } from './featured'
@@ -13,6 +14,7 @@ export const scenes: Record<string, Scene> = {
 	featured: featuredScene,
 	work: workScene,
 	capabilities: capabilitiesScene,
+	catalog: catalogScene,
 	experience: experienceScene,
 	about: aboutScene,
 	contact: contactScene

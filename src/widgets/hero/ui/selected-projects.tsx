@@ -1,17 +1,13 @@
 import { useTranslations } from 'next-intl'
-import { findWork, type WorkSlug } from '@/entities/project/model/works'
+import { showcase } from '@/entities/project/model/showcase'
+import { findWork } from '@/entities/project/model/works'
+import { ProjectLink } from '@/entities/project/ui/project-link'
 import { ProjectVisual } from '@/entities/project/ui/project-visual'
 import { Link } from '@/shared/i18n/navigation'
 import { cn } from '@/shared/lib/cn'
 import { CarouselControls } from './carousel-controls'
 
-// Сначала кейсы с подробным разбором, затем живые сайты.
-const SELECTED = [
-	'opkit',
-	'akyl',
-	'znlab',
-	'cofelier'
-] as const satisfies readonly WorkSlug[]
+const SELECTED = showcase.hero
 
 const TRACK_ID = 'hero-projects'
 
@@ -25,7 +21,8 @@ function ProjectCard({ slug }: { slug: (typeof SELECTED)[number] }) {
 	const body = (
 		<>
 			<span className="flex min-w-0 flex-1 flex-col justify-center gap-2 p-4 sm:p-5">
-				<span className="font-bold text-[1.375rem] leading-none tracking-tight">
+				{/* Длинное имя обрезается: кадр справа держит карточкам одну ширину. */}
+				<span className="truncate font-bold text-[1.375rem] leading-tight tracking-tight">
 					{work.name}
 				</span>
 				<span className="text-[0.75rem] leading-snug text-band-muted">
@@ -52,22 +49,41 @@ function ProjectCard({ slug }: { slug: (typeof SELECTED)[number] }) {
 		</>
 	)
 
-	return work.caseSlug ? (
+	return (
+		<ProjectLink
+			work={work}
+			arrow={false}
+			className={cardClass}
+		>
+			{body}
+		</ProjectLink>
+	)
+}
+
+/** Последняя карточка ленты — выход в каталог: до неё естественно долистать. */
+function AllProjectsCard() {
+	const t = useTranslations('hero.selected')
+
+	return (
 		<Link
-			href={`/projects/${work.caseSlug}`}
-			className={cardClass}
+			href="/projects"
+			className={cn(
+				cardClass,
+				'flex-col justify-between bg-crimson p-4 text-crimson-fg hover:bg-band-fg hover:text-band sm:p-5'
+			)}
 		>
-			{body}
+			<span className="label-mono flex justify-end">
+				<span
+					aria-hidden="true"
+					className="transition-transform duration-(--dur-micro) ease-(--ease-responsive) group-hover:translate-x-0.5"
+				>
+					→
+				</span>
+			</span>
+			<span className="font-bold text-[1.375rem] leading-none tracking-tight">
+				{t('all')}
+			</span>
 		</Link>
-	) : (
-		<a
-			href={work.url}
-			target="_blank"
-			rel="noreferrer"
-			className={cardClass}
-		>
-			{body}
-		</a>
 	)
 }
 
@@ -103,10 +119,16 @@ export function SelectedProjects() {
 						<ProjectCard slug={slug} />
 					</li>
 				))}
+				<li
+					data-m="hero-card"
+					className="w-[85%] shrink-0 snap-start sm:w-[22rem] lg:w-[min(24rem,calc(50%-0.5rem))]"
+				>
+					<AllProjectsCard />
+				</li>
 			</ul>
 			<CarouselControls
 				trackId={TRACK_ID}
-				count={SELECTED.length}
+				count={SELECTED.length + 1}
 				prevLabel={t('prev')}
 				nextLabel={t('next')}
 			/>

@@ -191,9 +191,10 @@
 			"items": {
 				"opkit": "CRM for agencies and service companies",
 				"akyl": "Residential building management platform",
-				"znlab": "Website and admin for a dev studio",
-				"cofelier": "Coffee shop website and order panel"
-			}
+				"circleburo": "Studio website and CMS",
+				"uyghur": "Multilingual portal: ru, ug, kk"
+			},
+			"all": "All projects"
 		},
 		"links": "Profiles and resume"
 	},

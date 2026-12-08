@@ -1,30 +1,28 @@
 import { useTranslations } from 'next-intl'
 import { ViewTransition } from 'react'
-import { findWork, type WorkSlug } from '@/entities/project/model/works'
+import { showcase } from '@/entities/project/model/showcase'
+import { findWork } from '@/entities/project/model/works'
+import { ProjectLink } from '@/entities/project/ui/project-link'
 import { ProjectVisual } from '@/entities/project/ui/project-visual'
 import { Link } from '@/shared/i18n/navigation'
 import { cn } from '@/shared/lib/cn'
-import { ExternalLink } from '@/shared/ui/external-link'
 import { maskLineTags } from '@/shared/ui/mask-lines'
 
-// Разный размер и цвет плиток — иерархия: кейс крупнее и на красном, внешний сайт — на тёмном.
-const TILES = [
+// Разный размер и цвет плиток — иерархия по месту в `showcase.grid`: первая крупнее и на красном.
+const TILE_STYLES = [
 	{
-		slug: 'cofelier',
 		tone: 'bg-crimson text-crimson-fg',
 		lines: 'text-crimson-fg/70',
 		fill: 'fill-band',
 		span: 'lg:col-span-7'
 	},
 	{
-		slug: 'minbo',
 		tone: 'bg-band text-band-fg dark:outline dark:outline-band-border',
 		lines: 'text-band-muted',
 		fill: 'fill-crimson',
 		span: 'lg:col-span-5 lg:mt-28'
 	}
 ] as const satisfies readonly {
-	slug: Exclude<WorkSlug, 'znlab'>
 	tone: string
 	lines: string
 	fill: string
@@ -79,7 +77,8 @@ export function WorkSection() {
 				data-m="work-stage"
 				className="mt-12 grid gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-12 lg:gap-10"
 			>
-				{TILES.map(({ slug, tone, lines, fill, span }, index) => {
+				{showcase.grid.map((slug, index) => {
+					const { tone, lines, fill, span } = TILE_STYLES[index]
 					const work = findWork(slug)
 					const isCase = Boolean(work.caseSlug)
 					const name = (
@@ -139,22 +138,13 @@ export function WorkSection() {
 								<div className="mt-auto">
 									<h3 className="r-line">
 										<span>
-											{work.caseSlug ? (
-												<Link
-													href={`/projects/${work.caseSlug}`}
-													className={TITLE}
-												>
-													{name}
-													<SwapArrow glyph="→" />
-												</Link>
-											) : (
-												<ExternalLink
-													href={work.url}
-													className={TITLE}
-												>
-													{name}
-												</ExternalLink>
-											)}
+											<ProjectLink
+												work={work}
+												className={TITLE}
+											>
+												{name}
+												{isCase ? <SwapArrow glyph="→" /> : null}
+											</ProjectLink>
 										</span>
 									</h3>
 									<p className="mt-4 text-[1.0625rem] font-medium leading-snug">
