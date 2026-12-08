@@ -113,3 +113,23 @@ test('смена языка оставляет на той же секции и 
 		.trim()
 	await expect(page.locator('#experience-title:visible')).toHaveText(title)
 })
+
+test('Balanced: карточки каталога после прокрутки распрямлены', async ({
+	page
+}) => {
+	await page.goto('/ru/projects')
+	// Середина пути: часть карточек согнута у нижнего края — ширина страницы не должна расти.
+	await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' }))
+	await page.waitForTimeout(300)
+	const overflow = await page.evaluate(
+		() => document.documentElement.scrollWidth - window.innerWidth
+	)
+	expect(overflow).toBeLessThanOrEqual(0)
+	await scrollThrough(page)
+	await page.waitForTimeout(800)
+	// Согнутая копия видна, только пока карточка у нижнего края; в конце страницы все карточки — настоящие.
+	const sheets = page.locator('[data-m="catalog-sheet"]')
+	await expect(sheets.first()).toBeVisible()
+	for (const sheet of await sheets.all())
+		await expect(sheet).toHaveCSS('opacity', '1')
+})

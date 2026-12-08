@@ -10,5 +10,8 @@ export type MotionEnv = {
 	intro: boolean
 }
 
-/** Сцена строит анимации внутри корня секции; откат делает контекст GSAP. */
-export type Scene = (root: HTMLElement, env: MotionEnv) => void
+/**
+ * Сцена строит анимации внутри корня секции; откат делает контекст GSAP.
+ * Если сцена меняет DOM сама (добавляет узлы), она возвращает очистку.
+ */
+export type Scene = (root: HTMLElement, env: MotionEnv) => void | (() => void)
