@@ -85,8 +85,16 @@
 	animation-iteration-count: 1 !important;
 }
 
-/* Плавная прокрутка к якорям — только когда движение явно включено. */
-[data-motion="on"] {
+/* Обложка ждёт своей сборки (features/motion): скрыто только содержимое, тёмная
+   полоса видна сразу. Без JS атрибута нет, а ранний скрипт снимает его сам. */
+:root[data-motion="on"][data-motion-pending] [data-scene="hero"] > * {
+	visibility: hidden;
+}
+
+/* Плавная прокрутка к якорям — только когда движение явно включено. Пока
+   сцены стартуют, прыжок к якорю из адреса мгновенный: пересчёт ScrollTrigger
+   оборвал бы плавную прокрутку на полпути. */
+[data-motion="on"]:not([data-motion-pending]) {
 	scroll-behavior: smooth;
 }
 
@@ -206,6 +214,18 @@
 
 /* ── Микровзаимодействия (MOTION_SPEC §5) ────────────────────────── */
 
+/* Подтверждение копирования: подпись въезжает снизу за время отклика. */
+.copy-swap {
+	animation: copy-in var(--dur-fast) var(--ease-responsive);
+}
+
+@keyframes copy-in {
+	from {
+		transform: translateY(70%);
+		opacity: 0;
+	}
+}
+
 /* Линия под ссылкой прочерчивается слева и уходит вправо. */
 .u-link {
 	background:
@@ -225,21 +245,151 @@
 	animation-duration: var(--dur-standard);
 }
 
-/* Смена темы: новая тема раскрывается кругом от переключателя, старая стоит под ней. */
+/* Смена темы «ставнями»: новая тема заходит восемью колоннами — чётные сверху,
+   нечётные снизу, навстречу; задержки волны от переключателя ставит
+   theme-transition.ts. Старая тема стоит под ними. Колонна чуть шире 1/8,
+   чтобы между соседними не светились швы. */
+@property --blind-0 {
+	syntax: "<percentage>";
+	inherits: false;
+	initial-value: 0%;
+}
+
+@property --blind-1 {
+	syntax: "<percentage>";
+	inherits: false;
+	initial-value: 0%;
+}
+
+@property --blind-2 {
+	syntax: "<percentage>";
+	inherits: false;
+	initial-value: 0%;
+}
+
+@property --blind-3 {
+	syntax: "<percentage>";
+	inherits: false;
+	initial-value: 0%;
+}
+
+@property --blind-4 {
+	syntax: "<percentage>";
+	inherits: false;
+	initial-value: 0%;
+}
+
+@property --blind-5 {
+	syntax: "<percentage>";
+	inherits: false;
+	initial-value: 0%;
+}
+
+@property --blind-6 {
+	syntax: "<percentage>";
+	inherits: false;
+	initial-value: 0%;
+}
+
+@property --blind-7 {
+	syntax: "<percentage>";
+	inherits: false;
+	initial-value: 0%;
+}
+
 :root[data-theme-switch]::view-transition-old(root) {
 	animation: none;
 }
 
 :root[data-theme-switch]::view-transition-new(root) {
-	animation: theme-wipe var(--dur-editorial) var(--ease-expressive);
+	mask-image:
+		linear-gradient(#000 0 0), linear-gradient(#000 0 0),
+		linear-gradient(#000 0 0), linear-gradient(#000 0 0),
+		linear-gradient(#000 0 0), linear-gradient(#000 0 0),
+		linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+	mask-repeat: no-repeat;
+	mask-size:
+		12.6% var(--blind-0),
+		12.6% var(--blind-1),
+		12.6% var(--blind-2),
+		12.6% var(--blind-3),
+		12.6% var(--blind-4),
+		12.6% var(--blind-5),
+		12.6% var(--blind-6),
+		12.6% var(--blind-7);
+	mask-position:
+		0.0% 0%,
+		14.286% 100%,
+		28.571% 0%,
+		42.857% 100%,
+		57.143% 0%,
+		71.429% 100%,
+		85.714% 0%,
+		100.0% 100%;
+	animation:
+		blind-0 var(--dur-expressive) var(--ease-expressive)
+		var(--blind-delay-0, 0ms) both,
+		blind-1 var(--dur-expressive) var(--ease-expressive)
+		var(--blind-delay-1, 0ms) both,
+		blind-2 var(--dur-expressive) var(--ease-expressive)
+		var(--blind-delay-2, 0ms) both,
+		blind-3 var(--dur-expressive) var(--ease-expressive)
+		var(--blind-delay-3, 0ms) both,
+		blind-4 var(--dur-expressive) var(--ease-expressive)
+		var(--blind-delay-4, 0ms) both,
+		blind-5 var(--dur-expressive) var(--ease-expressive)
+		var(--blind-delay-5, 0ms) both,
+		blind-6 var(--dur-expressive) var(--ease-expressive)
+		var(--blind-delay-6, 0ms) both,
+		blind-7 var(--dur-expressive) var(--ease-expressive)
+		var(--blind-delay-7, 0ms) both;
 }
 
-@keyframes theme-wipe {
-	from {
-		clip-path: circle(0 at var(--theme-x) var(--theme-y));
-	}
+@keyframes blind-0 {
 	to {
-		clip-path: circle(var(--theme-r) at var(--theme-x) var(--theme-y));
+		--blind-0: 100%;
+	}
+}
+
+@keyframes blind-1 {
+	to {
+		--blind-1: 100%;
+	}
+}
+
+@keyframes blind-2 {
+	to {
+		--blind-2: 100%;
+	}
+}
+
+@keyframes blind-3 {
+	to {
+		--blind-3: 100%;
+	}
+}
+
+@keyframes blind-4 {
+	to {
+		--blind-4: 100%;
+	}
+}
+
+@keyframes blind-5 {
+	to {
+		--blind-5: 100%;
+	}
+}
+
+@keyframes blind-6 {
+	to {
+		--blind-6: 100%;
+	}
+}
+
+@keyframes blind-7 {
+	to {
+		--blind-7: 100%;
 	}
 }
 

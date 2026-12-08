@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl'
 import { site } from '@/shared/config/site'
 import { Link } from '@/shared/i18n/navigation'
+import { cn } from '@/shared/lib/cn'
 import { LayersIcon, ShieldIcon, TeamIcon } from '@/shared/ui/icons'
 import { HeroFootnote } from './hero-footnote'
 import { HeroLinks } from './hero-links'
@@ -23,6 +24,9 @@ const PROOFS = [
 	{ key: 'tests', Icon: ShieldIcon }
 ] as const
 
+const NAME_LINE =
+	'-my-[0.06em] block overflow-hidden py-[0.06em] text-[min(15vw,7.5rem)] lg:text-[min(7.6vw,7.5rem)]'
+
 /**
  * Обложка — тёмная полоса в обеих темах: имя, обещание результата, три
  * доказательства, два действия и лента избранных проектов внизу.
@@ -34,11 +38,15 @@ export function Hero() {
 		<section
 			id="top"
 			aria-labelledby="hero-title"
+			data-scene="hero"
 			className="relative overflow-hidden bg-band text-band-fg"
 		>
 			<div className="relative grid lg:min-h-[clamp(34rem,calc(100svh-var(--topbar-h)-9rem),44rem)] lg:grid-cols-[54fr_46fr]">
 				<div className="relative z-10 flex flex-col px-4 pt-8 pb-10 sm:px-8 lg:px-10 lg:pt-10 lg:pb-12">
-					<p className="flex items-center gap-4 label-mono text-[0.8125rem] tracking-[0.14em]">
+					<p
+						data-m="hero-group"
+						className="flex items-center gap-4 label-mono text-[0.8125rem] tracking-[0.14em]"
+					>
 						<span
 							aria-hidden="true"
 							className="size-2 shrink-0 bg-band-accent"
@@ -54,21 +62,35 @@ export function Hero() {
 							id="hero-title"
 							className="wide-type"
 						>
-							<span className="block text-[min(15vw,7.5rem)] lg:text-[min(7.6vw,7.5rem)]">
-								{t('hero.firstName')}
-							</span>
-							<span className="flex items-start text-[min(15vw,7.5rem)] text-band-accent lg:text-[min(7.6vw,7.5rem)]">
-								{t('hero.lastName')}
-								{/* Звёздочка — сноска: её текст в рамке «Открыт к full-time». */}
+							{/* Строка — маска: при сборке обложки имя поднимается из-под её границы. */}
+							<span className={NAME_LINE}>
 								<span
-									aria-hidden="true"
-									className="ml-1 text-[0.5em] leading-none"
+									data-m="hero-line"
+									className="block"
 								>
-									*
+									{t('hero.firstName')}
+								</span>
+							</span>
+							<span className={cn(NAME_LINE, 'text-band-accent')}>
+								<span
+									data-m="hero-line"
+									className="flex items-start"
+								>
+									{t('hero.lastName')}
+									{/* Звёздочка — сноска: её текст в рамке «Открыт к full-time». */}
+									<span
+										aria-hidden="true"
+										className="ml-1 text-[0.5em] leading-none"
+									>
+										*
+									</span>
 								</span>
 							</span>
 						</h1>
-						<div className="relative mt-1 hidden shrink-0 pl-4 sm:block">
+						<div
+							data-m="hero-group"
+							className="relative mt-1 hidden shrink-0 pl-4 sm:block"
+						>
 							<span
 								aria-hidden="true"
 								className="absolute inset-y-0 left-0 w-px bg-band-border"
@@ -81,11 +103,17 @@ export function Hero() {
 							</ul>
 						</div>
 					</div>
-					<p className="mt-6 max-w-[26ch] text-balance font-medium text-[clamp(1.25rem,1.9vw,1.625rem)] leading-snug lg:mt-8">
+					<p
+						data-m="hero-group"
+						className="mt-6 max-w-[26ch] text-balance font-medium text-[clamp(1.25rem,1.9vw,1.625rem)] leading-snug lg:mt-8"
+					>
 						{t('hero.pitch')}
 					</p>
 					<h2 className="sr-only">{t('hero.proofs.title')}</h2>
-					<ul className="mt-6 grid gap-3 sm:grid-cols-3 sm:gap-4">
+					<ul
+						data-m="hero-group"
+						className="mt-6 grid gap-3 sm:grid-cols-3 sm:gap-4"
+					>
 						{PROOFS.map(({ key, Icon }) => (
 							<li
 								key={key}
@@ -98,7 +126,10 @@ export function Hero() {
 							</li>
 						))}
 					</ul>
-					<div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 lg:mt-auto lg:pt-8">
+					<div
+						data-m="hero-group"
+						className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 lg:mt-auto lg:pt-8"
+					>
 						<Link
 							href={{ pathname: '/', hash: 'work' }}
 							className="group flex h-13 items-center gap-4 bg-band-fg px-7 font-semibold text-[0.8125rem] text-band uppercase tracking-wide transition-[background-color,color,scale] duration-(--dur-fast) hover:bg-crimson hover:text-crimson-fg active:scale-[0.97]"
@@ -120,8 +151,14 @@ export function Hero() {
 						</a>
 					</div>
 					{/* На узком экране сноска стоит в тексте, чтобы не закрывать портрет. */}
-					<HeroFootnote className="mt-8 lg:hidden" />
-					<HeroLinks className="mt-6 lg:hidden" />
+					<HeroFootnote
+						motion="hero-group"
+						className="mt-8 lg:hidden"
+					/>
+					<HeroLinks
+						motion="hero-group"
+						className="mt-6 lg:hidden"
+					/>
 				</div>
 				<HeroVisual />
 			</div>

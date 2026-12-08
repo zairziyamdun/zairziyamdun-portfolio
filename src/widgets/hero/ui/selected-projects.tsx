@@ -77,7 +77,10 @@ export function SelectedProjects() {
 
 	return (
 		<div className="relative grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-4 border-band-border border-t px-4 py-6 sm:px-8 lg:grid-cols-[11rem_minmax(0,1fr)_auto] lg:px-10">
-			<h2 className="label-mono flex items-center gap-4 text-[0.75rem] leading-relaxed">
+			<h2
+				data-m="hero-meta"
+				className="label-mono flex items-center gap-4 text-[0.75rem] leading-relaxed"
+			>
 				<span className="max-w-[12ch]">{t('title')}</span>
 				<span
 					aria-hidden="true"
@@ -94,6 +97,7 @@ export function SelectedProjects() {
 				{SELECTED.map(slug => (
 					<li
 						key={slug}
+						data-m="hero-card"
 						className="w-[85%] shrink-0 snap-start sm:w-[22rem] lg:w-[min(24rem,calc(50%-0.5rem))]"
 					>
 						<ProjectCard slug={slug} />

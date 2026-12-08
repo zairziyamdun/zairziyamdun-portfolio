@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl'
 import { SectionNav } from '@/features/section-nav/ui/section-nav'
 import { Link } from '@/shared/i18n/navigation'
 import { Breadcrumbs } from './breadcrumbs'
+import { HeaderShell } from './header-shell'
 import { MobileNav } from './mobile-nav'
 import { PrefsMenu } from './prefs-menu'
 
@@ -13,7 +14,7 @@ export function SiteHeader() {
 	const t = useTranslations()
 
 	return (
-		<header className="sticky top-0 z-20 flex h-(--topbar-h) items-center gap-3 border-border/60 border-b bg-bg/95 px-4 backdrop-blur-sm sm:px-8 lg:gap-8 lg:px-10">
+		<HeaderShell className="sticky top-0 z-20 flex h-(--topbar-h) items-center gap-3 border-border/60 border-b bg-bg/95 px-4 backdrop-blur-sm sm:px-8 lg:gap-8 lg:px-10">
 			<Link
 				href="/"
 				className="display-type flex min-h-11 items-center text-[2.5rem]"
@@ -50,6 +51,6 @@ export function SiteHeader() {
 				</Link>
 				<MobileNav />
 			</div>
-		</header>
+		</HeaderShell>
 	)
 }

@@ -12,7 +12,14 @@ const BOX =
 	'mr-3 grid size-9 shrink-0 place-items-center border border-band-border bg-band/70 text-band-accent transition-colors duration-(--dur-fast) group-hover:border-band-fg group-hover:bg-band-fg group-hover:text-band'
 
 /** Быстрые ссылки обложки: код, профиль и резюме открываются в новой вкладке. */
-export function HeroLinks({ className }: { className?: string }) {
+export function HeroLinks({
+	className,
+	motion
+}: {
+	className?: string
+	/** Метка для сцены сборки обложки. */
+	motion?: string
+}) {
 	const t = useTranslations()
 	const links = [
 		{ label: 'GitHub', href: site.github, Icon: GitHubIcon },
@@ -22,6 +29,7 @@ export function HeroLinks({ className }: { className?: string }) {
 
 	return (
 		<ul
+			data-m={motion}
 			aria-label={t('hero.links')}
 			className={cn('flex flex-wrap gap-x-6 gap-y-3', className)}
 		>

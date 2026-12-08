@@ -35,11 +35,15 @@ export function Capabilities() {
 		<section
 			id="capabilities"
 			aria-labelledby="capabilities-title"
+			data-scene="capabilities"
 			className="scroll-mt-(--topbar-h) overflow-x-clip px-4 pb-16 sm:px-8 lg:px-10 lg:pb-24"
 		>
 			<div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
 				<div className="lg:col-span-4">
-					<div className="relative text-crimson-fg lg:sticky lg:top-[calc(var(--topbar-h)+1.5rem)]">
+					<div
+						data-m="cap-panel"
+						className="relative text-crimson-fg lg:sticky lg:top-[calc(var(--topbar-h)+1.5rem)]"
+					>
 						<div
 							aria-hidden="true"
 							className="absolute inset-0 bg-crimson"
@@ -77,6 +81,7 @@ export function Capabilities() {
 					{capabilities.map(({ key, tech, proof }, index) => (
 						<li
 							key={key}
+							data-m="cap-row"
 							className="group relative grid gap-3 py-7 md:grid-cols-[3rem_1fr_1fr] md:gap-x-8 lg:py-8"
 						>
 							<span

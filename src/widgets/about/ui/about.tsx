@@ -1,8 +1,8 @@
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 import { maskLineTags } from '@/shared/ui/mask-lines'
-import { Schematic } from '@/shared/ui/schematic'
 import { SectionLabel } from '@/shared/ui/section-label'
+import { EngineeringMorph } from './engineering-morph'
 
 const NOTES = ['focus', 'team', 'pride', 'outside', 'taste', 'next'] as const
 
@@ -12,8 +12,8 @@ const flex = (chunks: ReactNode) => (
 
 /**
  * Обо мне: девиз «просто снаружи — инженерия внутри», затем факты о
- * характере вместо лозунгов и отзыв рекрутера. Слева — архитектурный кадр;
- * пока снимка нет, его место держит линейный чертёж фасада.
+ * характере вместо лозунгов. Слева — чертёж фасада: со скроллом его окно
+ * распадается на модули, собирается в структуру и снова становится окном.
  */
 export function About() {
 	const t = useTranslations()
@@ -22,15 +22,17 @@ export function About() {
 		<section
 			id="about"
 			aria-labelledby="about-title"
+			data-scene="about"
 			className="scroll-mt-(--topbar-h) overflow-x-clip px-4 py-16 sm:px-8 lg:px-10 lg:py-24"
 		>
 			<div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
 				<figure
 					aria-hidden="true"
+					data-m="morph-stage"
 					className="relative overflow-hidden border border-border bg-surface text-fg-muted max-lg:aspect-[16/10] lg:sticky lg:top-[calc(var(--topbar-h)+2rem)] lg:col-span-4 lg:self-start"
 				>
 					<div className="h-full max-lg:-mt-[20%]">
-						<Schematic kind="facade" />
+						<EngineeringMorph />
 					</div>
 				</figure>
 

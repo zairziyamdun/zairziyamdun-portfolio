@@ -60,7 +60,10 @@ export function CarouselControls({
 	}
 
 	return (
-		<div className="flex items-center gap-4 justify-self-end">
+		<div
+			data-m="hero-meta"
+			className="flex items-center gap-4 justify-self-end"
+		>
 			<p
 				aria-hidden="true"
 				className="label-mono text-[0.75rem] text-band-muted"
