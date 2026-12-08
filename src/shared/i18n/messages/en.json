@@ -63,8 +63,8 @@
 			"summary": "Product studio, a team of ~15 developers. Opkit CRM: 2FA, real-time updates, ABAC, Kanban and calendar. Studio website: a React Three Fiber 3D block and CMS. Minbo: 3D models in product cards."
 		},
 		"akyl": {
-			"role": "Fullstack developer, contract",
-			"summary": "Sole developer: built the platform from scratch — 59 pages and 34 API routes, a public site, dashboards and an admin panel on Next.js, Express and Supabase."
+			"role": "Fullstack Developer",
+			"summary": "Lead developer of the platform: about 59 pages and 34 API routes — a public site, dashboards and an admin panel on Next.js, Express and Supabase."
 		},
 		"gosu": {
 			"role": "Fullstack Developer",
@@ -102,8 +102,8 @@
 		},
 		"akyl": {
 			"type": "Apartment building management platform",
-			"role": "Sole developer, contract (Next.js / Express / Supabase)",
-			"summary": "Built the platform from scratch, solo: 59 pages and 34 API routes — a public site, dashboards and an admin panel. AKYL is a platform for managing apartment buildings: analytics tools, an online journal and consulting.",
+			"role": "Lead fullstack developer (Next.js / Express / Supabase)",
+			"summary": "As the lead developer, built about 59 pages and 34 API routes — a public site, dashboards and an admin panel. AKYL is a platform for managing apartment buildings: analytics tools, an online journal and consulting.",
 			"context": "The platform evolved with the business: modules were added and removed, so the architecture had to absorb change without losing stability.",
 			"decisions": {
 				"analytics": {
@@ -180,7 +180,7 @@
 		"stack": "Core stack",
 		"proofs": {
 			"title": "What backs it up",
-			"solo": "Built a 59-page platform solo",
+			"lead": "Lead developer of a 59-page platform",
 			"team": "Shipped features in a team of ~15",
 			"tests": "110+ tests on 2FA sign-in"
 		},
@@ -203,7 +203,7 @@
 		"items": {
 			"akyl": {
 				"type": "Apartment building management platform",
-				"note": "Sole developer: 59 pages and 34 API routes — a public site, dashboards and an admin panel."
+				"note": "Lead developer: about 59 pages and 34 API routes — a public site, dashboards and an admin panel."
 			},
 			"minbo": {
 				"type": "Catalogue site for a furniture manufacturer",
@@ -287,7 +287,7 @@
 			},
 			"pride": {
 				"name": "Proud of",
-				"text": "In 16 months — from an online store to a platform I launched on my own."
+				"text": "In 16 months — from an online store to leading development of a 59-page platform."
 			},
 			"outside": {
 				"name": "Outside code",
