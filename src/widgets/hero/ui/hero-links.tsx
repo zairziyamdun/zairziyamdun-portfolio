@@ -30,6 +30,7 @@ export function HeroLinks({ className }: { className?: string }) {
 					<ExternalLink
 						href={href}
 						className={LINK}
+						arrow={false}
 					>
 						<span className={BOX}>
 							<Icon size={16} />
