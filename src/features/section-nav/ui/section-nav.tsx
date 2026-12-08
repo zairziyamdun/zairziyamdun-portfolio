@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { type SectionKey, sections } from '@/shared/config/site'
+import { type SectionKey, sectionPages, sections } from '@/shared/config/site'
 import { Link } from '@/shared/i18n/navigation'
 import { cn } from '@/shared/lib/cn'
 import { useActiveSection } from '../model/use-active-section'
@@ -28,7 +28,7 @@ export function SectionNav({
 				.map((key, index) => (
 					<li key={key}>
 						<Link
-							href={{ pathname: '/', hash: key }}
+							href={sectionPages[key] ?? { pathname: '/', hash: key }}
 							onClick={onNavigate}
 							aria-current={active === key ? 'location' : undefined}
 							className={cn(

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { type SectionKey, sections } from '@/shared/config/site'
 import { usePathname } from '@/shared/i18n/navigation'
 
-/** Раздел главной в зоне чтения; на hero — ни один, на кейсах — работы. */
+/** Раздел главной в зоне чтения; на hero — ни один, в каталоге и кейсах — работы. */
 export function useActiveSection(): SectionKey | null {
 	const pathname = usePathname()
 	const [visible, setVisible] = useState<SectionKey | null>(null)
@@ -34,6 +34,7 @@ export function useActiveSection(): SectionKey | null {
 	}, [onOverview])
 
 	if (onOverview) return visible
-	if (pathname.startsWith('/projects/')) return 'work'
+	if (pathname === '/projects' || pathname.startsWith('/projects/'))
+		return 'work'
 	return null
 }

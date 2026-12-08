@@ -18,3 +18,8 @@ export const sections = [
 ] as const
 
 export type SectionKey = (typeof sections)[number]
+
+/** Разделы, у которых есть своя страница: навигация ведёт туда, а не к якорю главной. */
+export const sectionPages: Partial<Record<SectionKey, '/projects'>> = {
+	work: '/projects'
+}
