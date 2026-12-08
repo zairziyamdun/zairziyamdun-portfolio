@@ -88,9 +88,10 @@ export function Capabilities() {
 								aria-hidden="true"
 								className="absolute inset-x-0 top-0 h-px bg-border"
 							/>
+							{/* Метка наведения — левее строки, в зазоре колонок: не перечёркивает номер. */}
 							<span
 								aria-hidden="true"
-								className="absolute top-7 left-0 h-8 w-1 origin-top scale-y-0 bg-crimson transition-transform duration-(--dur-ui) ease-(--ease-precision) group-hover:scale-y-100 lg:top-8"
+								className="absolute top-7 -left-3 h-8 w-1 origin-top scale-y-0 bg-crimson transition-transform duration-(--dur-ui) ease-(--ease-precision) group-hover:scale-y-100 lg:top-8 lg:-left-5"
 							/>
 							<span
 								aria-hidden="true"
