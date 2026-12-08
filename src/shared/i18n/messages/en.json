@@ -194,7 +194,8 @@
 				"znlab": "Website and admin for a dev studio",
 				"cofelier": "Coffee shop website and order panel"
 			}
-		}
+		},
+		"links": "Profiles and resume"
 	},
 	"work": {
 		"title": "<l>More</l><l>projects</l>",

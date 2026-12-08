@@ -6,10 +6,13 @@ import { cn } from '@/shared/lib/cn'
 export function ExternalLink({
 	href,
 	className,
+	arrow = true,
 	children
 }: {
 	href: string
 	className?: string
+	/** Без стрелки — когда внешний характер ссылки уже показан значком рядом. */
+	arrow?: boolean
 	children: ReactNode
 }) {
 	const t = useTranslations('actions')
@@ -21,13 +24,17 @@ export function ExternalLink({
 			className={cn('group/ext', className)}
 		>
 			{children}
-			<span aria-hidden="true"> </span>
-			<span
-				aria-hidden="true"
-				className="inline-block transition-transform duration-(--dur-micro) ease-(--ease-responsive) group-hover/ext:translate-x-[0.15em] group-hover/ext:-translate-y-[0.15em]"
-			>
-				↗
-			</span>
+			{arrow ? (
+				<>
+					<span aria-hidden="true"> </span>
+					<span
+						aria-hidden="true"
+						className="inline-block transition-transform duration-(--dur-micro) ease-(--ease-responsive) group-hover/ext:translate-x-[0.15em] group-hover/ext:-translate-y-[0.15em]"
+					>
+						↗
+					</span>
+				</>
+			) : null}
 			<span className="sr-only"> ({t('newTab')})</span>
 		</a>
 	)

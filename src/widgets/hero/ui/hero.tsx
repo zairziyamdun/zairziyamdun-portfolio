@@ -3,6 +3,7 @@ import { site } from '@/shared/config/site'
 import { Link } from '@/shared/i18n/navigation'
 import { LayersIcon, ShieldIcon, TeamIcon } from '@/shared/ui/icons'
 import { HeroFootnote } from './hero-footnote'
+import { HeroLinks } from './hero-links'
 import { HeroVisual } from './hero-visual'
 import { SelectedProjects } from './selected-projects'
 
@@ -110,27 +111,17 @@ export function Hero() {
 								↓
 							</span>
 						</Link>
-						{site.cvUrl ? (
-							<a
-								href={site.cvUrl}
-								download
-								className="u-link flex min-h-11 items-center gap-2 font-semibold text-[0.8125rem] uppercase tracking-wide transition-colors duration-(--dur-micro) hover:text-band-accent"
-							>
-								{t('actions.resume')}
-								<span aria-hidden="true">↓</span>
-							</a>
-						) : (
-							<a
-								href={`mailto:${site.email}`}
-								className="u-link flex min-h-11 items-center gap-2 font-semibold text-[0.8125rem] uppercase tracking-wide transition-colors duration-(--dur-micro) hover:text-band-accent"
-							>
-								{t('actions.write')}
-								<span aria-hidden="true">↗</span>
-							</a>
-						)}
+						<a
+							href={`mailto:${site.email}`}
+							className="u-link flex min-h-11 items-center gap-2 font-semibold text-[0.8125rem] uppercase tracking-wide transition-colors duration-(--dur-micro) hover:text-band-accent"
+						>
+							{t('actions.write')}
+							<span aria-hidden="true">↗</span>
+						</a>
 					</div>
 					{/* На узком экране сноска стоит в тексте, чтобы не закрывать портрет. */}
 					<HeroFootnote className="mt-8 lg:hidden" />
+					<HeroLinks className="mt-6 lg:hidden" />
 				</div>
 				<HeroVisual />
 			</div>

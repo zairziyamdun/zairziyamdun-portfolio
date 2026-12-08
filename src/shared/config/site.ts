@@ -4,8 +4,8 @@ export const site = {
 	telegram: 'https://t.me/zair_zzz',
 	telegramHandle: '@zair_zzz',
 	linkedin: 'https://www.linkedin.com/in/zairziyamdun',
-	/** Публичная версия резюме без телефона и даты рождения. Пока нет — кнопка скрыта. */
-	cvUrl: null as string | null
+	/** Публичная версия резюме: телефон вырезан из PDF, не закрашен. */
+	cvUrl: '/cv/zair-ziyamdun-cv.pdf'
 } as const
 
 /** Разделы главной в порядке страницы: ключ — id якоря и ключ перевода в `nav`. */
