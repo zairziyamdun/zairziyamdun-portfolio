@@ -117,7 +117,7 @@
 - **03 Architecture Explorer** — слои раскрываются при выборе, возможна визуализация пути запроса и ответа.
 - **04 Experience Transformation** — при смене режима 3D переходит в статичную схему, сохраняя смысл.
 
-Хореографии секций нет: главная статична, содержимое видно сразу (решение владельца, [DECISIONS.md D-22](DECISIONS.md)). Движение остаётся только в микровзаимодействиях и переходах — [MOTION_SPEC.md](MOTION_SPEC.md).
+Главная собирается сценами GSAP по концепции Architectural Assembly: три выразительные сцены (Cinematic Reveal, Opposite Assembly, Engineering Morph) чередуются со спокойными секциями ([DECISIONS.md D-24](DECISIONS.md), [MOTION_SPEC.md](MOTION_SPEC.md#сцены-главной--architectural-assembly)). В Essential всё статично.
 
 Токены: instant 80, fast 140, standard 220, layout 350, expressive 550, signature 800 мс. Easing `cubic-bezier(0.22, 1, 0.36, 1)`, для типографики — `cubic-bezier(0.76, 0, 0.24, 1)`. Частые взаимодействия — короткие, редкие значимые — выразительнее.
 
