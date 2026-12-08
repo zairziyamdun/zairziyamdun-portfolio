@@ -10,6 +10,7 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { earlyScript } from '@/features/experience-settings/model/early-script'
 import { ExperienceSync } from '@/features/experience-settings/ui/experience-sync'
+import { LocaleCipher } from '@/features/locale-switch/ui/locale-cipher'
 import { ThemeSync } from '@/features/theme-switch/ui/theme-sync'
 import { routing } from '@/shared/i18n/routing'
 import { cn } from '@/shared/lib/cn'
@@ -96,6 +97,7 @@ export default async function LocaleLayout({
 					</a>
 					<ExperienceSync />
 					<ThemeSync />
+					<LocaleCipher />
 					<SiteHeader />
 					<main
 						id="content"

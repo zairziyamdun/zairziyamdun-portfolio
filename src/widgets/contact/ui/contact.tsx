@@ -38,9 +38,13 @@ export function Contact() {
 		<section
 			id="contact"
 			aria-labelledby="contact-title"
+			data-scene="contact"
 			className="scroll-mt-(--topbar-h) overflow-x-clip"
 		>
-			<div className="relative text-crimson-fg">
+			<div
+				data-m="contact-block"
+				className="relative text-crimson-fg"
+			>
 				<div
 					aria-hidden="true"
 					className="absolute inset-0 bg-crimson"

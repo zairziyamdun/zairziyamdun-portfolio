@@ -2,15 +2,16 @@ import { useTranslations } from 'next-intl'
 import { jobs } from '@/entities/job/model/jobs'
 import { findProject } from '@/entities/project/model/projects'
 import { Link } from '@/shared/i18n/navigation'
-import { cn } from '@/shared/lib/cn'
 import { formatPeriod } from '@/shared/lib/format-period'
 import { maskLineTags } from '@/shared/ui/mask-lines'
 import { SectionLabel } from '@/shared/ui/section-label'
-import { stack } from '../model/stack'
+import { StackLayers } from './stack-layers'
 
 const ROW =
 	'relative grid gap-3 border-band-border border-b py-7 md:grid-cols-12 md:gap-x-8 lg:py-9'
-const COMPANY = 'display-type text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[0.86]'
+// Название — маска: при появлении записи оно поднимается из-под своей границы.
+const COMPANY =
+	'display-type -my-[0.06em] overflow-hidden py-[0.06em] text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[0.86]'
 
 type Entry = {
 	key: string
@@ -24,12 +25,22 @@ type Entry = {
 function Row({ entry, caseLabel }: { entry: Entry; caseLabel: string }) {
 	const project = entry.caseSlug ? findProject(entry.caseSlug) : undefined
 	return (
-		<li className={ROW}>
+		<li
+			data-m="exp-row"
+			className={ROW}
+		>
 			<p className="label-mono pt-2 text-band-muted md:col-span-3">
 				{entry.period}
 			</p>
 			<div className="md:col-span-4">
-				<h3 className={COMPANY}>{entry.company}</h3>
+				<h3 className={COMPANY}>
+					<span
+						data-m="exp-company"
+						className="block"
+					>
+						{entry.company}
+					</span>
+				</h3>
 				<p className="label-mono mt-3 text-band-accent">{entry.role}</p>
 			</div>
 			<div className="md:col-span-5 md:pt-1">
@@ -79,6 +90,7 @@ export function Experience() {
 		<section
 			id="experience"
 			aria-labelledby="experience-title"
+			data-scene="experience"
 			className="relative scroll-mt-(--topbar-h) overflow-x-clip text-band-fg"
 		>
 			<div
@@ -108,10 +120,19 @@ export function Experience() {
 					</p>
 				</div>
 
-				<div className="relative mt-12 border-band-border border-t lg:mt-16 lg:pl-10">
+				<div
+					data-m="exp-track"
+					className="relative mt-12 border-band-border border-t lg:mt-16 lg:pl-10"
+				>
 					<span
 						aria-hidden="true"
 						className="absolute inset-y-0 left-0 hidden w-px bg-band-border lg:block"
+					/>
+					{/* Пройденный путь: линия заполняется до записи, которая сейчас на уровне чтения. */}
+					<span
+						aria-hidden="true"
+						data-m="exp-progress"
+						className="absolute inset-y-0 left-0 hidden w-px origin-top bg-band-accent [transform:scaleY(0)] lg:block"
 					/>
 					<ol>
 						{entries.map(entry => (
@@ -124,46 +145,7 @@ export function Experience() {
 					</ol>
 				</div>
 
-				<div className="mt-16 lg:mt-20">
-					<h3 className="display-type text-[clamp(2.5rem,5vw,3.5rem)]">
-						{t('experience.stack.title')}
-					</h3>
-					<div className="mt-6 grid grid-cols-2 border-band-border border-t lg:grid-cols-4">
-						{stack.map(({ key, items }, index) => (
-							<div
-								key={key}
-								className={cn(
-									'relative py-6 pr-4 even:pl-6 lg:px-6 lg:first:pl-0',
-									index > 1 && 'border-band-border border-t lg:border-t-0'
-								)}
-							>
-								{/* Вертикаль между колонками: две на мобильном, четыре на десктопе. */}
-								{index > 0 ? (
-									<span
-										aria-hidden="true"
-										className={cn(
-											'absolute inset-y-0 left-0 w-px bg-band-border',
-											index % 2 === 0 && 'hidden lg:block'
-										)}
-									/>
-								) : null}
-								<p className="label-mono text-band-accent">
-									{t(`experience.stack.${key}`)}
-								</p>
-								<ul className="mt-4 grid gap-1.5">
-									{items.map(item => (
-										<li
-											key={item}
-											className="r-line text-[1.125rem] font-medium lg:text-[1.25rem]"
-										>
-											<span>{item}</span>
-										</li>
-									))}
-								</ul>
-							</div>
-						))}
-					</div>
-				</div>
+				<StackLayers />
 			</div>
 		</section>
 	)

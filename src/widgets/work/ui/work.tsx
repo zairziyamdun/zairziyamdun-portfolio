@@ -64,6 +64,7 @@ export function WorkSection() {
 	return (
 		<section
 			aria-labelledby="projects-title"
+			data-scene="work"
 			className="overflow-x-clip px-4 py-16 sm:px-8 lg:px-10 lg:py-24"
 		>
 			<div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
@@ -74,7 +75,10 @@ export function WorkSection() {
 					{t.rich('title', maskLineTags())}
 				</h2>
 			</div>
-			<ul className="mt-12 grid gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-12 lg:gap-10">
+			<ul
+				data-m="work-stage"
+				className="mt-12 grid gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-12 lg:gap-10"
+			>
 				{TILES.map(({ slug, tone, lines, fill, span }, index) => {
 					const work = findWork(slug)
 					const isCase = Boolean(work.caseSlug)
@@ -90,6 +94,7 @@ export function WorkSection() {
 					return (
 						<li
 							key={slug}
+							data-m="work-tile"
 							className={cn(
 								'group relative focus-within:outline-2 focus-within:outline-accent focus-within:outline-offset-3',
 								span
@@ -103,29 +108,32 @@ export function WorkSection() {
 									</span>
 								</div>
 								<div className={cn('my-8 overflow-hidden', lines)}>
-									{/* Кадр медленно приближается при наведении — плавная физика изображения. */}
-									<div className="transition-transform duration-(--dur-editorial) ease-(--ease-fluid) group-hover:scale-[1.04]">
-										{work.caseSlug ? (
-											<ViewTransition
-												name={`project-media-${slug}`}
-												share="morph"
-												default="none"
-											>
-												<div>
-													<ProjectVisual
-														slug={slug}
-														accent={fill}
-														sizes={TILE_SIZES}
-													/>
-												</div>
-											</ViewTransition>
-										) : (
-											<ProjectVisual
-												slug={slug}
-												accent={fill}
-												sizes={TILE_SIZES}
-											/>
-										)}
+									{/* Сдвиг кадра при сборке — свой слой: transform наведения остаётся у CSS. */}
+									<div data-m="work-shot">
+										{/* Кадр медленно приближается при наведении — плавная физика изображения. */}
+										<div className="transition-transform duration-(--dur-editorial) ease-(--ease-fluid) group-hover:scale-[1.04]">
+											{work.caseSlug ? (
+												<ViewTransition
+													name={`project-media-${slug}`}
+													share="morph"
+													default="none"
+												>
+													<div>
+														<ProjectVisual
+															slug={slug}
+															accent={fill}
+															sizes={TILE_SIZES}
+														/>
+													</div>
+												</ViewTransition>
+											) : (
+												<ProjectVisual
+													slug={slug}
+													accent={fill}
+													sizes={TILE_SIZES}
+												/>
+											)}
+										</div>
 									</div>
 								</div>
 								<div className="mt-auto">

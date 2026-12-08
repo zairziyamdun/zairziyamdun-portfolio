@@ -22,6 +22,7 @@ export function Featured() {
 		<section
 			id="work"
 			aria-labelledby="work-title"
+			data-scene="featured"
 			className="relative scroll-mt-(--topbar-h) overflow-x-clip bg-band text-band-fg"
 		>
 			<div className="relative px-4 pt-14 pb-16 sm:px-8 lg:px-10 lg:pt-16 lg:pb-20">
@@ -37,7 +38,10 @@ export function Featured() {
 					<p className="label-mono text-band-muted">{t('featured.label')}</p>
 				</div>
 
-				<div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-10">
+				<div
+					data-m="feature-stage"
+					className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-10"
+				>
 					<div className="flex flex-col lg:col-span-5">
 						<p className="label-mono text-band-muted">{t('featured.type')}</p>
 						<h3 className="display-type mt-4 text-[clamp(4.5rem,14vw,10rem)] leading-[0.82]">
@@ -89,7 +93,11 @@ export function Featured() {
 					</div>
 
 					<figure className="lg:sticky lg:top-[calc(var(--topbar-h)+2rem)] lg:col-span-7 lg:col-start-6 lg:self-start lg:pl-6">
-						<div className="border border-band-border">
+						{/* Кадр въезжает из-за правого края, снимок внутри движется отдельно от рамки. */}
+						<div
+							data-m="feature-frame"
+							className="overflow-hidden border border-band-border"
+						>
 							<ProjectVisual
 								slug={SLUG}
 								sizes="(min-width: 64rem) 55vw, 92vw"

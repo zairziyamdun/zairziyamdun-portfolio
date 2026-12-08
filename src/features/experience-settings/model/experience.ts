@@ -3,11 +3,10 @@ import { persist } from 'zustand/middleware'
 import { EXPERIENCE_STORAGE_KEY } from './constants'
 
 /**
- * Анимация на сайте временно выключена целиком (DECISIONS D-22): движение
- * будет возвращаться заново. Пока флаг false, у всех посетителей Essential,
- * а выбор режима в меню скрыт.
+ * Рубильник всей анимации сайта (DECISIONS D-24): при false у всех
+ * посетителей Essential, а выбор режима в меню скрыт.
  */
-export const MOTION_ENABLED = false
+export const MOTION_ENABLED = true
 
 export const MODES = ['essential', 'balanced', 'immersive', 'custom'] as const
 export type Mode = (typeof MODES)[number]

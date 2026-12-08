@@ -290,6 +290,7 @@
 		},
 		"stack": {
 			"title": "Stack",
+			"core": "Core stack",
 			"interface": "Interface",
 			"server": "Server and API",
 			"data": "Data",

@@ -2,11 +2,19 @@ import { useTranslations } from 'next-intl'
 import { cn } from '@/shared/lib/cn'
 
 /** Сноска к звёздочке у имени: формат работы, который ищет рекрутер. */
-export function HeroFootnote({ className }: { className?: string }) {
+export function HeroFootnote({
+	className,
+	motion
+}: {
+	className?: string
+	/** Метка для сцены сборки обложки. */
+	motion?: string
+}) {
 	const t = useTranslations('hero')
 
 	return (
 		<div
+			data-m={motion}
 			className={cn(
 				'max-w-[16rem] border border-band-border bg-band/85 p-4',
 				className

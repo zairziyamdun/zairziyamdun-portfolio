@@ -15,7 +15,7 @@ Experience Engine — режимы Essential / Balanced / Immersive / Custom: у
 | Стили | Tailwind CSS 4, дизайн-токены в `src/app/globals.css` |
 | i18n | next-intl, `kk` в адресе — `/kz` |
 | Состояние | Zustand (только настройки Experience Engine) |
-| Анимация | CSS-микровзаимодействия и View Transitions, без анимации сцен; 3D — Three.js + React Three Fiber, только по запросу режима |
+| Анимация | GSAP + ScrollTrigger (`@gsap/react`) — сцены главной, отдельный чанк только при включённом движении; CSS-микровзаимодействия и View Transitions; 3D — Three.js + React Three Fiber, только по запросу режима |
 | Шрифты | Onest, IBM Plex Mono (кириллица с казахскими буквами) |
 | Качество | Biome, Vitest, Playwright + axe |
 
@@ -39,7 +39,7 @@ src/
   app/                Next.js: только маршруты и layout
   views/              страницы целиком (overview, project-case)
   widgets/            разделы главной (hero, work, capabilities, …) и шапка site-header
-  features/           section-nav, theme-switch, locale-switch, experience-settings
+  features/           section-nav, theme-switch, locale-switch, experience-settings, motion
   entities/           данные и карточки проектов и мест работы
   shared/             config, i18n (routing, messages), lib, ui, assets
   proxy.ts            выбор локали

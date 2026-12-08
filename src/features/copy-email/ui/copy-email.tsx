@@ -53,12 +53,20 @@ export function CopyEmail({
 			type="button"
 			onClick={copy}
 			className={cn(
-				'label-mono inline-flex h-11 items-center px-4 transition-colors duration-(--dur-fast)',
+				'label-mono inline-flex h-11 items-center overflow-hidden px-4 transition-[background-color,color,scale] duration-(--dur-fast) active:scale-[0.97]',
 				state === 'copied' ? TONES[tone].done : TONES[tone].idle,
 				className
 			)}
 		>
-			<span aria-live="polite">{t(copyLabelKey(state))}</span>
+			<span aria-live="polite">
+				{/* Новый ключ — новый узел: подтверждение въезжает снизу, а не просто меняет текст. */}
+				<span
+					key={state}
+					className={cn('inline-block', state !== 'idle' && 'copy-swap')}
+				>
+					{t(copyLabelKey(state))}
+				</span>
+			</span>
 		</button>
 	)
 }
