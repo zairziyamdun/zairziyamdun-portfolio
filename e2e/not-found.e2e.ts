@@ -52,8 +52,9 @@ test('Essential: робот спокоен, подсказки и кружени
 	await expect(robot).not.toHaveAttribute('data-dizzy')
 })
 
-// Анимация на сайте выключена целиком (D-22): даже без выбора режима робот стоит.
-test('По умолчанию анимации нет: робот спокоен', async ({ page }) => {
+// При системном уменьшении движения и без выбора режима — Essential: робот стоит.
+test('reduced motion по умолчанию: робот спокоен', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' })
 	await page.goto('/ru/no-such-page')
 	await expect(page.locator('html')).toHaveAttribute('data-motion', 'off')
 	await expect(page.locator('html')).toHaveAttribute('data-transitions', 'off')
