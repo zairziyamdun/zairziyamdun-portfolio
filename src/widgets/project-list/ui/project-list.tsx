@@ -1,8 +1,7 @@
 import { useTranslations } from 'next-intl'
 import { type Work, works } from '@/entities/project/model/works'
+import { ProjectLink } from '@/entities/project/ui/project-link'
 import { ProjectVisual } from '@/entities/project/ui/project-visual'
-import { Link } from '@/shared/i18n/navigation'
-import { ExternalLink } from '@/shared/ui/external-link'
 
 const TITLE =
 	'display-type text-[clamp(2.25rem,4vw,3rem)] leading-[0.9] after:absolute after:inset-0'
@@ -13,41 +12,26 @@ function kindKey(work: Work) {
 	return work.url ? 'kindSite' : 'kindNone'
 }
 
-/** Название проекта — ссылка на кейс, на сайт или просто текст, если ссылки нет. */
-function ProjectTitle({ work }: { work: Work }) {
-	if (work.caseSlug)
-		return (
-			<Link
-				href={`/projects/${work.caseSlug}`}
-				className={TITLE}
-			>
-				{work.name} <span aria-hidden="true">→</span>
-			</Link>
-		)
-	if (work.url)
-		return (
-			<ExternalLink
-				href={work.url}
-				className={TITLE}
-			>
-				{work.name}
-			</ExternalLink>
-		)
-	return <span className={TITLE}>{work.name}</span>
-}
-
 /** Все проекты из резюме: кадр, тип ссылки, название, что это и что сделано. */
 export function ProjectList() {
 	const t = useTranslations('work')
 
 	return (
-		<ul className="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:gap-x-10 xl:grid-cols-3">
+		// Повёрнутые полосы-копии сцены раздувают ширину страницы; запас — под контур фокуса карточки.
+		<ul
+			data-scene="catalog"
+			className="grid overflow-x-clip [overflow-clip-margin:0.5rem] gap-x-6 gap-y-12 md:grid-cols-2 lg:gap-x-10 xl:grid-cols-3"
+		>
 			{works.map((work, index) => (
 				<li
 					key={work.slug}
+					data-m="catalog-card"
 					className="group relative flex flex-col focus-within:outline-2 focus-within:outline-accent focus-within:outline-offset-4"
 				>
-					<div className="overflow-hidden border border-border text-fg-muted">
+					<div
+						data-m="catalog-sheet"
+						className="overflow-hidden border border-border text-fg-muted"
+					>
 						<div className="transition-transform duration-(--dur-editorial) ease-(--ease-fluid) group-hover:scale-[1.03]">
 							<ProjectVisual
 								slug={work.slug}
@@ -62,7 +46,14 @@ export function ProjectList() {
 						</span>
 					</div>
 					<h2 className="mt-4">
-						<ProjectTitle work={work} />
+						{/* Без стрелок: куда ведёт ссылка, уже сказано пометкой над названием. */}
+						<ProjectLink
+							work={work}
+							arrow={false}
+							className={TITLE}
+						>
+							{work.name}
+						</ProjectLink>
 					</h2>
 					<p className="mt-3 font-medium text-[1.0625rem] leading-snug">
 						{t(`items.${work.slug}.type`)}
