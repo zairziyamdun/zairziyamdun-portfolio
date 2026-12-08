@@ -4,6 +4,7 @@ import { cn } from '@/shared/lib/cn'
 const LINKS = [
 	{ label: 'Email', href: `mailto:${site.email}`, external: false },
 	{ label: 'Telegram', href: site.telegram, external: true },
+	{ label: 'LinkedIn', href: site.linkedin, external: true },
 	{ label: 'GitHub', href: site.github, external: true }
 ] as const
 

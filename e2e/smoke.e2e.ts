@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { projects } from '@/entities/project/model/projects'
-import { findWork } from '@/entities/project/model/works'
+import { findWork, works } from '@/entities/project/model/works'
 import { sections, site } from '@/shared/config/site'
 import en from '@/shared/i18n/messages/en.json'
 import kk from '@/shared/i18n/messages/kk.json'
@@ -118,4 +118,18 @@ test('кейс заканчивается переходом к следующе
 	await expect(
 		page.getByRole('heading', { level: 1, name: next.name })
 	).toBeVisible()
+})
+
+test('кнопка «Все проекты» открывает страницу со всеми проектами', async ({
+	page
+}) => {
+	await page.goto('/ru')
+	await page.getByRole('link', { name: ru.work.all }).click()
+	await expect(page).toHaveURL('/ru/projects')
+	await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+	// Проект без публичной ссылки подписан, чтобы клик не удивлял.
+	await expect(page.getByText(ru.work.kindNone, { exact: true })).toBeVisible()
+	await expect(page.getByRole('heading', { level: 2 })).toHaveCount(
+		works.length
+	)
 })

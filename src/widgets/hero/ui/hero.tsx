@@ -17,7 +17,7 @@ const STACK = [
 
 // Вместо общих слов — три факта из резюме, которые рекрутер может проверить.
 const PROOFS = [
-	{ key: 'solo', Icon: LayersIcon },
+	{ key: 'lead', Icon: LayersIcon },
 	{ key: 'team', Icon: TeamIcon },
 	{ key: 'tests', Icon: ShieldIcon }
 ] as const

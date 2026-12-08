@@ -32,6 +32,7 @@ function Channel({ label, children }: { label: string; children: ReactNode }) {
 export function Contact() {
 	const t = useTranslations('contact')
 	const githubHandle = site.github.split('/').at(-1)
+	const linkedinHandle = site.linkedin.split('/').at(-1)
 
 	return (
 		<section
@@ -90,6 +91,14 @@ export function Contact() {
 									className={LINK}
 								>
 									{site.telegramHandle}
+								</ExternalLink>
+							</Channel>
+							<Channel label="LinkedIn">
+								<ExternalLink
+									href={site.linkedin}
+									className={LINK}
+								>
+									{linkedinHandle}
 								</ExternalLink>
 							</Channel>
 							<Channel label="GitHub">

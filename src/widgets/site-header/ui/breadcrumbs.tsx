@@ -20,7 +20,7 @@ export function Breadcrumbs() {
 			<ol className="label-mono flex items-center gap-2 text-fg-muted">
 				<li>
 					<Link
-						href={{ pathname: '/', hash: 'work' }}
+						href="/projects"
 						className="hover:text-fg"
 					>
 						{t('nav.work')}

@@ -166,6 +166,21 @@ export function WorkSection() {
 					)
 				})}
 			</ul>
+			{/* Здесь — избранное; полный список со всеми проектами из резюме — на отдельной странице. */}
+			<div className="mt-12 flex justify-end lg:mt-16">
+				<Link
+					href="/projects"
+					className="group flex h-13 items-center gap-4 bg-fg px-7 font-semibold text-[0.8125rem] text-bg uppercase tracking-wide transition-[background-color,color,scale] duration-(--dur-fast) hover:bg-crimson hover:text-crimson-fg active:scale-[0.97]"
+				>
+					{t('all')}
+					<span
+						aria-hidden="true"
+						className="transition-transform duration-(--dur-micro) ease-(--ease-responsive) group-hover:translate-x-0.5"
+					>
+						→
+					</span>
+				</Link>
+			</div>
 		</section>
 	)
 }
