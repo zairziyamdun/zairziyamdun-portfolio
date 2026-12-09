@@ -214,6 +214,19 @@
 
 /* ── Микровзаимодействия (MOTION_SPEC §5) ────────────────────────── */
 
+/* Линовка бланка: линия на каждой строке текста, едет вместе с прокруткой поля. */
+.ruled {
+	--rule-step: 2.25rem;
+	background-image: repeating-linear-gradient(
+		to bottom,
+		transparent 0 calc(var(--rule-step) - 1px),
+		color-mix(in oklab, currentColor 18%, transparent)
+			calc(var(--rule-step) - 1px) var(--rule-step)
+	);
+	background-attachment: local;
+	line-height: var(--rule-step);
+}
+
 /* Подтверждение копирования: подпись въезжает снизу за время отклика. */
 .copy-swap {
 	animation: copy-in var(--dur-fast) var(--ease-responsive);
