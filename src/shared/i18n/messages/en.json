@@ -331,17 +331,16 @@
 	},
 	"contact": {
 		"label": "Contact",
-		"cta": "<l>Write to me —</l><l>let’s talk</l><l>about the work.</l>",
+		"cta": "<l>Let’s</l><l>talk<dot>.</dot></l>",
 		"lead": "Looking for a full-time role in a product team: Almaty — on-site, hybrid or remote. Open to project work too.",
 		"email": "Email",
 		"copy": "Copy",
 		"copied": "Copied",
 		"copyFailed": "Failed — select the address",
-		"location": "Almaty · UTC+5",
 		"copyright": "© {year} Zair Ziyamdun",
 		"write": "Send an email",
 		"channels": "Contact channels",
-		"where": "Where"
+		"time": "Now in Almaty"
 	},
 	"featured": {
 		"label": "Featured project",
@@ -367,12 +366,11 @@
 	"contactForm": {
 		"title": "Send a message",
 		"name": "Name",
-		"reply": "How to reply",
-		"replyHint": "Email or Telegram @handle",
+		"reply": "Email or Telegram",
 		"message": "Message",
-		"submit": "Send",
+		"submit": "Send message",
 		"sending": "Sending…",
-		"sent": "Got your message. I’ll reply to the contact you left.",
+		"sent": "Your message is already in my Telegram. I’ll reply to the contact you left.",
 		"failed": "Couldn’t send it. Please email me: <email></email>",
 		"honeypot": "Leave this field empty",
 		"errors": {
@@ -380,7 +378,11 @@
 			"tooShort": "Too short — at least {min} characters",
 			"tooLong": "Too long — at most {max} characters"
 		},
-		"via": "Arrives in Telegram",
-		"note": "I’ll reply to the contact in field 02."
+		"namePlaceholder": "How should I address you",
+		"replyPlaceholder": "you@mail.com",
+		"messagePlaceholder": "Tell me about the task, product or role…",
+		"sentLabel": "Done",
+		"sentTitle": "Sent<dot>.</dot>",
+		"again": "Write another"
 	}
 }
