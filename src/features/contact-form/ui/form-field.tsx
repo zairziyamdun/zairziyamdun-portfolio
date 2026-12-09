@@ -1,20 +1,24 @@
-import type { ReactNode } from 'react'
+'use client'
+
+import { type ReactNode, useState } from 'react'
 import { cn } from '@/shared/lib/cn'
 
-const CONTROL = 'w-full bg-transparent text-band outline-none'
+// Рамка — fg-muted: у поля должна быть граница с контрастом ≥ 3:1 (WCAG 1.4.11).
+const CONTROL =
+	'w-full border border-fg-muted bg-transparent px-4 text-[1rem] text-fg transition-colors duration-(--dur-fast) placeholder:text-fg-muted hover:border-fg focus:border-fg focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 aria-invalid:border-accent'
 
 /**
- * Графа бланка: номер и подпись сверху, крупный ввод, подсказка и ошибка
- * связаны с полем для скринридера.
+ * Графа формы: номер и подпись, ввод в рамке, у длинного поля — счётчик
+ * символов. Ошибка связана с полем для скринридера.
  */
 export function FormField({
 	id,
 	index,
 	name,
 	label,
-	hint,
+	placeholder,
 	error,
-	defaultValue,
+	defaultValue = '',
 	maxLength,
 	autoComplete,
 	multiline = false,
@@ -24,7 +28,7 @@ export function FormField({
 	index: number
 	name: string
 	label: string
-	hint?: string
+	placeholder?: string
 	error?: ReactNode
 	defaultValue?: string
 	maxLength: number
@@ -32,68 +36,63 @@ export function FormField({
 	multiline?: boolean
 	className?: string
 }) {
-	// При ошибке подсказка уступает место сообщению об ошибке.
-	const hintId = hint && !error ? `${id}-hint` : undefined
+	const [length, setLength] = useState(defaultValue.length)
 	const errorId = error ? `${id}-error` : undefined
 	const control = {
 		id,
 		name,
+		placeholder,
 		defaultValue,
 		maxLength,
 		autoComplete,
+		required: true,
 		'aria-invalid': error ? true : undefined,
-		'aria-describedby': [hintId, errorId].filter(Boolean).join(' ') || undefined
+		'aria-describedby': errorId
 	}
 
 	return (
-		<div
-			data-invalid={error ? true : undefined}
-			className={cn(
-				// Рамка фокуса и ошибки — у графы целиком: так бланк читается как одна форма.
-				'flex flex-col gap-3 px-5 py-5 transition-colors duration-(--dur-fast) focus-within:bg-band/[0.04] focus-within:outline-2 focus-within:outline-crimson focus-within:-outline-offset-2 data-invalid:outline-2 data-invalid:outline-crimson data-invalid:-outline-offset-2 sm:px-7 sm:py-6',
-				className
-			)}
-		>
-			<label
-				htmlFor={id}
-				className="label-mono flex items-baseline gap-3 text-band/70"
-			>
-				<span className="text-crimson">{String(index).padStart(2, '0')}</span>
-				{label}
-			</label>
+		<div className={cn('group/field flex flex-col gap-3', className)}>
+			<div className="flex items-baseline justify-between gap-4">
+				<label
+					htmlFor={id}
+					className="flex items-baseline gap-3 font-semibold text-[0.75rem] uppercase tracking-[0.16em]"
+				>
+					<span className="label-mono font-normal text-fg-muted transition-colors duration-(--dur-fast) group-focus-within/field:text-accent">
+						{String(index).padStart(2, '0')}
+					</span>
+					{label}
+				</label>
+				{multiline ? (
+					<span
+						aria-hidden="true"
+						className="label-mono text-fg-muted tabular-nums"
+					>
+						{length} / {maxLength}
+					</span>
+				) : null}
+			</div>
 			{multiline ? (
 				<textarea
-					rows={5}
+					rows={6}
 					{...control}
+					onInput={event => setLength(event.currentTarget.value.length)}
 					className={cn(
 						CONTROL,
-						'ruled min-h-45 flex-1 resize-none text-[1.125rem]'
+						'min-h-44 flex-1 resize-y py-3.5 leading-relaxed'
 					)}
 				/>
 			) : (
 				<input
 					type="text"
 					{...control}
-					className={cn(
-						CONTROL,
-						'h-12 border-band/25 border-b font-medium text-[clamp(1.375rem,2.2vw,1.75rem)]'
-					)}
+					className={cn(CONTROL, 'h-13')}
 				/>
 			)}
-			{hintId ? (
-				<p
-					id={hintId}
-					className="text-[0.8125rem] text-band/70"
-				>
-					{hint}
-				</p>
-			) : null}
 			{error ? (
 				<p
 					id={errorId}
-					className="font-medium text-[0.875rem] text-crimson"
+					className="font-medium text-[0.875rem] text-accent"
 				>
-					<span aria-hidden="true">↳ </span>
 					{error}
 				</p>
 			) : null}

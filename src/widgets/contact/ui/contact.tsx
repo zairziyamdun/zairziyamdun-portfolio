@@ -3,20 +3,70 @@ import { ContactForm } from '@/features/contact-form/ui/contact-form'
 import { CopyEmail } from '@/features/copy-email/ui/copy-email'
 import { site } from '@/shared/config/site'
 import { cn } from '@/shared/lib/cn'
-import { ExternalLink } from '@/shared/ui/external-link'
 import { maskLineTags } from '@/shared/ui/mask-lines'
 import { SectionLabel } from '@/shared/ui/section-label'
+import { LocalTime } from './local-time'
 
-const LINK =
-	'u-link inline-flex min-h-11 items-center transition-opacity duration-(--dur-micro) hover:opacity-80'
+const ROW = 'flex min-h-16 items-center justify-between gap-4 py-3'
+const ROW_LINK =
+	'group/row flex flex-1 items-center justify-between gap-4 transition-colors duration-(--dur-micro) hover:text-accent'
+const ARROW =
+	'text-accent transition-transform duration-(--dur-micro) ease-(--ease-responsive) group-hover/row:translate-x-[0.15em] group-hover/row:-translate-y-[0.15em]'
+
+function ChannelText({ label, value }: { label: string; value: string }) {
+	return (
+		<span className="grid gap-1">
+			<span className="label-mono text-fg-muted">{label}</span>
+			<span className="break-all font-semibold text-[1.0625rem]">{value}</span>
+		</span>
+	)
+}
+
+/** Строка канала, ведущая наружу: вся строка — ссылка, стрелка справа. */
+function ExternalRow({
+	href,
+	label,
+	value,
+	newTab
+}: {
+	href: string
+	label: string
+	value: string
+	newTab: string
+}) {
+	return (
+		<li className="border-border border-b">
+			<a
+				href={href}
+				target="_blank"
+				rel="noreferrer"
+				className={cn(ROW, ROW_LINK)}
+			>
+				<ChannelText
+					label={label}
+					value={value}
+				/>
+				<span
+					aria-hidden="true"
+					className={ARROW}
+				>
+					↗
+				</span>
+				<span className="sr-only"> ({newTab})</span>
+			</a>
+		</li>
+	)
+}
 
 /**
- * Финал: красная плоскость, слева призыв и прямые каналы, справа бланк
- * сообщения — главный путь, письмо сразу приходит в Telegram. LinkedIn и
- * GitHub здесь не повторяются: они есть на обложке и в меню.
+ * Финал: светлая секция после тёмных полос. Слева крупный призыв и каналы
+ * строками, справа форма — главный путь, сообщение сразу приходит в Telegram.
  */
 export function Contact() {
-	const t = useTranslations('contact')
+	const t = useTranslations()
+	const newTab = t('actions.newTab')
+	const linkedin = site.linkedin.replace(/^https:\/\/(www\.)?/, '')
+	const github = site.github.replace(/^https:\/\//, '')
 
 	return (
 		<section
@@ -27,81 +77,77 @@ export function Contact() {
 		>
 			<div
 				data-m="contact-block"
-				className="relative text-crimson-fg"
+				className="px-4 pt-12 pb-20 sm:px-8 lg:px-10 lg:pt-16 lg:pb-24"
 			>
-				<div
-					aria-hidden="true"
-					className="absolute inset-0 bg-crimson"
-				/>
-				{/* На узком экране бланк идёт сразу после призыва, прямые каналы — последними. */}
-				<div className="relative grid gap-12 px-4 py-16 sm:px-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-16 lg:px-10 lg:py-24">
-					<div className="lg:col-span-5">
-						<SectionLabel
-							index={5}
-							accentClassName="text-crimson-fg"
-						>
-							{t('label')}
-						</SectionLabel>
+				<div className="flex items-center gap-6">
+					<SectionLabel index={5}>{t('contact.label')}</SectionLabel>
+					<span
+						aria-hidden="true"
+						className="h-px flex-1 bg-fg"
+					/>
+					<LocalTime label={t('contact.time')} />
+				</div>
+				{/* На узком экране форма идёт сразу после призыва, каналы — последними. */}
+				<div className="mt-2 grid gap-14 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-0">
+					<div className="lg:col-span-5 lg:pr-12">
 						<h2
 							id="contact-title"
-							className="display-type mt-6 text-[clamp(3.5rem,8.4vw,7.5rem)] leading-[0.86]"
+							className="display-type mt-10 text-[clamp(4rem,10vw,9rem)] leading-[0.84] lg:mt-14"
 						>
-							{t.rich('cta', maskLineTags())}
+							{t.rich('contact.cta', {
+								...maskLineTags(),
+								dot: chunks => <span className="text-accent">{chunks}</span>
+							})}
 						</h2>
-						<p className="mt-8 max-w-[38ch] text-[1.0625rem] leading-relaxed">
-							{t('lead')}
+						<p className="mt-10 max-w-[40ch] border-crimson border-l-2 pl-5 text-[1.0625rem] text-fg-muted leading-relaxed">
+							{t('contact.lead')}
 						</p>
 					</div>
 					<div
 						data-m="contact-sheet"
-						className="flex lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1"
+						className="flex flex-col lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:mt-14 lg:border-border lg:border-l lg:pl-12"
 					>
-						<ContactForm className="w-full" />
+						<ContactForm className="flex-1" />
 					</div>
-					<dl
-						aria-label={t('channels')}
-						className="grid grid-cols-2 content-end gap-x-8 gap-y-6 lg:col-span-5"
+					<ul
+						aria-label={t('contact.channels')}
+						className="border-border border-t lg:col-span-5 lg:mt-12 lg:mr-12 lg:self-end"
 					>
-						<div className="col-span-2 grid gap-1">
-							<dt className="label-mono">{t('email')}</dt>
-							<dd className="flex flex-wrap items-center gap-x-4 gap-y-2">
-								<a
-									href={`mailto:${site.email}`}
-									className={cn(
-										LINK,
-										'break-all font-medium text-[clamp(1.25rem,2vw,1.625rem)]'
-									)}
-								>
-									{site.email}
-								</a>
-								<CopyEmail
-									email={site.email}
-									tone="inverse"
+						<li className={cn(ROW, 'border-border border-b')}>
+							<a
+								href={`mailto:${site.email}`}
+								className={ROW_LINK}
+							>
+								<ChannelText
+									label={t('contact.email')}
+									value={site.email}
 								/>
-							</dd>
-						</div>
-						<div className="grid gap-1">
-							<dt className="label-mono">Telegram</dt>
-							<dd>
-								<ExternalLink
-									href={site.telegram}
-									className={cn(LINK, 'font-medium text-[1.125rem]')}
-								>
-									{site.telegramHandle}
-								</ExternalLink>
-							</dd>
-						</div>
-						<div className="grid gap-1">
-							<dt className="label-mono">{t('where')}</dt>
-							<dd className="min-h-11 content-center text-[1.125rem]">
-								{t('location')}
-							</dd>
-						</div>
-					</dl>
+							</a>
+							<CopyEmail email={site.email} />
+						</li>
+						<ExternalRow
+							href={site.telegram}
+							label="Telegram"
+							value={site.telegramHandle}
+							newTab={newTab}
+						/>
+						<ExternalRow
+							href={site.linkedin}
+							label="LinkedIn"
+							value={linkedin}
+							newTab={newTab}
+						/>
+						<ExternalRow
+							href={site.github}
+							label="GitHub"
+							value={github}
+							newTab={newTab}
+						/>
+					</ul>
 				</div>
 			</div>
-			<footer className="label-mono flex flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-6 text-fg-muted sm:px-8 lg:px-10">
-				<span>{t('copyright', { year: 2026 })}</span>
+			<footer className="label-mono flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-border border-t px-4 py-6 text-fg-muted sm:px-8 lg:px-10">
+				<span>{t('contact.copyright', { year: 2026 })}</span>
 			</footer>
 		</section>
 	)
