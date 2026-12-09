@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { useExperience, VISIBLE_MODES } from '../model/experience'
 
 /** Выбор режима анимации: вставляется в меню настроек шапки и мобильное меню. */
@@ -10,6 +10,8 @@ export function ExperienceModes() {
 	const mode = useExperience(s => s.mode)
 	const setMode = useExperience(s => s.setMode)
 	const reducedMotion = useReducedMotion()
+	// Панель стоит и в шапке, и в мобильном меню: общее имя слило бы их в одну группу радиокнопок.
+	const name = useId()
 
 	return (
 		<fieldset>
@@ -22,7 +24,7 @@ export function ExperienceModes() {
 					>
 						<input
 							type="radio"
-							name="experience-mode"
+							name={name}
 							value={value}
 							checked={mode === value}
 							onChange={() => setMode(value)}
