@@ -45,8 +45,8 @@ test('Balanced: после прокрутки финал виден целико
 	await page.goto('/ru')
 	await scrollThrough(page)
 	await page.waitForTimeout(1500)
-	const contact = page.locator('[data-m="contact-block"]')
-	await expect(contact).toHaveCSS('clip-path', 'inset(0%)')
+	const form = page.locator('[data-m="contact-sheet"]')
+	await expect(form).toHaveCSS('opacity', '1')
 	const overflow = await page.evaluate(
 		() => document.documentElement.scrollWidth - window.innerWidth
 	)
@@ -58,9 +58,9 @@ test('прямой переход к контактам: финал сразу �
 }) => {
 	await page.goto('/ru#contact')
 	await page.waitForTimeout(1500)
-	await expect(page.locator('[data-m="contact-block"]')).toHaveCSS(
-		'clip-path',
-		'inset(0%)'
+	await expect(page.locator('[data-m="contact-sheet"]')).toHaveCSS(
+		'opacity',
+		'1'
 	)
 	await expect(page.getByRole('link', { name: site.email })).toBeVisible()
 })
