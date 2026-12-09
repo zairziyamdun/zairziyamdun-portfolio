@@ -5,6 +5,7 @@ import { projects } from '@/entities/project/model/projects'
 import { ProjectVisual } from '@/entities/project/ui/project-visual'
 import { Link } from '@/shared/i18n/navigation'
 import { formatPeriod } from '@/shared/lib/format-period'
+import { MORPH_SHARE } from '@/shared/lib/view-transition'
 import { CaseNext } from './case-next'
 
 export function ProjectCasePage({ project }: { project: Project }) {
@@ -34,7 +35,7 @@ export function ProjectCasePage({ project }: { project: Project }) {
 						<h1 className="display-type mt-4 text-[clamp(4rem,12vw,8rem)]">
 							<ViewTransition
 								name={`project-title-${project.slug}`}
-								share="morph"
+								share={MORPH_SHARE}
 								default="none"
 							>
 								<span className="inline-block">{project.name}</span>
@@ -76,7 +77,7 @@ export function ProjectCasePage({ project }: { project: Project }) {
 					<figure className="border border-border p-[4%] text-fg-muted lg:col-span-8">
 						<ViewTransition
 							name={`project-media-${project.slug}`}
-							share="morph"
+							share={MORPH_SHARE}
 							default="none"
 						>
 							<div>

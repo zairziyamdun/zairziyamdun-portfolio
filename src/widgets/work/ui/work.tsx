@@ -6,6 +6,7 @@ import { ProjectLink } from '@/entities/project/ui/project-link'
 import { ProjectVisual } from '@/entities/project/ui/project-visual'
 import { Link } from '@/shared/i18n/navigation'
 import { cn } from '@/shared/lib/cn'
+import { MORPH_SHARE } from '@/shared/lib/view-transition'
 import { maskLineTags } from '@/shared/ui/mask-lines'
 
 // Разный размер и цвет плиток — иерархия по месту в `showcase.grid`: первая крупнее и на красном.
@@ -84,7 +85,7 @@ export function WorkSection() {
 					const name = (
 						<ViewTransition
 							name={`project-title-${slug}`}
-							share="morph"
+							share={MORPH_SHARE}
 							default="none"
 						>
 							<span>{work.name}</span>
@@ -114,7 +115,7 @@ export function WorkSection() {
 											{work.caseSlug ? (
 												<ViewTransition
 													name={`project-media-${slug}`}
-													share="morph"
+													share={MORPH_SHARE}
 													default="none"
 												>
 													<div>

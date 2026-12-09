@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { Link, usePathname } from '@/shared/i18n/navigation'
 import { routing } from '@/shared/i18n/routing'
+import { LOCALE_TRANSITION } from '@/shared/lib/view-transition'
 import { encryptPage, markLocaleSwitch } from '../model/cipher-dom'
 
 const LABELS = { kk: 'KZ', ru: 'RU', en: 'EN' } as const
@@ -29,8 +30,15 @@ export function LocaleSwitch() {
 					aria-current={locale === active ? 'true' : undefined}
 					// Прокрутку возвращает LocaleCipher к секции, которая была в кадре.
 					scroll={false}
+					// Без снимка экрана View Transition: на телефоне он тормозит смену языка.
+					transitionTypes={[LOCALE_TRANSITION]}
 					onClick={event => {
 						if (locale === active || event.metaKey || event.ctrlKey) return
+						// Меню закрывается сразу, а не при пересоздании layout: иначе шум
+						// пишется в меню, и оно пропадает посреди дешифровки страницы.
+						event.currentTarget
+							.closest<HTMLElement>(':popover-open')
+							?.hidePopover()
 						markLocaleSwitch()
 						// Текст уходит в шум, пока грузится новая локаль; дешифрует его LocaleCipher.
 						if (document.documentElement.dataset.motion === 'on') encryptPage()
