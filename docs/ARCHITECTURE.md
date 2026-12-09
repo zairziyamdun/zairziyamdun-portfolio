@@ -38,7 +38,7 @@ public/cv/                     zairziyamdun-cv-{ru,kk,en}.pdf              (CNT-
 | `/de/...` (неизвестная локаль) | — | proxy перенаправляет на локаль по умолчанию с тем же путём; если путь не совпал — 404 |
 | `/cv/*.pdf` | статичный файл | 404 Next |
 
-**Metadata.** `generateMetadata` в layout и на кейсе: `title`, `description`, `alternates.canonical`, `alternates.languages` (`ru`, `kk`, `en`, `x-default` → `/ru`), `openGraph` (`locale`, `alternateLocale`). Базовый адрес — `metadataBase` из `NEXT_PUBLIC_SITE_URL` (единственная переменная окружения, не секрет). Построение metadata — чистая функция в `shared/lib/metadata.ts` с unit-тестом.
+**Metadata.** `generateMetadata` в layout и на кейсе: `title`, `description`, `alternates.canonical`, `alternates.languages` (`ru`, `kk`, `en`, `x-default` → `/ru`), `openGraph` (`locale`, `alternateLocale`). Базовый адрес — `metadataBase` из `NEXT_PUBLIC_SITE_URL` (публичная переменная, не секрет). Построение metadata — чистая функция в `shared/lib/metadata.ts` с unit-тестом.
 
 ## 3. Слои
 
@@ -51,7 +51,7 @@ app → views → widgets → features → entities → shared
 | `app` | маршруты, layout, metadata, файлы-конвенции Next | `[locale]`, `projects/[slug]` |
 | `views` | страница целиком: порядок блоков | `overview`, `projects`, `project-case` |
 | `widgets` | самостоятельные блоки страницы и оболочки | `hero`, `work`, `project-list`, `capabilities`, `experience`, `about`, `contact`, `site-header`, `lost-robot` |
-| `features` | действие пользователя | `section-nav`, `theme-switch`, `locale-switch`, `experience-settings` |
+| `features` | действие пользователя | `section-nav`, `theme-switch`, `locale-switch`, `experience-settings`, `copy-email`, `contact-form` |
 | `entities` | данные предметной области и их отображение | `project`, `job` |
 | `shared` | без предметной области: i18n, config, lib, ui, assets | — |
 
@@ -171,7 +171,7 @@ public/3d/           GLB — только если появятся (D-11)
 | Внешние ссылки | `target="_blank"` + `rel="noreferrer"` (уже так) |
 | `dangerouslySetInnerHTML` | только ранний скрипт — статичная строка из кода |
 | MDX | только локальные файлы из репозитория, без удалённого MDX |
-| Переменные окружения | одна публичная `NEXT_PUBLIC_SITE_URL`; секретов нет |
+| Переменные окружения | публичная `NEXT_PUBLIC_SITE_URL`; секреты формы связи `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` — только на сервере ([D-25](DECISIONS.md#d-25--форма-связи-через-telegram-бота--approved-владелец-09122026)) |
 | Сторонние скрипты | нет; аналитика — только по Q-05 |
 | `localStorage` | только тема и предпочтения Experience Engine; без персональных данных; ошибки доступа (приватный режим) глотаются, сайт работает |
 | Персональные данные | телефон и дата рождения не публикуются (SEC-1) |
