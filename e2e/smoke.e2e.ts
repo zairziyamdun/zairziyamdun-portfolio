@@ -69,14 +69,14 @@ test.describe('главная', () => {
 			await expect(page.locator(`#${section}`)).toBeAttached()
 	})
 
-	test('обложка ведёт к проектам и к письму', async ({ page }) => {
+	test('обложка ведёт к проектам и к форме связи', async ({ page }) => {
 		await page.goto('/ru')
 		await expect(
 			page.getByRole('link', { name: ru.actions.exploreWork })
 		).toHaveAttribute('href', '/ru#work')
 		await expect(
 			page.getByRole('link', { name: ru.actions.write }).first()
-		).toHaveAttribute('href', `mailto:${site.email}`)
+		).toHaveAttribute('href', '/ru#contact')
 	})
 
 	test('внешний сайт помечен и открывается в новой вкладке', async ({

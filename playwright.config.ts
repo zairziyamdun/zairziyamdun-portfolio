@@ -31,6 +31,8 @@ export default defineConfig({
 			? `pnpm start --port ${PORT}`
 			: `pnpm build && pnpm start --port ${PORT}`,
 		url: `${baseURL}/ru`,
+		// Недействительный токен перекрывает .env.local: тесты формы не пишут в настоящий чат.
+		env: { TELEGRAM_BOT_TOKEN: 'e2e-invalid-token', TELEGRAM_CHAT_ID: '0' },
 		reuseExistingServer: !process.env.CI,
 		timeout: 240_000
 	}

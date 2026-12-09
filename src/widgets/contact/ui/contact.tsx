@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
+import { ContactForm } from '@/features/contact-form/ui/contact-form'
 import { CopyEmail } from '@/features/copy-email/ui/copy-email'
 import { site } from '@/shared/config/site'
 import { cn } from '@/shared/lib/cn'
@@ -26,8 +27,9 @@ function Channel({ label, children }: { label: string; children: ReactNode }) {
 }
 
 /**
- * Финал: красная плоскость с прямым призывом и каналами связи. Почта —
- * крупно и с копированием, потому что это главный способ связаться.
+ * Финал: красная плоскость с прямым призывом, формой и каналами связи.
+ * Форма — главный путь: сообщение сразу приходит в Telegram; почта с
+ * копированием остаётся запасным.
  */
 export function Contact() {
 	const t = useTranslations('contact')
@@ -70,9 +72,11 @@ export function Contact() {
 						<p className="max-w-[44ch] text-[1.0625rem] leading-relaxed">
 							{t('lead')}
 						</p>
+						<ContactForm className="mt-10" />
+						<p className="label-mono mt-14">{t('direct')}</p>
 						<dl
 							aria-label={t('channels')}
-							className="mt-8 border-crimson-fg/40 border-b"
+							className="mt-4 border-crimson-fg/40 border-b"
 						>
 							<Channel label={t('email')}>
 								<a
