@@ -45,6 +45,9 @@ const plexMono = IBM_Plex_Mono({
 	display: 'swap'
 })
 
+// Open Graph ждёт локаль вида язык_СТРАНА, а не код из адреса.
+const OG_LOCALE = { ru: 'ru_RU', kk: 'kk_KZ', en: 'en_US' } as const
+
 export function generateStaticParams() {
 	return routing.locales.map(locale => ({ locale }))
 }
@@ -55,9 +58,24 @@ export async function generateMetadata({
 	const { locale } = await params
 	if (!hasLocale(routing.locales, locale)) return {}
 	const t = await getTranslations({ locale, namespace: 'meta' })
+	// Картинку превью Next берёт из opengraph-image рядом; здесь — текст карточки.
+	const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
 	return {
+		// Без адреса сайта на Vercel Next сам берёт домен прода (DEP-002).
+		metadataBase: siteUrl ? new URL(siteUrl) : undefined,
 		title: t('title'),
-		description: t('description')
+		description: t('description'),
+		openGraph: {
+			type: 'website',
+			title: t('title'),
+			description: t('description'),
+			locale: OG_LOCALE[locale]
+		},
+		twitter: {
+			card: 'summary_large_image',
+			title: t('title'),
+			description: t('description')
+		}
 	}
 }
 
