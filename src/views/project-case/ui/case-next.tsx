@@ -3,6 +3,7 @@ import { ViewTransition } from 'react'
 import type { Project } from '@/entities/project/model/projects'
 import { ProjectVisual } from '@/entities/project/ui/project-visual'
 import { Link } from '@/shared/i18n/navigation'
+import { MORPH_SHARE } from '@/shared/lib/view-transition'
 import { DiscussCta } from '@/widgets/discuss-cta/ui/discuss-cta'
 
 /**
@@ -27,7 +28,7 @@ export function CaseNext({ next }: { next: Project }) {
 						<span className="display-type inline-flex items-baseline gap-4 text-[clamp(4rem,12vw,10rem)] leading-[0.84] transition-colors duration-(--dur-fast) group-hover:text-accent">
 							<ViewTransition
 								name={`project-title-${next.slug}`}
-								share="morph"
+								share={MORPH_SHARE}
 								default="none"
 							>
 								<span className="inline-block">{next.name}</span>
@@ -46,7 +47,7 @@ export function CaseNext({ next }: { next: Project }) {
 					<span className="hidden border border-border p-[5%] text-fg-muted lg:col-span-5 lg:block">
 						<ViewTransition
 							name={`project-media-${next.slug}`}
-							share="morph"
+							share={MORPH_SHARE}
 							default="none"
 						>
 							<span className="block">
