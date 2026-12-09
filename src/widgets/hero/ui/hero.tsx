@@ -1,5 +1,4 @@
 import { useTranslations } from 'next-intl'
-import { site } from '@/shared/config/site'
 import { Link } from '@/shared/i18n/navigation'
 import { cn } from '@/shared/lib/cn'
 import { LayersIcon, ShieldIcon, TeamIcon } from '@/shared/ui/icons'
@@ -134,13 +133,13 @@ export function Hero() {
 								↓
 							</span>
 						</Link>
-						<a
-							href={`mailto:${site.email}`}
+						<Link
+							href={{ pathname: '/', hash: 'contact' }}
 							className="u-link flex min-h-11 items-center gap-2 font-semibold text-[0.8125rem] uppercase tracking-wide transition-colors duration-(--dur-micro) hover:text-band-accent"
 						>
 							{t('actions.write')}
-							<span aria-hidden="true">↗</span>
-						</a>
+							<span aria-hidden="true">↓</span>
+						</Link>
 					</div>
 					{/* На узком экране сноска стоит в тексте, чтобы не закрывать портрет. */}
 					<HeroFootnote
