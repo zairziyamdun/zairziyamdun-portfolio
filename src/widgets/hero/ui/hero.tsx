@@ -3,19 +3,11 @@ import { site } from '@/shared/config/site'
 import { Link } from '@/shared/i18n/navigation'
 import { cn } from '@/shared/lib/cn'
 import { LayersIcon, ShieldIcon, TeamIcon } from '@/shared/ui/icons'
+import { STACK } from '../model/stack'
 import { HeroFootnote } from './hero-footnote'
 import { HeroLinks } from './hero-links'
 import { HeroVisual } from './hero-visual'
 import { SelectedProjects } from './selected-projects'
-
-// Технологии — названия, а не текст интерфейса, поэтому живут в коде.
-const STACK = [
-	'React / Next.js',
-	'NestJS',
-	'PostgreSQL',
-	'TypeScript',
-	'Redis / WebSocket'
-] as const
 
 // Вместо общих слов — три факта из резюме, которые рекрутер может проверить.
 const PROOFS = [
