@@ -332,7 +332,7 @@
 	"contact": {
 		"label": "Contact",
 		"cta": "<l>Write to me —</l><l>let’s talk</l><l>about the work.</l>",
-		"lead": "Looking for a full-time role in a product team: Almaty — on-site, hybrid or remote. Open to project work too. Email or Telegram is fastest.",
+		"lead": "Looking for a full-time role in a product team: Almaty — on-site, hybrid or remote. Open to project work too. Use the form — your message goes straight to my Telegram.",
 		"email": "Email",
 		"copy": "Copy",
 		"copied": "Copied",
@@ -340,7 +340,8 @@
 		"location": "Almaty · UTC+5",
 		"copyright": "© {year} Zair Ziyamdun",
 		"write": "Send an email",
-		"channels": "Contact channels"
+		"channels": "Contact channels",
+		"direct": "Or directly"
 	},
 	"featured": {
 		"label": "Featured project",
@@ -362,5 +363,22 @@
 		"back": "Home",
 		"metaTitle": "All projects · Zair Ziyamdun",
 		"metaDescription": "Projects by fullstack developer Zair Ziyamdun: CRM, platforms, an online store, company websites and own products."
+	},
+	"contactForm": {
+		"title": "Send a message",
+		"name": "Name",
+		"reply": "How to reply",
+		"replyHint": "Email or Telegram @handle",
+		"message": "Message",
+		"submit": "Send",
+		"sending": "Sending…",
+		"sent": "Got your message. I’ll reply to the contact you left.",
+		"failed": "Couldn’t send it. Please email me: <email></email>",
+		"honeypot": "Leave this field empty",
+		"errors": {
+			"required": "Fill in this field",
+			"tooShort": "Too short — at least {min} characters",
+			"tooLong": "Too long — at most {max} characters"
+		}
 	}
 }
