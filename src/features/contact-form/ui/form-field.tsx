@@ -1,12 +1,15 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/shared/lib/cn'
 
-const CONTROL =
-	'w-full resize-y border-crimson-fg/40 border-b bg-transparent py-3 text-[1.0625rem] text-crimson-fg transition-colors duration-(--dur-fast) hover:border-crimson-fg focus:border-crimson-fg aria-invalid:border-crimson-fg aria-invalid:border-b-2'
+const CONTROL = 'w-full bg-transparent text-band outline-none'
 
-/** Поле формы на красной плоскости: подпись, подсказка и ошибка связаны с полем для скринридера. */
+/**
+ * Графа бланка: номер и подпись сверху, крупный ввод, подсказка и ошибка
+ * связаны с полем для скринридера.
+ */
 export function FormField({
 	id,
+	index,
 	name,
 	label,
 	hint,
@@ -14,9 +17,11 @@ export function FormField({
 	defaultValue,
 	maxLength,
 	autoComplete,
-	multiline = false
+	multiline = false,
+	className
 }: {
 	id: string
+	index: number
 	name: string
 	label: string
 	hint?: string
@@ -25,8 +30,10 @@ export function FormField({
 	maxLength: number
 	autoComplete?: string
 	multiline?: boolean
+	className?: string
 }) {
-	const hintId = hint ? `${id}-hint` : undefined
+	// При ошибке подсказка уступает место сообщению об ошибке.
+	const hintId = hint && !error ? `${id}-hint` : undefined
 	const errorId = error ? `${id}-error` : undefined
 	const control = {
 		id,
@@ -35,35 +42,48 @@ export function FormField({
 		maxLength,
 		autoComplete,
 		'aria-invalid': error ? true : undefined,
-		'aria-describedby':
-			[hintId, errorId].filter(Boolean).join(' ') || undefined,
-		className: CONTROL
+		'aria-describedby': [hintId, errorId].filter(Boolean).join(' ') || undefined
 	}
 
 	return (
-		<div className="grid gap-1">
+		<div
+			data-invalid={error ? true : undefined}
+			className={cn(
+				// Рамка фокуса и ошибки — у графы целиком: так бланк читается как одна форма.
+				'flex flex-col gap-3 px-5 py-5 transition-colors duration-(--dur-fast) focus-within:bg-band/[0.04] focus-within:outline-2 focus-within:outline-crimson focus-within:-outline-offset-2 data-invalid:outline-2 data-invalid:outline-crimson data-invalid:-outline-offset-2 sm:px-7 sm:py-6',
+				className
+			)}
+		>
 			<label
 				htmlFor={id}
-				className="label-mono"
+				className="label-mono flex items-baseline gap-3 text-band/70"
 			>
+				<span className="text-crimson">{String(index).padStart(2, '0')}</span>
 				{label}
 			</label>
 			{multiline ? (
 				<textarea
-					rows={4}
+					rows={5}
 					{...control}
-					className={cn(CONTROL, 'min-h-28')}
+					className={cn(
+						CONTROL,
+						'ruled min-h-45 flex-1 resize-none text-[1.125rem]'
+					)}
 				/>
 			) : (
 				<input
 					type="text"
 					{...control}
+					className={cn(
+						CONTROL,
+						'h-12 border-band/25 border-b font-medium text-[clamp(1.375rem,2.2vw,1.75rem)]'
+					)}
 				/>
 			)}
-			{hint ? (
+			{hintId ? (
 				<p
 					id={hintId}
-					className="text-[0.8125rem]"
+					className="text-[0.8125rem] text-band/70"
 				>
 					{hint}
 				</p>
@@ -71,7 +91,7 @@ export function FormField({
 			{error ? (
 				<p
 					id={errorId}
-					className="font-medium text-[0.875rem]"
+					className="font-medium text-[0.875rem] text-crimson"
 				>
 					<span aria-hidden="true">↳ </span>
 					{error}

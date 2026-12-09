@@ -61,38 +61,50 @@ export function ContactForm({ className }: { className?: string }) {
 			aria-label={t('title')}
 			aria-busy={pending}
 			className={cn(
-				'relative grid gap-6 [&_:focus-visible]:outline-crimson-fg',
+				'relative flex flex-col bg-crimson-fg text-band [&_:focus-visible]:outline-crimson',
 				className
 			)}
 		>
-			<FormField
-				id="contact-name"
-				name={FIELDS.name}
-				label={t('name')}
-				autoComplete="name"
-				maxLength={LIMITS.name.max}
-				defaultValue={values?.name}
-				error={errorOf('name')}
-			/>
-			<FormField
-				id="contact-reply"
-				name={FIELDS.reply}
-				label={t('reply')}
-				hint={t('replyHint')}
-				autoComplete="email"
-				maxLength={LIMITS.reply.max}
-				defaultValue={values?.reply}
-				error={errorOf('reply')}
-			/>
-			<FormField
-				id="contact-message"
-				name={FIELDS.message}
-				label={t('message')}
-				maxLength={LIMITS.message.max}
-				defaultValue={values?.message}
-				error={errorOf('message')}
-				multiline
-			/>
+			<div className="label-mono flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-band/15 border-b px-5 py-3.5 sm:px-7">
+				<span>{t('title')}</span>
+				<span className="text-band/70">{t('via')}</span>
+			</div>
+			<div className="grid flex-1 sm:grid-cols-2 sm:grid-rows-[auto_1fr]">
+				<FormField
+					id="contact-name"
+					index={1}
+					name={FIELDS.name}
+					label={t('name')}
+					autoComplete="name"
+					maxLength={LIMITS.name.max}
+					defaultValue={values?.name}
+					error={errorOf('name')}
+					className="border-band/15 border-b sm:border-r"
+				/>
+				<FormField
+					id="contact-reply"
+					index={2}
+					name={FIELDS.reply}
+					label={t('reply')}
+					hint={t('replyHint')}
+					autoComplete="email"
+					maxLength={LIMITS.reply.max}
+					defaultValue={values?.reply}
+					error={errorOf('reply')}
+					className="border-band/15 border-b"
+				/>
+				<FormField
+					id="contact-message"
+					index={3}
+					name={FIELDS.message}
+					label={t('message')}
+					maxLength={LIMITS.message.max}
+					defaultValue={values?.message}
+					error={errorOf('message')}
+					multiline
+					className="sm:col-span-2"
+				/>
+			</div>
 			{/* Ловушка для ботов: скрыта от людей и от скринридеров. */}
 			<div
 				aria-hidden="true"
@@ -113,18 +125,13 @@ export function ContactForm({ className }: { className?: string }) {
 				type="hidden"
 				name={FIELDS.fillMs}
 			/>
-			<div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-				<button
-					type="submit"
-					disabled={pending}
-					className="group flex h-13 items-center gap-4 bg-crimson-fg px-6 font-medium text-[0.875rem] text-crimson uppercase tracking-wide transition-[background-color,color,scale] duration-(--dur-fast) hover:bg-band hover:text-band-fg active:scale-[0.97] disabled:cursor-progress disabled:opacity-80"
-				>
-					{pending ? t('sending') : t('submit')}
-					<span aria-hidden="true">↗</span>
-				</button>
+			<div className="flex flex-col border-band/15 border-t sm:flex-row">
 				<output
 					aria-live="polite"
-					className="font-medium text-[0.9375rem]"
+					className={cn(
+						'flex flex-1 items-center px-5 py-4 text-[0.9375rem] sm:px-7',
+						state.status === 'idle' ? 'text-band/70' : 'font-medium'
+					)}
 				>
 					{state.status === 'sent' ? t('sent') : null}
 					{state.status === 'failed'
@@ -139,7 +146,18 @@ export function ContactForm({ className }: { className?: string }) {
 								)
 							})
 						: null}
+					{state.status === 'idle' || state.status === 'invalid'
+						? t('note')
+						: null}
 				</output>
+				<button
+					type="submit"
+					disabled={pending}
+					className="mx-5 mb-5 flex h-14 items-center justify-between gap-6 bg-crimson px-7 font-semibold text-[0.9375rem] text-crimson-fg uppercase tracking-wide transition-[background-color,color] duration-(--dur-fast) hover:bg-band hover:text-band-fg active:bg-band disabled:cursor-progress disabled:bg-band sm:m-0 sm:h-auto sm:min-h-18 sm:min-w-64 sm:px-9"
+				>
+					{pending ? t('sending') : t('submit')}
+					<span aria-hidden="true">↗</span>
+				</button>
 			</div>
 		</form>
 	)
