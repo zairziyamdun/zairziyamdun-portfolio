@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { cacheLife } from 'next/cache'
 import { ImageResponse } from 'next/og'
 import { hasLocale } from 'next-intl'
 import { routing } from '@/shared/i18n/routing'
@@ -34,6 +35,29 @@ async function dataUrl(file: string, mime: string) {
 	return `data:${mime};base64,${data.toString('base64')}`
 }
 
+// С cacheComponents некешированный IO на запросе роняет роут в 500: шрифты и картинки — только из кеша.
+async function loadAssets(locale: string) {
+	'use cache'
+	cacheLife('max')
+	const { hero } = await messagesOf(locale)
+	const name = [hero.firstName, hero.lastName]
+	const place = [hero.location, hero.timezone]
+	const stack = STACK.join('  ·  ')
+
+	const [wide, sans, mono, portrait, mountains] = await Promise.all([
+		loadGoogleFont('Geologica', 800, `${name.join('')}*`.toUpperCase()),
+		loadGoogleFont('Onest', 500, hero.pitch),
+		loadGoogleFont(
+			'IBM Plex Mono',
+			500,
+			`${hero.label}${place.join('')}`.toUpperCase() + stack
+		),
+		dataUrl('portrait.png', 'image/png'),
+		dataUrl('mountains.jpg', 'image/jpeg')
+	])
+	return { wide, sans, mono, portrait, mountains }
+}
+
 export async function generateImageMetadata({
 	params
 }: {
@@ -59,17 +83,7 @@ export default async function OpenGraphImage({
 	const stack = STACK.join('  ·  ')
 	const place = [hero.location, hero.timezone]
 
-	const [wide, sans, mono, portrait, mountains] = await Promise.all([
-		loadGoogleFont('Geologica', 800, `${name.join('')}*`.toUpperCase()),
-		loadGoogleFont('Onest', 500, pitch),
-		loadGoogleFont(
-			'IBM Plex Mono',
-			500,
-			`${label}${place.join('')}`.toUpperCase() + stack
-		),
-		dataUrl('portrait.png', 'image/png'),
-		dataUrl('mountains.jpg', 'image/jpeg')
-	])
+	const { wide, sans, mono, portrait, mountains } = await loadAssets(locale)
 
 	return new ImageResponse(
 		<div
