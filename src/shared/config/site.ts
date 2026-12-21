@@ -4,7 +4,7 @@ export const site = {
 	telegram: 'https://t.me/zair_zzz',
 	telegramHandle: '@zair_zzz',
 	linkedin: 'https://www.linkedin.com/in/zairziyamdun',
-	/** Публичная версия резюме: телефон вырезан из PDF, не закрашен. */
+	/** Публичная версия резюме: телефон в ней оставлен с согласия владельца (D-26). */
 	cvUrl: '/cv/zair-ziyamdun-cv.pdf'
 } as const
 
