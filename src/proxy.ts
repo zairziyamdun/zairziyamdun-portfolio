@@ -22,6 +22,8 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-	// Всё, кроме API, служебных путей Next и файлов с расширением.
-	matcher: '/((?!api|_next|_vercel|.*\\..*).*)'
+	// Всё, кроме API, служебных путей Next, файлов с расширением и картинок
+	// превью: Next ссылается на них по коду локали (`/kk`), а не по префиксу
+	// адреса (`/kz`), и next-intl увёл бы такой запрос в 404.
+	matcher: '/((?!api|_next|_vercel|.*\\..*|[^/]+/opengraph-image).*)'
 }
